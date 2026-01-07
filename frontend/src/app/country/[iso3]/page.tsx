@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 type CountryDetail = {
   iso3: string;
   name: string;
@@ -27,19 +29,25 @@ function normalizeIso3(maybe: unknown): string | null {
   return null;
 }
 
-export default async function CountryPage(props: any) {
-  const maybeParams = props?.params ?? props;
-  const resolved = await Promise.resolve(maybeParams);
+type PageProps = {
+  params: { iso3: string };
+};
 
-  const iso3 =
-    normalizeIso3(resolved?.iso3) ??
-    normalizeIso3(resolved?.params?.iso3) ??
-    null;
+// Next.js の挙動差分に耐えるため props を union で受ける（any禁止）
+type LoosePageProps = Partial<PageProps> & {
+  params?: { iso3?: unknown } | Promise<{ iso3?: unknown }>;
+};
+
+export default async function CountryPage(props: LoosePageProps) {
+  const maybeParams = props.params ?? props;
+  const resolved = await Promise.resolve(maybeParams as { iso3?: unknown });
+
+  const iso3 = normalizeIso3((resolved as { iso3?: unknown })?.iso3);
 
   if (!iso3) {
     return (
       <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
-        <a href="/">← Back</a>
+        <Link href="/">← Back</Link>
         <h1>Invalid country code</h1>
         <p>Missing route param: iso3</p>
       </main>
@@ -51,7 +59,7 @@ export default async function CountryPage(props: any) {
   if (!c) {
     return (
       <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
-        <a href="/">← Back</a>
+        <Link href="/">← Back</Link>
         <h1>{iso3}</h1>
         <p>Detail data is not available yet (ETL has not generated this country).</p>
       </main>
@@ -60,7 +68,7 @@ export default async function CountryPage(props: any) {
 
   return (
     <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
-      <a href="/">← Back</a>
+      <Link href="/">← Back</Link>
       <h1>
         {c.name} ({c.iso3})
       </h1>

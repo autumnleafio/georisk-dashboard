@@ -5,10 +5,11 @@ import { GeoJSON, MapContainer, TileLayer } from "react-leaflet";
 import type { GeoJsonObject, Feature, FeatureCollection, Geometry } from "geojson";
 import { useRouter } from "next/navigation";
 import L from "leaflet";
+import type { Layer } from "leaflet";
 
 // Fix default marker icon URLs for bundlers (even if we don't use markers today).
 // This prevents surprise "missing marker icon" issues later.
-delete (L.Icon.Default.prototype as any)._getIconUrl;
+delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: "/leaflet/marker-icon-2x.png",
   iconUrl: "/leaflet/marker-icon.png",
@@ -34,6 +35,10 @@ type HoverInfo = {
   confidence: number | null;
 };
 
+type FeatureProps = Record<string, unknown>;
+type CountryFeature = Feature<Geometry, FeatureProps>;
+type CountryCollection = FeatureCollection<Geometry, FeatureProps>;
+
 function indexByIso3(countries: CountrySummary[]): Record<string, CountrySummary> {
   const idx: Record<string, CountrySummary> = {};
   for (const c of countries) idx[c.iso3.toUpperCase()] = c;
@@ -51,26 +56,35 @@ function fillForScore(score: number | null): string {
   return "#22c55e"; // Low
 }
 
-function getIso3FromFeature(f: Feature<Geometry, any>): string | null {
+function getIso3FromFeature(f: CountryFeature): string | null {
   const p = f.properties ?? {};
-  const raw = (p.ISO_A3 ?? p.iso_a3 ?? p.ADM0_A3 ?? p.adm0_a3) as unknown;
+  const raw =
+    (p["ISO_A3"] ?? p["iso_a3"] ?? p["ADM0_A3"] ?? p["adm0_a3"]) as unknown;
+
   if (typeof raw !== "string") return null;
   const iso3 = raw.trim().toUpperCase();
   if (!iso3 || iso3 === "-99") return null;
   return iso3;
 }
 
-function getNameFromFeature(f: Feature<Geometry, any>): string {
+function getNameFromFeature(f: CountryFeature): string {
   const p = f.properties ?? {};
-  const raw = (p.ADMIN ?? p.admin ?? p.NAME ?? p.name ?? "Unknown") as unknown;
+  const raw = (p["ADMIN"] ?? p["admin"] ?? p["NAME"] ?? p["name"] ?? "Unknown") as unknown;
   return typeof raw === "string" ? raw : "Unknown";
+}
+
+/**
+ * Narrow a Leaflet layer to L.Path so we can call setStyle safely.
+ */
+function isPathLayer(layer: Layer): layer is L.Path {
+  return "setStyle" in layer;
 }
 
 export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Props) {
   const router = useRouter();
   const idx = useMemo(() => indexByIso3(countries), [countries]);
 
-  const [geo, setGeo] = useState<FeatureCollection | null>(null);
+  const [geo, setGeo] = useState<CountryCollection | null>(null);
   const [hover, setHover] = useState<HoverInfo | null>(null);
 
   useEffect(() => {
@@ -80,7 +94,9 @@ export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Pro
       const res = await fetch("/geo/countries.geojson", { cache: "force-cache" });
       if (!res.ok) throw new Error(`Failed to load GeoJSON: ${res.status}`);
       const data = (await res.json()) as GeoJsonObject;
-      if (!cancelled) setGeo(data as FeatureCollection);
+
+      // We expect a FeatureCollection; keep it typed for safer access.
+      if (!cancelled) setGeo(data as CountryCollection);
     }
 
     load().catch((e) => {
@@ -93,7 +109,7 @@ export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Pro
     };
   }, []);
 
-  const geoStyle = (feature?: Feature<Geometry, any>) => {
+  const geoStyle = (feature?: CountryFeature) => {
     if (!feature) return {};
     const iso3 = getIso3FromFeature(feature);
     const c = iso3 ? idx[iso3] : undefined;
@@ -107,7 +123,7 @@ export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Pro
     };
   };
 
-  const onEachFeature = (feature: Feature<Geometry, any>, layer: any) => {
+  const onEachFeature = (feature: CountryFeature, layer: Layer) => {
     const iso3 = getIso3FromFeature(feature);
     const name = getNameFromFeature(feature);
     const c = iso3 ? idx[iso3] : undefined;
@@ -120,11 +136,11 @@ export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Pro
           riskScore: c ? c.risk_score : null,
           confidence: c ? c.confidence : null,
         });
-        layer.setStyle({ weight: 1.2, fillOpacity: 0.95 });
+        if (isPathLayer(layer)) layer.setStyle({ weight: 1.2, fillOpacity: 0.95 });
       },
       mouseout: () => {
         setHover(null);
-        layer.setStyle({ weight: 0.6, fillOpacity: 0.85 });
+        if (isPathLayer(layer)) layer.setStyle({ weight: 0.6, fillOpacity: 0.85 });
       },
       click: () => {
         if (iso3) router.push(`/country/${iso3}`);
@@ -174,7 +190,13 @@ export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Pro
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
-          {geo && <GeoJSON data={geo as any} style={geoStyle as any} onEachFeature={onEachFeature} />}
+          {geo && (
+            <GeoJSON
+              data={geo}
+              style={geoStyle}
+              onEachFeature={onEachFeature}
+            />
+          )}
         </MapContainer>
       </div>
 

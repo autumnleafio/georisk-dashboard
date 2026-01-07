@@ -16,7 +16,7 @@ jobs:
           ls -la
 
   python:
-    name: Python checks (backend/pipeline if present)
+    name: Python checks (backend/pipeline)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +39,10 @@ jobs:
         run: |
           if [ -d "pipeline" ]; then ruff check pipeline; else echo "pipeline/ not present, skipping"; fi
 
-      - name: Test (if tests exist)
+      - name: Test pipeline (if tests exist)
         run: |
-          if [ -d "backend" ] || [ -d "pipeline" ]; then pytest -q || true; else echo "No python dirs, skipping"; fi
+          if [ -d "pipeline/tests" ]; then
+            PYTHONPATH=pipeline pytest -q pipeline/tests
+          else
+            echo "pipeline/tests not present, skipping"
+          fi

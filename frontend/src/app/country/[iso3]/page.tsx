@@ -2,62 +2,80 @@ type CountryDetail = {
   iso3: string;
   name: string;
   latest: { risk_score: number; confidence: number };
-  timeseries: Array<{
-    period: string;
-    risk_score: number;
-    drivers?: Record<string, number>;
-  }>;
-  notes?: string;
+  timeseries: { period: string; risk_score: number }[];
 };
 
-async function getCountry(iso3: string): Promise<CountryDetail> {
-  const base = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
+function apiBase(): string {
+  return process.env.INTERNAL_API_BASE ?? "http://localhost:8000";
+}
+
+async function getCountry(iso3: string): Promise<CountryDetail | null> {
+  const base = apiBase();
   const res = await fetch(`${base}/countries/${iso3}`, { cache: "no-store" });
-  if (!res.ok) throw new Error("Failed to fetch country detail");
+
+  if (res.status === 404) return null;
+
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    throw new Error(`Failed to fetch country ${iso3}: ${res.status} ${text}`);
+  }
   return res.json();
 }
 
-export default async function CountryPage({ params }: { params: { iso3: string } }) {
-  const iso3 = params.iso3.toUpperCase();
+function normalizeIso3(maybe: unknown): string | null {
+  if (typeof maybe === "string" && maybe.trim()) return maybe.trim().toUpperCase();
+  return null;
+}
+
+export default async function CountryPage(props: any) {
+  const maybeParams = props?.params ?? props;
+  const resolved = await Promise.resolve(maybeParams);
+
+  const iso3 =
+    normalizeIso3(resolved?.iso3) ??
+    normalizeIso3(resolved?.params?.iso3) ??
+    null;
+
+  if (!iso3) {
+    return (
+      <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
+        <a href="/">← Back</a>
+        <h1>Invalid country code</h1>
+        <p>Missing route param: iso3</p>
+      </main>
+    );
+  }
+
   const c = await getCountry(iso3);
 
+  if (!c) {
+    return (
+      <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
+        <a href="/">← Back</a>
+        <h1>{iso3}</h1>
+        <p>Detail data is not available yet (ETL has not generated this country).</p>
+      </main>
+    );
+  }
+
   return (
-    <main style={{ maxWidth: 960, margin: "0 auto", padding: 24, fontFamily: "system-ui, -apple-system, sans-serif" }}>
-      <p style={{ marginTop: 0 }}>
-        <a href="/" style={{ color: "#0b57d0", textDecoration: "none" }}>← Back</a>
+    <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
+      <a href="/">← Back</a>
+      <h1>
+        {c.name} ({c.iso3})
+      </h1>
+      <p>
+        Latest: <b>{c.latest.risk_score.toFixed(1)}</b> / {Math.round(c.latest.confidence * 100)}%
       </p>
 
-      <h1 style={{ fontSize: 28, marginBottom: 8 }}>{c.name} ({c.iso3})</h1>
-      <p style={{ marginTop: 0, color: "#444" }}>
-        Latest score: <b>{c.latest.risk_score.toFixed(1)}</b> &nbsp;|&nbsp; Confidence: <b>{Math.round(c.latest.confidence * 100)}%</b>
-      </p>
-
-      <h2 style={{ fontSize: 18, marginTop: 24 }}>Time series</h2>
-      <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 8 }}>
-        <thead>
-          <tr>
-            <th style={{ textAlign: "left", borderBottom: "1px solid #ddd", padding: "10px 8px" }}>Period</th>
-            <th style={{ textAlign: "right", borderBottom: "1px solid #ddd", padding: "10px 8px" }}>Risk score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {c.timeseries.map((p) => (
-            <tr key={p.period}>
-              <td style={{ borderBottom: "1px solid #eee", padding: "10px 8px" }}>{p.period}</td>
-              <td style={{ borderBottom: "1px solid #eee", padding: "10px 8px", textAlign: "right" }}>
-                {p.risk_score.toFixed(1)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      {c.notes ? (
-        <>
-          <h2 style={{ fontSize: 18, marginTop: 24 }}>Notes</h2>
-          <p style={{ color: "#444" }}>{c.notes}</p>
-        </>
-      ) : null}
+      <h2>Time series</h2>
+      <ul>
+        {c.timeseries.map((t) => (
+          <li key={t.period}>
+            {t.period}: {t.risk_score.toFixed(1)}
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

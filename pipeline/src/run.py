@@ -112,6 +112,9 @@ def run_local_etl(data_dir: Path) -> OutputPaths:
     outputs = build_outputs(data_dir)
     payloads = generate_curated_payloads()
 
+    # Ensure parent exists for mkdtemp dir
+    outputs.latest_dir.parent.mkdir(parents=True, exist_ok=True)
+
     # Write into a temp directory first, then swap into curated/latest
     tmp_root = Path(tempfile.mkdtemp(prefix="curated_tmp_", dir=str(outputs.latest_dir.parent)))
     tmp_latest = tmp_root  # this temp dir becomes the new "latest"

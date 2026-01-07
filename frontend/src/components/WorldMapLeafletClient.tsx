@@ -1,0 +1,207 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { GeoJSON, MapContainer, TileLayer } from "react-leaflet";
+import type { GeoJsonObject, Feature, FeatureCollection, Geometry } from "geojson";
+import { useRouter } from "next/navigation";
+import L from "leaflet";
+
+// Fix default marker icon URLs for bundlers (even if we don't use markers today).
+// This prevents surprise "missing marker icon" issues later.
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: "/leaflet/marker-icon-2x.png",
+  iconUrl: "/leaflet/marker-icon.png",
+  shadowUrl: "/leaflet/marker-shadow.png",
+});
+
+type CountrySummary = {
+  iso3: string;
+  name: string;
+  risk_score: number;
+  confidence: number;
+};
+
+type Props = {
+  countries: CountrySummary[];
+  heightPx?: number;
+};
+
+type HoverInfo = {
+  iso3: string;
+  name: string;
+  riskScore: number | null;
+  confidence: number | null;
+};
+
+function indexByIso3(countries: CountrySummary[]): Record<string, CountrySummary> {
+  const idx: Record<string, CountrySummary> = {};
+  for (const c of countries) idx[c.iso3.toUpperCase()] = c;
+  return idx;
+}
+
+/**
+ * Map a numeric score (0..100) to a simple color ramp.
+ * Intentionally coarse; we can refine (quantiles, legend, etc.) later.
+ */
+function fillForScore(score: number | null): string {
+  if (score == null) return "#f2f2f2";
+  if (score >= 70) return "#ef4444"; // High
+  if (score >= 40) return "#f59e0b"; // Medium
+  return "#22c55e"; // Low
+}
+
+function getIso3FromFeature(f: Feature<Geometry, any>): string | null {
+  const p = f.properties ?? {};
+  const raw = (p.ISO_A3 ?? p.iso_a3 ?? p.ADM0_A3 ?? p.adm0_a3) as unknown;
+  if (typeof raw !== "string") return null;
+  const iso3 = raw.trim().toUpperCase();
+  if (!iso3 || iso3 === "-99") return null;
+  return iso3;
+}
+
+function getNameFromFeature(f: Feature<Geometry, any>): string {
+  const p = f.properties ?? {};
+  const raw = (p.ADMIN ?? p.admin ?? p.NAME ?? p.name ?? "Unknown") as unknown;
+  return typeof raw === "string" ? raw : "Unknown";
+}
+
+export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Props) {
+  const router = useRouter();
+  const idx = useMemo(() => indexByIso3(countries), [countries]);
+
+  const [geo, setGeo] = useState<FeatureCollection | null>(null);
+  const [hover, setHover] = useState<HoverInfo | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      const res = await fetch("/geo/countries.geojson", { cache: "force-cache" });
+      if (!res.ok) throw new Error(`Failed to load GeoJSON: ${res.status}`);
+      const data = (await res.json()) as GeoJsonObject;
+      if (!cancelled) setGeo(data as FeatureCollection);
+    }
+
+    load().catch((e) => {
+      console.error(e);
+      if (!cancelled) setGeo(null);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const geoStyle = (feature?: Feature<Geometry, any>) => {
+    if (!feature) return {};
+    const iso3 = getIso3FromFeature(feature);
+    const c = iso3 ? idx[iso3] : undefined;
+
+    return {
+      fillColor: fillForScore(c ? c.risk_score : null),
+      fillOpacity: 0.85,
+      color: "#ffffff",
+      weight: 0.6,
+      opacity: 1,
+    };
+  };
+
+  const onEachFeature = (feature: Feature<Geometry, any>, layer: any) => {
+    const iso3 = getIso3FromFeature(feature);
+    const name = getNameFromFeature(feature);
+    const c = iso3 ? idx[iso3] : undefined;
+
+    layer.on({
+      mouseover: () => {
+        setHover({
+          iso3: iso3 ?? "N/A",
+          name,
+          riskScore: c ? c.risk_score : null,
+          confidence: c ? c.confidence : null,
+        });
+        layer.setStyle({ weight: 1.2, fillOpacity: 0.95 });
+      },
+      mouseout: () => {
+        setHover(null);
+        layer.setStyle({ weight: 0.6, fillOpacity: 0.85 });
+      },
+      click: () => {
+        if (iso3) router.push(`/country/${iso3}`);
+      },
+    });
+  };
+
+  return (
+    <div style={{ position: "relative", border: "1px solid #eee", borderRadius: 14, overflow: "hidden" }}>
+      {hover && (
+        <div
+          style={{
+            position: "absolute",
+            top: 12,
+            left: 12,
+            zIndex: 1000,
+            background: "rgba(255,255,255,0.95)",
+            border: "1px solid #eee",
+            borderRadius: 12,
+            padding: "10px 12px",
+            fontSize: 12,
+            maxWidth: 280,
+          }}
+        >
+          <div style={{ fontWeight: 700 }}>
+            {hover.name} ({hover.iso3})
+          </div>
+          <div>
+            Risk: <b>{hover.riskScore == null ? "N/A" : hover.riskScore.toFixed(1)}</b>
+          </div>
+          <div>Confidence: {hover.confidence == null ? "N/A" : `${Math.round(hover.confidence * 100)}%`}</div>
+          <div style={{ marginTop: 6, color: "#666" }}>Click a country to open details</div>
+        </div>
+      )}
+
+      <div style={{ height: heightPx }}>
+        <MapContainer
+          center={[20, 0]}
+          zoom={2}
+          minZoom={2}
+          scrollWheelZoom={false}
+          style={{ height: "100%", width: "100%" }}
+          worldCopyJump
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+
+          {geo && <GeoJSON data={geo as any} style={geoStyle as any} onEachFeature={onEachFeature} />}
+        </MapContainer>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          gap: 12,
+          alignItems: "center",
+          padding: 10,
+          borderTop: "1px solid #eee",
+          fontSize: 12,
+        }}
+      >
+        <span>
+          <span style={{ display: "inline-block", width: 10, height: 10, background: "#22c55e", borderRadius: 2, marginRight: 6 }} />
+          Low
+        </span>
+        <span>
+          <span style={{ display: "inline-block", width: 10, height: 10, background: "#f59e0b", borderRadius: 2, marginRight: 6 }} />
+          Medium
+        </span>
+        <span>
+          <span style={{ display: "inline-block", width: 10, height: 10, background: "#ef4444", borderRadius: 2, marginRight: 6 }} />
+          High
+        </span>
+        <span style={{ marginLeft: "auto", color: "#666" }}>Data coverage: {countries.length} countries</span>
+      </div>
+    </div>
+  );
+}

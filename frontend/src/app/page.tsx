@@ -1,3 +1,5 @@
+import WorldMapLeaflet from "@/components/WorldMapLeaflet";
+
 type Country = {
   iso3: string;
   name: string;
@@ -24,13 +26,20 @@ export default async function HomePage() {
   const countries = await getCountries();
 
   return (
-    <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
+    <main style={{ maxWidth: 1200, margin: "0 auto", padding: 24 }}>
       <h1>GeoRisk Dashboard (Dev)</h1>
       <p style={{ marginTop: 0, color: "#444" }}>
         Server-side fetch uses INTERNAL_API_BASE when running in Docker.
       </p>
 
-      <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 12 }}>
+      {/* === Dashboard map (top half) === */}
+      <section style={{ margin: "16px 0 18px" }}>
+        <WorldMapLeaflet countries={countries} heightPx={560} />
+      </section>
+
+      <table
+        style={{ width: "100%", borderCollapse: "collapse", marginTop: 12 }}
+      >
         <thead>
           <tr>
             <th style={{ textAlign: "left" }}>Country</th>
@@ -47,7 +56,9 @@ export default async function HomePage() {
               </td>
               <td>{c.iso3}</td>
               <td style={{ textAlign: "right" }}>{c.risk_score.toFixed(1)}</td>
-              <td style={{ textAlign: "right" }}>{Math.round(c.confidence * 100)}%</td>
+              <td style={{ textAlign: "right" }}>
+                {Math.round(c.confidence * 100)}%
+              </td>
             </tr>
           ))}
         </tbody>

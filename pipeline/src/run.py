@@ -120,6 +120,23 @@ def run_local_etl(data_dir: Path) -> OutputPaths:
     tmp_latest = tmp_root  # this temp dir becomes the new "latest"
 
     write_json(tmp_latest / "meta.json", payloads["meta"])
+
+    # Country details as split files (write first)
+    countries_dir = tmp_latest / "countries"
+    countries_dir.mkdir(parents=True, exist_ok=True)
+
+    for iso3, detail in payloads["country_details"].items():
+        write_json(countries_dir / f"{iso3}.json", detail)
+
+    # Now compute available ISO3 from actually-written files
+    available_iso3 = {p.stem for p in countries_dir.glob("*.json")}
+
+    # Keep only countries that have a detail JSON file under countries/<ISO3>.json
+    payloads["countries"] = [
+        c for c in payloads["countries"]
+        if c.get("iso3") in available_iso3
+    ]
+
     write_json(tmp_latest / "countries.json", payloads["countries"])
 
     # Country details as split files

@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GeoJSON, MapContainer, TileLayer } from "react-leaflet";
-import type { GeoJsonObject, Feature, FeatureCollection, Geometry } from "geojson";
-import { useRouter } from "next/navigation";
+import type {
+  GeoJsonObject,
+  Feature,
+  FeatureCollection,
+  Geometry,
+} from "geojson";
 import L from "leaflet";
 import type { Layer } from "leaflet";
 
 // Fix default marker icon URLs for bundlers (even if we don't use markers today).
 // This prevents surprise "missing marker icon" issues later.
-delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
+delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })
+  ._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: "/leaflet/marker-icon-2x.png",
   iconUrl: "/leaflet/marker-icon.png",
@@ -39,7 +44,9 @@ type FeatureProps = Record<string, unknown>;
 type CountryFeature = Feature<Geometry, FeatureProps>;
 type CountryCollection = FeatureCollection<Geometry, FeatureProps>;
 
-function indexByIso3(countries: CountrySummary[]): Record<string, CountrySummary> {
+function indexByIso3(
+  countries: CountrySummary[],
+): Record<string, CountrySummary> {
   const idx: Record<string, CountrySummary> = {};
   for (const c of countries) idx[c.iso3.toUpperCase()] = c;
   return idx;
@@ -57,19 +64,24 @@ function fillForScore(score: number | null): string {
 }
 
 function getIso3FromFeature(f: CountryFeature): string | null {
-  const p = f.properties ?? {};
-  const raw =
-    (p["ISO_A3"] ?? p["iso_a3"] ?? p["ADM0_A3"] ?? p["adm0_a3"]) as unknown;
+  const p = (f.properties ?? {}) as Record<string, unknown>;
+
+  // This GeoJSON dataset stores ISO3 here.
+  const raw = p["ISO3166-1-Alpha-3"];
 
   if (typeof raw !== "string") return null;
+
   const iso3 = raw.trim().toUpperCase();
+
+  // Some datasets use placeholders like "-99".
   if (!iso3 || iso3 === "-99") return null;
+
   return iso3;
 }
 
 function getNameFromFeature(f: CountryFeature): string {
-  const p = f.properties ?? {};
-  const raw = (p["ADMIN"] ?? p["admin"] ?? p["NAME"] ?? p["name"] ?? "Unknown") as unknown;
+  const p = (f.properties ?? {}) as Record<string, unknown>;
+  const raw = p["name"];
   return typeof raw === "string" ? raw : "Unknown";
 }
 
@@ -80,18 +92,25 @@ function isPathLayer(layer: Layer): layer is L.Path {
   return "setStyle" in layer;
 }
 
-export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Props) {
-  const router = useRouter();
+export default function WorldMapLeafletClient({
+  countries,
+  heightPx = 520,
+}: Props) {
   const idx = useMemo(() => indexByIso3(countries), [countries]);
 
   const [geo, setGeo] = useState<CountryCollection | null>(null);
   const [hover, setHover] = useState<HoverInfo | null>(null);
 
+  // Delay hover clearing to reduce flicker at polygon boundaries.
+  const clearTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
     let cancelled = false;
 
     async function load() {
-      const res = await fetch("/geo/countries.geojson", { cache: "force-cache" });
+      const res = await fetch("/geo/countries.geojson", {
+        cache: "force-cache",
+      });
       if (!res.ok) throw new Error(`Failed to load GeoJSON: ${res.status}`);
       const data = (await res.json()) as GeoJsonObject;
 
@@ -106,6 +125,12 @@ export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Pro
 
     return () => {
       cancelled = true;
+
+      // Cleanup timer on unmount.
+      if (clearTimerRef.current != null) {
+        window.clearTimeout(clearTimerRef.current);
+        clearTimerRef.current = null;
+      }
     };
   }, []);
 
@@ -130,52 +155,54 @@ export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Pro
 
     layer.on({
       mouseover: () => {
+        // Cancel any pending clear to avoid flicker.
+        if (clearTimerRef.current != null) {
+          window.clearTimeout(clearTimerRef.current);
+          clearTimerRef.current = null;
+        }
+
         setHover({
           iso3: iso3 ?? "N/A",
           name,
           riskScore: c ? c.risk_score : null,
           confidence: c ? c.confidence : null,
         });
-        if (isPathLayer(layer)) layer.setStyle({ weight: 1.2, fillOpacity: 0.95 });
+
+        if (isPathLayer(layer))
+          layer.setStyle({ weight: 1.2, fillOpacity: 0.95 });
       },
+
       mouseout: () => {
-        setHover(null);
-        if (isPathLayer(layer)) layer.setStyle({ weight: 0.6, fillOpacity: 0.85 });
+        // Delay clear slightly to reduce rapid enter/leave flicker.
+        clearTimerRef.current = window.setTimeout(() => {
+          setHover(null);
+          clearTimerRef.current = null;
+        }, 120);
+
+        if (isPathLayer(layer))
+          layer.setStyle({ weight: 0.6, fillOpacity: 0.85 });
       },
+
       click: () => {
-        if (iso3) router.push(`/country/${iso3}`);
+        if (!iso3) return;
+
+        // Navigate to the country page. (The page handles 404 gracefully.)
+        window.location.assign(`/country/${iso3}`);
       },
     });
   };
 
   return (
-    <div style={{ position: "relative", border: "1px solid #eee", borderRadius: 14, overflow: "hidden" }}>
-      {hover && (
-        <div
-          style={{
-            position: "absolute",
-            top: 12,
-            left: 12,
-            zIndex: 1000,
-            background: "rgba(255,255,255,0.95)",
-            border: "1px solid #eee",
-            borderRadius: 12,
-            padding: "10px 12px",
-            fontSize: 12,
-            maxWidth: 280,
-          }}
-        >
-          <div style={{ fontWeight: 700 }}>
-            {hover.name} ({hover.iso3})
-          </div>
-          <div>
-            Risk: <b>{hover.riskScore == null ? "N/A" : hover.riskScore.toFixed(1)}</b>
-          </div>
-          <div>Confidence: {hover.confidence == null ? "N/A" : `${Math.round(hover.confidence * 100)}%`}</div>
-          <div style={{ marginTop: 6, color: "#666" }}>Click a country to open details</div>
-        </div>
-      )}
-
+    <div
+      style={{
+        position: "relative",
+        border: "1px solid #e5e5e5",
+        borderRadius: 14,
+        overflow: "hidden",
+        background: "#fff",
+        color: "#111",
+      }}
+    >
       <div style={{ height: heightPx }}>
         <MapContainer
           center={[20, 0]}
@@ -200,29 +227,93 @@ export default function WorldMapLeafletClient({ countries, heightPx = 520 }: Pro
         </MapContainer>
       </div>
 
+      {/* Fixed info bar (no overlap with the map, no flicker). */}
       <div
         style={{
           display: "flex",
           gap: 12,
           alignItems: "center",
           padding: 10,
-          borderTop: "1px solid #eee",
+          borderTop: "1px solid #e5e5e5",
           fontSize: 12,
+          background: "#fff",
+          color: "#111",
         }}
       >
+        {/* Legend */}
         <span>
-          <span style={{ display: "inline-block", width: 10, height: 10, background: "#22c55e", borderRadius: 2, marginRight: 6 }} />
+          <span
+            style={{
+              display: "inline-block",
+              width: 10,
+              height: 10,
+              background: "#22c55e",
+              borderRadius: 2,
+              marginRight: 6,
+            }}
+          />
           Low
         </span>
         <span>
-          <span style={{ display: "inline-block", width: 10, height: 10, background: "#f59e0b", borderRadius: 2, marginRight: 6 }} />
+          <span
+            style={{
+              display: "inline-block",
+              width: 10,
+              height: 10,
+              background: "#f59e0b",
+              borderRadius: 2,
+              marginRight: 6,
+            }}
+          />
           Medium
         </span>
         <span>
-          <span style={{ display: "inline-block", width: 10, height: 10, background: "#ef4444", borderRadius: 2, marginRight: 6 }} />
+          <span
+            style={{
+              display: "inline-block",
+              width: 10,
+              height: 10,
+              background: "#ef4444",
+              borderRadius: 2,
+              marginRight: 6,
+            }}
+          />
           High
         </span>
-        <span style={{ marginLeft: "auto", color: "#666" }}>Data coverage: {countries.length} countries</span>
+
+        {/* Hover info */}
+        <span style={{ marginLeft: 14, color: "#444" }}>
+          {hover ? (
+            <>
+              <b style={{ color: "#111" }}>
+                {hover.name} ({hover.iso3})
+              </b>
+              {" — "}
+              Risk:{" "}
+              <b style={{ color: "#111" }}>
+                {hover.riskScore == null ? "N/A" : hover.riskScore.toFixed(1)}
+              </b>
+              {" — "}
+              Conf:{" "}
+              <b style={{ color: "#111" }}>
+                {hover.confidence == null
+                  ? "N/A"
+                  : `${Math.round(hover.confidence * 100)}%`}
+              </b>
+              {" — "}
+              <span style={{ color: "#666" }}>Click to open details</span>
+            </>
+          ) : (
+            <span style={{ color: "#666" }}>
+              Hover a country to preview, click to open details
+            </span>
+          )}
+        </span>
+
+        {/* Coverage */}
+        <span style={{ marginLeft: "auto", color: "#666" }}>
+          Data coverage: {countries.length} countries
+        </span>
       </div>
     </div>
   );

@@ -7,9 +7,9 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from src.curated.config import get_int
 
 # World Bank indicator codes (v2).
-# You can swap these later without changing the loader interface.
 INDICATORS: Dict[str, str] = {
     "gdp_current_usd": "NY.GDP.MKTP.CD",
     "population": "SP.POP.TOTL",
@@ -53,23 +53,19 @@ def _extract_pages(meta: Any) -> Tuple[int, int]:
 def _wb_is_aggregate_or_invalid_country(item: dict) -> bool:
     """
     World Bank /country API includes "Aggregates" (regions / income groups / world totals).
-    We want only sovereign countries, so exclude those rows.
+    We want only country-like rows, so exclude aggregates and invalid entries.
     """
     region = item.get("region") or {}
     region_value = (region.get("value") or "").strip()
 
-    # Aggregates (World, High income, East Asia & Pacific, etc.)
     if region_value == "Aggregates":
         return True
 
-    # Invalid/missing codes
     iso3 = (item.get("id") or "").strip()
     iso2 = (item.get("iso2Code") or "").strip()
     if not iso3 or not iso2:
         return True
-
-    # World Bank typically uses ISO3 in "id". Keep it strict.
-    if len(iso3) != 3:
+    if len(iso3) != 3 or len(iso2) != 2:
         return True
 
     return False
@@ -78,16 +74,14 @@ def _wb_is_aggregate_or_invalid_country(item: dict) -> bool:
 def _list_all_countries(raw_dir: Path, as_of: str) -> List[CountryInfo]:
     """
     Fetch ALL countries from World Bank Country API with pagination.
-    We exclude aggregates and invalid rows.
     """
     raw_dir.mkdir(parents=True, exist_ok=True)
 
     out: List[CountryInfo] = []
 
-    # World Bank: /country?format=json&page=N&per_page=...
     page = 1
     pages = 1
-    per_page = 300
+    per_page = get_int("worldbank", "country_per_page", 300)
 
     while page <= pages:
         url = _wb_url(
@@ -100,7 +94,7 @@ def _list_all_countries(raw_dir: Path, as_of: str) -> List[CountryInfo]:
         )
         payload = _http_get_json(url)
 
-        # Cache raw payload for reproducibility
+        # Cache each page for reproducibility/debugging.
         (raw_dir / f"worldbank_countries_{as_of}_page{page}.json").write_text(
             json.dumps(payload, indent=2),
             encoding="utf-8",
@@ -116,39 +110,21 @@ def _list_all_countries(raw_dir: Path, as_of: str) -> List[CountryInfo]:
             for item in data:
                 if not isinstance(item, dict):
                     continue
-
-                # Exclude aggregates and invalid rows
                 if _wb_is_aggregate_or_invalid_country(item):
                     continue
 
-                iso2 = item.get("iso2Code")
-                iso3 = item.get("id")
-                name = item.get("name")
+                iso2 = str(item.get("iso2Code") or "").strip().upper()
+                iso3 = str(item.get("id") or "").strip().upper()
+                name = str(item.get("name") or "").strip()
 
-                if not isinstance(iso2, str) or len(iso2) != 2:
-                    continue
-                if not isinstance(iso3, str) or len(iso3) != 3:
-                    continue
-                if not isinstance(name, str) or not name.strip():
+                if len(iso2) != 2 or len(iso3) != 3 or not name:
                     continue
 
-                iso3_u = iso3.strip().upper()
-
-                # Extra safety: exclude known non-country codes if any slip in
-                if iso3_u in {"WLD"}:
-                    continue
-
-                out.append(
-                    CountryInfo(
-                        iso2=iso2.strip().upper(),
-                        iso3=iso3_u,
-                        name=name.strip(),
-                    )
-                )
+                out.append(CountryInfo(iso2=iso2, iso3=iso3, name=name))
 
         page += 1
 
-    # Deduplicate by ISO3
+    # Deduplicate by ISO3, keep first name.
     seen: set[str] = set()
     dedup: List[CountryInfo] = []
     for c in out:
@@ -160,13 +136,7 @@ def _list_all_countries(raw_dir: Path, as_of: str) -> List[CountryInfo]:
     return dedup
 
 
-def _indicator_url(
-    iso3_list: List[str],
-    indicator: str,
-    year_from: int,
-    year_to: int,
-    page: int,
-) -> str:
+def _indicator_url(iso3_list: List[str], indicator: str, year_from: int, year_to: int, page: int) -> str:
     # /country/JPN;USA/indicator/SP.POP.TOTL?format=json&date=2020:2024&per_page=...&page=...
     path = f"/country/{';'.join(iso3_list)}/indicator/{indicator}"
     return _wb_url(
@@ -183,7 +153,7 @@ def _indicator_url(
 def _latest_value_by_iso3(payload: Any) -> Dict[str, Optional[float]]:
     """
     World Bank JSON is typically: [meta, data[]]
-    Choose latest non-null value per country.
+    Choose the latest non-null value per country.
     """
     out: Dict[str, Optional[float]] = {}
     best_year: Dict[str, int] = {}
@@ -203,9 +173,11 @@ def _latest_value_by_iso3(payload: Any) -> Dict[str, Optional[float]]:
         iso3 = None
         if isinstance(country, dict):
             iso3 = country.get("id")
+
         if not isinstance(iso3, str) or len(iso3) != 3:
             continue
-        iso3_u = iso3.upper()
+
+        iso3 = iso3.upper()
 
         v = item.get("value")
         if v is None:
@@ -221,9 +193,9 @@ def _latest_value_by_iso3(payload: Any) -> Dict[str, Optional[float]]:
         except (TypeError, ValueError):
             continue
 
-        if iso3_u not in best_year or y > best_year[iso3_u]:
-            best_year[iso3_u] = y
-            out[iso3_u] = fv
+        if iso3 not in best_year or y > best_year[iso3]:
+            best_year[iso3] = y
+            out[iso3] = fv
 
     return out
 
@@ -268,24 +240,18 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
     raw_dir.mkdir(parents=True, exist_ok=True)
 
     year_to = _as_of_year(as_of)
-    year_from = max(1960, year_to - 5)
+    years = get_int("worldbank", "indicator_years", 5)
+    year_from = max(1960, year_to - years)
 
-    # 1) Get all countries (paged)
     countries_all = _list_all_countries(raw_dir=raw_dir, as_of=as_of)
-
-    # Keep only ISO3 list
     iso3_all = [c.iso3 for c in countries_all]
 
-    # 2) Fetch indicators (chunked to avoid huge URL)
-    # World Bank supports multiple countries using ; separator.
-    # We'll chunk to keep URL length reasonable.
-    chunk_size = 80
+    chunk_size = get_int("worldbank", "indicator_chunk_size", 80)
 
     gdp_latest: Dict[str, Optional[float]] = {}
     pop_latest: Dict[str, Optional[float]] = {}
 
     for group in _chunk(iso3_all, chunk_size):
-        # GDP pages
         p = 1
         pages = 1
         while p <= pages:
@@ -296,11 +262,9 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
                 encoding="utf-8",
             )
             pages = _extract_indicator_pages(payload)
-            vals = _latest_value_by_iso3(payload)
-            gdp_latest.update(vals)
+            gdp_latest.update(_latest_value_by_iso3(payload))
             p += 1
 
-        # Population pages
         p = 1
         pages = 1
         while p <= pages:
@@ -311,19 +275,17 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
                 encoding="utf-8",
             )
             pages = _extract_indicator_pages(payload)
-            vals = _latest_value_by_iso3(payload)
-            pop_latest.update(vals)
+            pop_latest.update(_latest_value_by_iso3(payload))
             p += 1
 
-    # 3) Simple placeholder scoring (GDP per capita inverted)
     gdp_pc_by_iso3: Dict[str, Optional[float]] = {}
     for iso3 in iso3_all:
         g = gdp_latest.get(iso3)
-        p = pop_latest.get(iso3)
-        if g is None or p is None or p <= 0:
+        p_ = pop_latest.get(iso3)
+        if g is None or p_ is None or p_ <= 0:
             gdp_pc_by_iso3[iso3] = None
         else:
-            gdp_pc_by_iso3[iso3] = float(g) / float(p)
+            gdp_pc_by_iso3[iso3] = float(g) / float(p_)
 
     values = [v for v in gdp_pc_by_iso3.values() if isinstance(v, float)]
     mn, mx = _safe_minmax(values)
@@ -339,7 +301,7 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
             risk = 50.0
             conf = 0.2
         else:
-            # richer => lower risk (placeholder)
+            # Richer => lower risk (placeholder)
             score = _normalize_0_100(gdp_pc, mn, mx)
             risk = 100.0 - score
             conf = 0.7

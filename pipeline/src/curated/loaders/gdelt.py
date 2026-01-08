@@ -1,20 +1,22 @@
 from __future__ import annotations
 
 import json
-import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-# Reuse the World Bank country list so we can cover the world (ISO2 + ISO3 + name)
+
+from src.curated.config import get_float, get_int, get_list, get_section
 from src.curated.loaders.worldbank import _list_all_countries  # type: ignore
 
-# GDELT 2.1 DOC API (no API key required)
+# GDELT DOC 2.1 endpoint (no API key required).
 GDELT_BASE = "https://api.gdeltproject.org/api/v2/doc/doc"
 USER_AGENT = "georisk-dashboard-dev/0.1"
+
 
 def _gdelt_url(params: Dict[str, str]) -> str:
     return f"{GDELT_BASE}?{urlencode(params)}"
@@ -39,6 +41,9 @@ def _as_of_range_utc(as_of: str, days: int) -> Tuple[str, str]:
 
 
 def _read_url_text(url: str) -> str:
+    """
+    Fetch response as text (do not assume JSON).
+    """
     req = Request(url, headers={"User-Agent": USER_AGENT})
     with urlopen(req, timeout=60) as r:
         raw = r.read()
@@ -48,8 +53,7 @@ def _read_url_text(url: str) -> str:
 def _http_get_json_with_retry(url: str, retries: int = 4) -> Any:
     """
     Fetch JSON with retry/backoff.
-    - Retries on 429/5xx and transient network/parse errors.
-    - Handles non-JSON / empty responses defensively.
+    Retries on 429/5xx and on transient parse errors / empty bodies.
     """
     backoff = 1.0
     last_err: Exception | None = None
@@ -59,9 +63,11 @@ def _http_get_json_with_retry(url: str, retries: int = 4) -> Any:
             text = _read_url_text(url).strip()
             if not text:
                 raise ValueError("Empty response body")
+
             if not (text.startswith("{") or text.startswith("[")):
                 snippet = text[:200].replace("\n", "\\n")
                 raise ValueError(f"Non-JSON response (snippet): {snippet}")
+
             return json.loads(text)
 
         except HTTPError as e:
@@ -84,7 +90,7 @@ def _http_get_json_with_retry(url: str, retries: int = 4) -> Any:
 
 def _timeline_total(payload: Any) -> Optional[float]:
     """
-    Extract total volume from a timeline response.
+    Extract total volume from a timelinevol response.
     Expected shape: {"timeline":[{"date":"...","value":N}, ...], ...}
     """
     if not isinstance(payload, dict):
@@ -115,98 +121,135 @@ def _normalize_0_100(x: float, mn: float, mx: float) -> float:
     return max(0.0, min(100.0, (x - mn) / (mx - mn) * 100.0))
 
 
-def _fetch_timelinevol_for_iso2(
-    *,
-    iso2: str,
-    as_of: str,
-    raw_dir: Path,
-    start_dt: str,
-    end_dt: str,
-) -> Optional[float]:
+def _keywords_query() -> str:
     """
-    Fetch timeline volume for one country (ISO2).
-    Returns None if the request fails or yields no usable data.
+    Build an OR keyword query from config.
+
+    Read order:
+      1) sources.event.keywords_or (via get_list("gdelt","keywords_or") fallback)
+      2) default minimal set
+
+    Output example:
+      (protest OR riot OR strike)
     """
-    cache_json = raw_dir / f"gdelt_event_timelinevol_{as_of}_{iso2}.json"
-    cache_err = raw_dir / f"gdelt_event_timelinevol_{as_of}_{iso2}.error.txt"
+    kws = [str(x).strip() for x in get_list("gdelt", "keywords_or")]
+    kws = [k for k in kws if k]
+    if not kws:
+        kws = ["protest", "riot", "strike"]
 
-    # Use cache if available (helps repeat runs)
-    if cache_json.exists():
-        try:
-            payload = json.loads(cache_json.read_text(encoding="utf-8"))
-            return _timeline_total(payload)
-        except Exception:
-            pass
+    def esc(term: str) -> str:
+        # Wrap multi-word terms in quotes.
+        if re.search(r"\s", term):
+            return f'"{term}"'
+        return term
 
-    # GDELT supports sourceCountry:JP style queries (ISO2 recommended)
-    url = _gdelt_url(
-        {
-            "query": f"sourceCountry:{iso2}",
-            "mode": "timelinevol",
-            "format": "json",
-            "startdatetime": start_dt,
-            "enddatetime": end_dt,
-        }
-    )
+    joined = " OR ".join(esc(k) for k in kws)
+    return f"({joined})"
 
-    try:
-        payload = _http_get_json_with_retry(url, retries=4)
-        cache_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        return _timeline_total(payload)
-    except Exception as e:
-        cache_err.write_text(f"{type(e).__name__}: {e}\nURL: {url}\n", encoding="utf-8")
-        return None
+
+def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
+    """
+    Optional base loader so BASE_SOURCE=gdelt remains usable in experiments.
+
+    Recommended usage:
+      base = worldbank, event = gdelt
+
+    Output schema:
+      - iso3, name, risk_score, confidence
+    """
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    max_countries = get_int("gdelt", "max_countries", 0)  # 0 = no limit
+    countries_all = _list_all_countries(raw_dir=raw_dir, as_of=as_of)
+    if max_countries > 0:
+        countries_all = countries_all[:max_countries]
+
+    return [
+        {"iso3": c.iso3, "name": c.name, "risk_score": 50.0, "confidence": 0.2}
+        for c in countries_all
+    ]
 
 
 def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
     """
-    Event loader (GDELT).
+    GDELT event loader (country-level hit volume, summed over timelinevol).
 
-    Contract:
-      - Return ISO3 -> event_score (0..100) ONLY for countries we successfully fetched.
-      - If a country could not be fetched, it must be omitted from the dict.
-        (This makes coverage_event accurate in build.py: iso3 in event_by_iso3)
+    Returns:
+      { ISO3 -> event_score_0_100 }
+
+    Query strategy (minimal & conservative):
+      ("<Country Name>") AND (<keywords_or>)
+
+    This avoids relying on potentially unsupported operators and also makes it
+    very unlikely to count sports victory news unless it matches the risk keywords.
     """
     raw_dir.mkdir(parents=True, exist_ok=True)
 
-    window_days = int((os.getenv("GDELT_WINDOW_DAYS") or "7").strip())
-    throttle_s = float((os.getenv("GDELT_THROTTLE_SEC") or "0.15").strip())
-    max_countries = int((os.getenv("GDELT_MAX_COUNTRIES") or "0").strip())  # 0 = no limit
+    window_days = get_int("gdelt", "window_days", 7)
+    throttle_s = get_float("gdelt", "throttle_sec", 0.15)
+    max_countries = get_int("gdelt", "max_countries", 0)  # 0 = no limit
+
+    start_dt, end_dt = _as_of_range_utc(as_of, days=window_days)
+    kw = _keywords_query()
 
     countries_all = _list_all_countries(raw_dir=raw_dir, as_of=as_of)
     if max_countries > 0:
         countries_all = countries_all[:max_countries]
 
-    start_dt, end_dt = _as_of_range_utc(as_of, days=window_days)
-
-    # 1) Fetch raw volumes for countries we could successfully query
-    vol_by_iso3: Dict[str, float] = {}
-    volumes: list[float] = []
+    vol_by_iso3: Dict[str, Optional[float]] = {}
 
     for c in countries_all:
-        vol = _fetch_timelinevol_for_iso2(
-            iso2=c.iso2,
-            as_of=as_of,
-            raw_dir=raw_dir,
-            start_dt=start_dt,
-            end_dt=end_dt,
-        )
-        if vol is not None:
-            vol_by_iso3[c.iso3] = float(vol)
-            volumes.append(float(vol))
+        iso3 = c.iso3
 
-        # Avoid hammering the public endpoint
+        # Country-about query:
+        # Use exact phrase for the country name to reduce noise.
+        q = f'("{c.name}") AND {kw}'
+
+        cache_json = raw_dir / f"gdelt_event_{as_of}_{iso3}.json"
+        cache_err = raw_dir / f"gdelt_event_{as_of}_{iso3}.error.txt"
+
+        if cache_json.exists():
+            try:
+                payload = json.loads(cache_json.read_text(encoding="utf-8"))
+                vol_by_iso3[iso3] = _timeline_total(payload)
+                continue
+            except Exception:
+                pass
+
+        url = _gdelt_url(
+            {
+                "query": q,
+                "mode": "timelinevol",
+                "format": "json",
+                "startdatetime": start_dt,
+                "enddatetime": end_dt,
+            }
+        )
+
+        try:
+            payload = _http_get_json_with_retry(url, retries=4)
+            cache_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            vol_by_iso3[iso3] = _timeline_total(payload)
+        except Exception as e:
+            vol_by_iso3[iso3] = None
+            cache_err.write_text(f"{type(e).__name__}: {e}\nURL: {url}\n", encoding="utf-8")
+
         time.sleep(throttle_s)
 
-    if not volumes:
-        return {}
+    values = [v for v in vol_by_iso3.values() if isinstance(v, (int, float))]
+    if values:
+        mn = float(min(values))
+        mx = float(max(values))
+    else:
+        mn, mx = 0.0, 1.0
 
-    mn = float(min(volumes))
-    mx = float(max(volumes))
-
-    # 2) Normalize volumes into 0..100 score
     out: Dict[str, float] = {}
-    for iso3, vol in vol_by_iso3.items():
-        out[iso3] = float(round(_normalize_0_100(vol, mn, mx), 1))
+    for iso3, v in vol_by_iso3.items():
+        if v is None:
+            score = 0.0
+        else:
+            score = _normalize_0_100(float(v), mn, mx)
+        out[iso3] = float(round(score, 1))
 
     return out
+    

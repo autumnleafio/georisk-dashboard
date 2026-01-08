@@ -85,7 +85,7 @@ export default function DashboardClient({ countries }: Props) {
               lineHeight: 1.2,
             }}
           >
-            Clear filter
+            Clear
           </button>
         )}
       </div>
@@ -95,7 +95,7 @@ export default function DashboardClient({ countries }: Props) {
         style={{
           margin: "10px 0 18px",
           display: "grid",
-          gridTemplateColumns: "minmax(0, 1fr) 340px",
+          gridTemplateColumns: "minmax(0, 1fr) 420px",
           gap: 12,
           alignItems: "start",
         }}

@@ -132,8 +132,8 @@ def atomic_publish_snapshot_and_latest(
 def run_local_etl(data_dir: Path, as_of: str) -> OutputPaths:
     outputs = build_outputs(data_dir)
 
-    # Build curated payloads (this is where you swap real data later)
-    payloads: Dict[str, Any] = build_payloads(as_of=as_of, last_updated_utc=utc_now_iso())
+    # Build curated payloads
+    payloads: Dict[str, Any] = build_payloads(as_of=as_of)
 
     # Ensure curated dir exists for mkdtemp dir
     outputs.curated_dir.mkdir(parents=True, exist_ok=True)

@@ -2,25 +2,47 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Dict, List, Callable
+from typing import Any, Callable, Dict, List, Optional
+
+BaseLoader = Callable[..., List[Dict[str, Any]]]
+EventLoader = Callable[..., Dict[str, float]]
 
 
-Loader = Callable[[str, Path], List[Dict[str, object]]]
-
-
-def select_base_loader() -> Loader:
+def select_base_loader() -> BaseLoader:
     """
-    Select the base data loader.
+    Select the base (structural) dataset loader.
 
-    Use:
-      - CURATED_SOURCE=external  -> external API loader (src.sources.base_http)
-      - CURATED_SOURCE=dummy     -> dummy loader (src.sources.base_dummy)
+    Env:
+      BASE_SOURCE=dummy|worldbank|gdelt
     """
-    src = os.environ.get("CURATED_SOURCE", "dummy").strip().lower()
+    src = (os.getenv("BASE_SOURCE") or "dummy").strip().lower()
 
-    if src == "external":
-        from src.sources.base_http import load_base as load_base_external
-        return load_base_external
+    if src == "worldbank":
+        from src.curated.loaders.worldbank import load_base  # type: ignore
+        return load_base
 
-    from src.sources.base_dummy import load_base as load_base_dummy
-    return load_base_dummy
+    if src == "gdelt":
+        # Not recommended as "base", but kept for backward compatibility.
+        from src.curated.loaders.gdelt import load_base  # type: ignore
+        return load_base
+
+    from src.curated.loaders.dummy import load_base  # type: ignore
+    return load_base
+
+
+def select_event_loader() -> Optional[EventLoader]:
+    """
+    Select the event dataset loader (e.g., news intensity).
+
+    Env:
+      EVENT_SOURCE=none|gdelt
+    """
+    src = (os.getenv("EVENT_SOURCE") or "none").strip().lower()
+    if src in {"", "none", "off"}:
+        return None
+
+    if src == "gdelt":
+        from src.curated.loaders.gdelt import load_event  # type: ignore
+        return load_event
+
+    raise ValueError(f"Unknown EVENT_SOURCE: {src}")

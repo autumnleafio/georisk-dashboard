@@ -2,14 +2,16 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, List, Optional
 
-from src.curated.source_select import select_base_loader
+from src.curated.country_detail import build_country_detail_v1
+from src.curated.source_select import select_base_loader, select_event_loader
+
 
 WEIGHTS: Dict[str, float] = {"base": 0.60, "event": 0.25, "cyber": 0.15}
 
 
-def utc_now_iso() -> str:
+def _utc_now_iso() -> str:
     return (
         datetime.now(timezone.utc)
         .replace(microsecond=0)
@@ -18,57 +20,121 @@ def utc_now_iso() -> str:
     )
 
 
-def build_country_detail_v1(iso3: str, name: str, risk_score: float, confidence: float) -> Dict[str, Any]:
-    """
-    Build a stable country detail schema. Values can be placeholders for now.
-    """
-    base = float(risk_score)
-    event = 0.0
-    cyber = 0.0
-    total = base
+def _clamp_0_100(x: float) -> float:
+    return max(0.0, min(100.0, float(x)))
 
-    return {
-        "iso3": iso3,
-        "name": name,
-        "score": {
-            "total": total,
-            "base": base,
-            "event": event,
-            "cyber": cyber,
-            "weights": WEIGHTS,
-        },
-        "confidence": float(confidence),
-        "coverage": {"base": True, "event": False, "cyber": False},
-        "notes": "Curated payload (base/event/cyber placeholders).",
-    }
+
+def _safe_float(x: Any) -> Optional[float]:
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def _merge_total(base: float, event: float, cyber: float) -> float:
+    return _clamp_0_100(
+        WEIGHTS["base"] * base + WEIGHTS["event"] * event + WEIGHTS["cyber"] * cyber
+    )
 
 
 def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
     """
-    Build curated outputs from a selected source.
+    Build curated outputs from selected sources.
+
+    - Base loader returns: [{iso3,name,risk_score,confidence}]
+    - Event loader returns: {iso3: event_score_0_100}
     """
     raw_dir = data_dir / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
 
     load_base = select_base_loader()
-    countries = load_base(as_of=as_of, raw_dir=raw_dir)
+    load_event = select_event_loader()
+
+    # 1) Base (structural) dataset
+    base_rows: List[Dict[str, Any]] = load_base(as_of=as_of, raw_dir=raw_dir)  # type: ignore
+
+    base_by_iso3: Dict[str, Dict[str, Any]] = {}
+    for r in base_rows:
+        iso3 = str(r.get("iso3") or "").strip().upper()
+        if len(iso3) != 3:
+            continue
+        base_by_iso3[iso3] = {
+            "iso3": iso3,
+            "name": str(r.get("name") or iso3).strip(),
+            "base": _safe_float(r.get("risk_score")),
+            "base_conf": _safe_float(r.get("confidence")),
+        }
+
+    # 2) Event dataset (optional)
+    event_by_iso3: Dict[str, float] = {}
+    if load_event is not None:
+        event_by_iso3 = load_event(as_of=as_of, raw_dir=raw_dir)  # type: ignore
+
+        cleaned: Dict[str, float] = {}
+        for k, v in event_by_iso3.items():
+            kk = str(k).strip().upper()
+            if len(kk) != 3:
+                continue
+            vv = _safe_float(v)
+            if vv is None:
+                continue
+            cleaned[kk] = _clamp_0_100(vv)
+        event_by_iso3 = cleaned
+
+    # 3) Build final countries list (risk_score = TOTAL)
+    countries: List[Dict[str, Any]] = []
+    country_details: Dict[str, Any] = {}
+
+    for iso3, b in sorted(base_by_iso3.items(), key=lambda x: x[0]):
+        base_score = b["base"]
+        base_conf = b["base_conf"]
+
+        if base_score is None:
+            base_score = 50.0
+        if base_conf is None:
+            base_conf = 0.2
+
+        event_score = event_by_iso3.get(iso3, 0.0)
+        cyber_score = 0.0
+
+        total = _merge_total(base_score, event_score, cyber_score)
+
+        conf = base_conf
+        if iso3 in event_by_iso3:
+            conf = min(1.0, conf + 0.1)
+
+        countries.append(
+            {
+                "iso3": iso3,
+                "name": b["name"],
+                "risk_score": float(round(total, 1)),
+                "confidence": float(round(conf, 2)),
+            }
+        )
+
+        country_details[iso3] = build_country_detail_v1(
+            iso3=iso3,
+            name=b["name"],
+            risk_score=float(round(total, 1)),
+            confidence=float(round(conf, 2)),
+            base=float(round(base_score, 1)),
+            event=float(round(event_score, 1)),
+            cyber=float(round(cyber_score, 1)),
+            weights=WEIGHTS,
+            coverage_base=True,
+            coverage_event=(iso3 in event_by_iso3),
+            coverage_cyber=False,
+        )
 
     meta = {
         "dataset_version": "dev",
         "as_of": as_of,
-        "last_updated_utc": utc_now_iso(),
+        "last_updated_utc": _utc_now_iso(),
         "coverage": {"start": "2025-01", "end": "2025-01"},
-        "notes": ["Curated snapshot generated by pipeline."],
+        "notes": [
+            "This dataset is generated by the local ETL pipeline.",
+            "Base source is controlled by BASE_SOURCE; event source by EVENT_SOURCE.",
+        ],
     }
-
-    # Build detail files for every country in the index
-    country_details: Dict[str, Any] = {}
-    for c in countries:
-        iso3 = str(c["iso3"]).upper()
-        country_details[iso3] = build_country_detail_v1(
-            iso3=iso3,
-            name=str(c["name"]),
-            risk_score=float(c["risk_score"]),
-            confidence=float(c["confidence"]),
-        )
 
     return {"meta": meta, "countries": countries, "country_details": country_details}

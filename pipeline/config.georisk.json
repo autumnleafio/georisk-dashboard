@@ -3,9 +3,11 @@
     "base": { "kind": "worldbank" },
     "event": {
       "kind": "gdelt",
-      "window_days": 7,
+      "window_days": 30,
       "throttle_sec": 0.15,
-      "max_countries": 30,
+      "max_countries": 10,
+      "max_keywords": 0,
+      "keyword_chunk_size": 8,
       "keywords_or": [
         "protest",
         "riot",

@@ -26,10 +26,17 @@ export default async function HomePage() {
   const countries = await getCountries();
 
   return (
-    <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
-      <h1>GeoRisk Dashboard (Dev)</h1>
-      <p style={{ marginTop: 0, color: "#444" }}>
-        Server-side fetch uses INTERNAL_API_BASE when running in Docker.
+    <main
+      style={{
+        width: "100%",
+        maxWidth: 1600,
+        margin: "0 auto",
+        padding: "24px 32px",
+      }}
+    >
+      <h1>GeoRisk Dashboard</h1>
+      <p style={{ marginTop: 4, color: "#666", fontSize: 13 }}>
+        Global geopolitical risk overview based on curated indicators.
       </p>
 
       {/* Client-side interactive dashboard (KPI filter + map + table) */}

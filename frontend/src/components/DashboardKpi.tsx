@@ -191,7 +191,7 @@ export default function DashboardKpi({
           onClick={() => onFilterChange?.("all")}
           style={{ ...pillStyle(activeFilter === "all"), marginLeft: "auto" }}
         >
-          Reset
+          Show all
         </button>
       </div>
     </section>

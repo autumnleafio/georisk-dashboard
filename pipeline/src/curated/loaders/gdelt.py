@@ -10,7 +10,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from src.curated.config import get_float, get_int, get_list, get_section
+from src.curated.config import get_float, get_int, get_list
 from src.curated.loaders.worldbank import _list_all_countries  # type: ignore
 
 # GDELT DOC 2.1 endpoint (no API key required).

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Optional
 
-from src.curated.config import cfg, get_str
+from src.curated.config import cfg
 
 Loader = Callable[..., Any]
 

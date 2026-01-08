@@ -2,10 +2,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
-
-from fastapi import FastAPI, HTTPException
+from typing import Any
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+
+_ASOF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def get_data_dir() -> Path:
@@ -16,24 +20,61 @@ def get_data_dir() -> Path:
     return (Path(__file__).resolve().parents[2] / "data").resolve()
 
 
+def curated_snapshots_dir() -> Path:
+    return get_data_dir() / "curated" / "snapshots"
+
+
 def curated_latest_dir() -> Path:
+    # "latest" is a symlink to snapshots/<as_of>
     return get_data_dir() / "curated" / "latest"
 
 
-def read_json(path: Path) -> dict | list:
+def resolve_curated_dir(as_of: str | None) -> Path:
+    """
+    Resolve the curated directory.
+    - If as_of is provided, use curated/snapshots/<as_of>.
+    - Otherwise, use curated/latest (symlink).
+    """
+    if as_of is None:
+        return curated_latest_dir()
+
+    if not _ASOF_RE.match(as_of):
+        raise HTTPException(status_code=400, detail=f"Invalid as_of: {as_of} (expected YYYY-MM-DD)")
+
+    snap = curated_snapshots_dir() / as_of
+    if not snap.exists():
+        raise HTTPException(status_code=404, detail=f"Snapshot not found: {as_of}")
+
+    return snap
+
+
+def read_json_file(path: Path) -> dict | list:
+    """
+    Read a JSON file.
+    Note: We intentionally do NOT leak filesystem paths in error messages.
+    """
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        raise HTTPException(
-            status_code=404,
-            detail=f"Not found: {path.relative_to(get_data_dir()) if path.exists() is False else str(path)}",
-        )
+        raise HTTPException(status_code=404, detail="Not found")
     except json.JSONDecodeError:
-        raise HTTPException(status_code=500, detail=f"Invalid JSON: {path}")
+        raise HTTPException(status_code=500, detail="Invalid JSON")
 
 
 app = FastAPI(title="GeoRisk Local API", version="0.1.0")
 
+# Enable CORS for the frontend dev server.
+# Without this, browser fetch() from http://localhost:3000 will fail.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/health")
 def health() -> dict:
@@ -41,19 +82,40 @@ def health() -> dict:
 
 
 @app.get("/meta")
-def meta() -> JSONResponse:
-    path = curated_latest_dir() / "meta.json"
-    return JSONResponse(read_json(path))
+def meta(as_of: str | None = Query(default=None)) -> JSONResponse:
+    base = resolve_curated_dir(as_of)
+    path = base / "meta.json"
+    try:
+        return JSONResponse(read_json_file(path))
+    except HTTPException as e:
+        # Keep meta errors clean and consistent.
+        if e.status_code == 404 and e.detail == "Not found":
+            raise HTTPException(status_code=404, detail="Meta not found")
+        raise
 
 
 @app.get("/countries")
-def countries() -> JSONResponse:
-    path = curated_latest_dir() / "countries.json"
-    return JSONResponse(read_json(path))
+def countries(as_of: str | None = Query(default=None)) -> JSONResponse:
+    base = resolve_curated_dir(as_of)
+    path = base / "countries.json"
+    try:
+        return JSONResponse(read_json_file(path))
+    except HTTPException as e:
+        if e.status_code == 404 and e.detail == "Not found":
+            raise HTTPException(status_code=404, detail="Countries index not found")
+        raise
 
 
 @app.get("/countries/{iso3}")
-def country_detail(iso3: str) -> JSONResponse:
+def country_detail(iso3: str, as_of: str | None = Query(default=None)) -> JSONResponse:
+    base = resolve_curated_dir(as_of)
     iso3_u = iso3.upper()
-    path = curated_latest_dir() / "countries" / f"{iso3_u}.json"
-    return JSONResponse(read_json(path))
+    path = base / "countries" / f"{iso3_u}.json"
+
+    try:
+        return JSONResponse(read_json_file(path))
+    except HTTPException as e:
+        if e.status_code == 404:
+            # Hide internal paths; give a semantic message instead.
+            raise HTTPException(status_code=404, detail=f"Country not found: {iso3_u}")
+        raise

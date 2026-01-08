@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Dict
 
 from src.curated.build import build_payloads
+from src.curated.config import load_config
 
 _ASOF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -32,17 +33,28 @@ def utc_now_iso() -> str:
     )
 
 
+def get_repo_root() -> Path:
+    """
+    Resolve repository root.
+
+    This file lives at: <repo>/pipeline/src/run.py
+    parents[0] = src
+    parents[1] = pipeline
+    parents[2] = repo root
+    """
+    return Path(__file__).resolve().parents[2]
+
+
 def get_data_dir() -> Path:
     """
     Base data directory.
-    - Default: repository-root/data (recommended)
+    - Default: <repo>/data (recommended)
     - Override: DATA_DIR env var
     """
     env = os.getenv("DATA_DIR")
     if env:
         return Path(env).expanduser().resolve()
-    # pipeline/src/run.py -> pipeline -> repo root -> data
-    return (Path(__file__).resolve().parents[2] / "data").resolve()
+    return (get_repo_root() / "data").resolve()
 
 
 def build_outputs(data_dir: Path) -> OutputPaths:
@@ -172,11 +184,24 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--target", choices=["local"], default="local")
     p.add_argument("--as-of", dest="as_of", default=None, help="Snapshot date (YYYY-MM-DD). Defaults to today.")
+    p.add_argument(
+        "--config",
+        default="pipeline/config.georisk.json",
+        help="Path to config JSON (default: pipeline/config.georisk.json).",
+    )
     return p.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+
+    # Load config JSON once at startup.
+    # This makes source selection deterministic without relying on env vars.
+    cfg_path = Path(args.config).expanduser()
+    if not cfg_path.is_absolute():
+        cfg_path = (get_repo_root() / cfg_path).resolve()
+    load_config(cfg_path)
+
     data_dir = get_data_dir()
     as_of = normalize_as_of(args.as_of)
 

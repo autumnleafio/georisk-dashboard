@@ -1,0 +1,44 @@
+{
+  "sources": {
+    "base": { "kind": "worldbank" },
+    "event": {
+      "kind": "gdelt",
+      "window_days": 7,
+      "throttle_sec": 0.15,
+      "max_countries": 30,
+      "keywords_or": [
+        "protest",
+        "riot",
+        "strike",
+        "coup",
+        "election",
+        "attack",
+        "bombing",
+        "shooting",
+        "terrorism",
+        "war",
+        "conflict",
+        "earthquake",
+        "flood",
+        "hurricane",
+        "wildfire",
+        "landslide",
+        "outbreak",
+        "epidemic",
+        "pandemic",
+        "sanction",
+        "blockade",
+        "kidnap",
+        "hostage"
+      ]
+    }
+  },
+  "worldbank": {
+    "country_per_page": 300,
+    "indicator_chunk_size": 80,
+    "indicator_years": 5
+  },
+  "scoring": {
+    "weights": { "base": 0.6, "event": 0.25, "cyber": 0.15 }
+  }
+}

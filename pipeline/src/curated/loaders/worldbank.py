@@ -169,10 +169,11 @@ def _latest_value_by_iso3(payload: Any) -> Dict[str, Optional[float]]:
         if not isinstance(item, dict):
             continue
 
-        country = item.get("country") or {}
-        iso3 = None
-        if isinstance(country, dict):
-            iso3 = country.get("id")
+        iso3 = item.get("countryiso3code")
+        if not isinstance(iso3, str) or len(iso3) != 3:
+            country = item.get("country") or {}
+            if isinstance(country, dict):
+                iso3 = country.get("id")
 
         if not isinstance(iso3, str) or len(iso3) != 3:
             continue

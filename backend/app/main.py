@@ -35,7 +35,25 @@ def resolve_curated_dir(as_of: str | None) -> Path:
     - Otherwise, use curated/latest (symlink).
     """
     if as_of is None:
-        return curated_latest_dir()
+        latest = curated_latest_dir()
+        if latest.is_symlink():
+            try:
+                resolved = latest.resolve()
+                if resolved.exists():
+                    return resolved
+            except OSError:
+                pass
+        try:
+            if latest.exists():
+                return latest
+        except OSError:
+            pass
+        snaps = curated_snapshots_dir()
+        if snaps.exists():
+            candidates = [p for p in snaps.iterdir() if p.is_dir()]
+            if candidates:
+                return sorted(candidates)[-1]
+        return latest
 
     if not _ASOF_RE.match(as_of):
         raise HTTPException(status_code=400, detail=f"Invalid as_of: {as_of} (expected YYYY-MM-DD)")

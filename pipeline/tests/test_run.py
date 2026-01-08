@@ -12,7 +12,7 @@ def test_run_local_etl_writes_expected_files(tmp_path: Path, monkeypatch) -> Non
     data_dir.mkdir(parents=True, exist_ok=True)
 
     # Run
-    outputs = run_local_etl(data_dir)
+    outputs = run_local_etl(data_dir, as_of="2000-01-01")
 
     # Verify files exist
     meta_path = outputs.latest_dir / "meta.json"

@@ -133,7 +133,7 @@ def run_local_etl(data_dir: Path, as_of: str) -> OutputPaths:
     outputs = build_outputs(data_dir)
 
     # Build curated payloads
-    payloads: Dict[str, Any] = build_payloads(as_of=as_of)
+    payloads: Dict[str, Any] = build_payloads(data_dir=data_dir, as_of=as_of)
 
     # Ensure curated dir exists for mkdtemp dir
     outputs.curated_dir.mkdir(parents=True, exist_ok=True)

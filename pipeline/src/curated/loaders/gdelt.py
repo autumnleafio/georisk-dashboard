@@ -9,14 +9,12 @@ from typing import Any, Dict, Optional, Tuple
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+# Reuse the World Bank country list so we can cover the world (ISO2 + ISO3 + name)
+from src.curated.loaders.worldbank import _list_all_countries  # type: ignore
 
 # GDELT 2.1 DOC API (no API key required)
 GDELT_BASE = "https://api.gdeltproject.org/api/v2/doc/doc"
 USER_AGENT = "georisk-dashboard-dev/0.1"
-
-# Reuse the World Bank country list so we can cover the world (ISO2 + ISO3 + name)
-from src.curated.loaders.worldbank import _list_all_countries  # type: ignore
-
 
 def _gdelt_url(params: Dict[str, str]) -> str:
     return f"{GDELT_BASE}?{urlencode(params)}"

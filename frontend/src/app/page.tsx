@@ -1,13 +1,17 @@
-import DashboardClient from "@/components/DashboardClient";
+import DashboardClient, {
+  type CountrySummary,
+} from "@/components/DashboardClient";
 
-type Country = {
-  iso3: string;
-  name: string;
-  risk_score: number;
-  confidence: number;
+type Meta = {
+  dataset_version: string;
+  as_of: string;
+  last_updated_utc: string;
+  coverage: { start: string; end: string };
+  notes: string[];
 };
 
 function apiBase(): string {
+  // Server-side fetch (Docker内) は INTERNAL_API_BASE が効く
   return (
     process.env.INTERNAL_API_BASE ??
     process.env.NEXT_PUBLIC_API_BASE ??
@@ -15,32 +19,35 @@ function apiBase(): string {
   );
 }
 
-async function getCountries(): Promise<Country[]> {
+async function getMeta(): Promise<Meta> {
   const base = apiBase();
-  const res = await fetch(`${base}/countries`, { cache: "no-store" });
+  const res = await fetch(`${base}/meta`, { cache: "no-store" });
+  if (!res.ok) throw new Error("Failed to fetch meta");
+  return res.json();
+}
+
+async function getCountries(asOf?: string): Promise<CountrySummary[]> {
+  const base = apiBase();
+  const url = asOf
+    ? `${base}/countries?as_of=${encodeURIComponent(asOf)}`
+    : `${base}/countries`;
+  const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error("Failed to fetch countries");
   return res.json();
 }
 
 export default async function HomePage() {
-  const countries = await getCountries();
+  const meta = await getMeta();
+  const countries = await getCountries(meta.as_of);
 
   return (
-    <main
-      style={{
-        width: "100%",
-        maxWidth: 1600,
-        margin: "0 auto",
-        padding: "24px 32px",
-      }}
-    >
-      <h1>GeoRisk Dashboard</h1>
-      <p style={{ marginTop: 4, color: "#666", fontSize: 13 }}>
-        Global geopolitical risk overview based on curated indicators.
+    <main style={{ maxWidth: 1280, margin: "0 auto", padding: 24 }}>
+      <h1 style={{ margin: 0 }}>GeoRisk Dashboard</h1>
+      <p style={{ marginTop: 6, color: "#555" }}>
+        As-of: <b>{meta.as_of}</b> / Updated: {meta.last_updated_utc}
       </p>
 
-      {/* Client-side interactive dashboard (KPI filter + map + table) */}
-      <DashboardClient countries={countries} />
+      <DashboardClient initialCountries={countries} initialAsOf={meta.as_of} />
     </main>
   );
 }

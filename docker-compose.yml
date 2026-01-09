@@ -4,6 +4,9 @@ services:
       context: ./pipeline
     environment:
       - DATA_DIR=/workspace/data
+      - ACLED_EMAIL=${ACLED_EMAIL}
+      - ACLED_PASSWORD=${ACLED_PASSWORD}
+      - ACLED_OAUTH_TOKEN=${ACLED_OAUTH_TOKEN}
       - TZ=Asia/Tokyo
     volumes:
       - ./pipeline:/workspace/pipeline

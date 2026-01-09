@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import DashboardKpi from "@/components/DashboardKpi";
+import TopRiskPanel from "@/components/TopRiskPanel";
 import WorldMapLeaflet from "@/components/WorldMapLeaflet";
 import Link from "next/link";
 
@@ -302,9 +303,22 @@ export default function DashboardClient({
         )}
       </div>
 
-      {/* Large world map uses the filtered list */}
-      <section style={{ margin: "10px 0 18px" }}>
-        <WorldMapLeaflet countries={filtered} heightPx={560} />
+      {/* Map + Top risks row */}
+      <section
+        style={{
+          display: "flex",
+          gap: 16,
+          alignItems: "stretch",
+          margin: "10px 0 18px",
+          flexWrap: "wrap",
+        }}
+      >
+        <div style={{ flex: "1 1 720px", minWidth: 0 }}>
+          <WorldMapLeaflet countries={filtered} heightPx={560} />
+        </div>
+        <div style={{ flex: "0 1 320px", minWidth: 260 }}>
+          <TopRiskPanel countries={countries} topN={8} />
+        </div>
       </section>
 
       {/* Table uses filtered list */}

@@ -66,4 +66,28 @@ def select_event_loader() -> Optional[Loader]:
         from src.curated.loaders.gdelt import load_event  # type: ignore
         return load_event
 
+    if kind == "acled":
+        from src.curated.loaders.acled import load_event  # type: ignore
+        return load_event
+
+    if kind in ("gdelt+acled", "acled+gdelt"):
+        from src.curated.loaders.gdelt import load_event as load_gdelt  # type: ignore
+        from src.curated.loaders.acled import load_event as load_acled  # type: ignore
+
+        def load_event(as_of: str, raw_dir):  # type: ignore
+            gd = load_gdelt(as_of=as_of, raw_dir=raw_dir)
+            ac = load_acled(as_of=as_of, raw_dir=raw_dir)
+            out: dict[str, float] = {}
+            for iso3 in set(gd) | set(ac):
+                vals = []
+                if iso3 in gd:
+                    vals.append(float(gd[iso3]))
+                if iso3 in ac:
+                    vals.append(float(ac[iso3]))
+                if vals:
+                    out[iso3] = sum(vals) / len(vals)
+            return out
+
+        return load_event
+
     return None

@@ -2,7 +2,7 @@
   "sources": {
     "base": { "kind": "worldbank" },
     "event": {
-      "kind": "gdelt",
+      "kind": "gdelt+acled",
       "window_days": 30,
       "throttle_sec": 0.15,
       "max_countries": 10,
@@ -39,6 +39,16 @@
     "country_per_page": 300,
     "indicator_chunk_size": 80,
     "indicator_years": 5
+  },
+  "acled": {
+    "auth_mode": "oauth",
+    "email": "",
+    "password": "",
+    "oauth_token": "",
+    "window_days": 30,
+    "throttle_sec": 0.2,
+    "event_date_where": "BETWEEN",
+    "name_overrides": {}
   },
   "scoring": {
     "weights": { "base": 0.6, "event": 0.25, "cyber": 0.15 }

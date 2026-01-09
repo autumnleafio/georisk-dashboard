@@ -56,7 +56,10 @@ def resolve_curated_dir(as_of: str | None) -> Path:
         return latest
 
     if not _ASOF_RE.match(as_of):
-        raise HTTPException(status_code=400, detail=f"Invalid as_of: {as_of} (expected YYYY-MM-DD)")
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid as_of: {as_of} (expected YYYY-MM-DD)",
+        )
 
     snap = curated_snapshots_dir() / as_of
     if not snap.exists():

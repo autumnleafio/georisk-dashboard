@@ -29,13 +29,16 @@ def select_base_loader() -> Loader:
 
     if kind == "worldbank":
         from src.curated.loaders.worldbank import load_base  # type: ignore
+
         return load_base
 
     if kind == "gdelt":
         from src.curated.loaders.gdelt import load_base  # type: ignore
+
         return load_base
 
     from src.curated.loaders.dummy import load_base  # type: ignore
+
     return load_base
 
 
@@ -64,10 +67,12 @@ def select_event_loader() -> Optional[Loader]:
 
     if kind == "gdelt":
         from src.curated.loaders.gdelt import load_event  # type: ignore
+
         return load_event
 
     if kind == "acled":
         from src.curated.loaders.acled import load_event  # type: ignore
+
         return load_event
 
     if kind in ("gdelt+acled", "acled+gdelt"):

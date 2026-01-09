@@ -63,7 +63,12 @@ def _get_json(url: str, timeout: float, token: str, retries: int) -> object:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = resp.read().decode("utf-8")
                 return json.loads(body)
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            json.JSONDecodeError,
+        ) as e:
             last_err = e
             # Basic exponential backoff for transient issues.
             if attempt < retries:

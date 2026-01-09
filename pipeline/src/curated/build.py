@@ -55,8 +55,17 @@ def _load_weights_from_config() -> Dict[str, float]:
     return out
 
 
-def _merge_total(base: float, event: float, cyber: float, weights: Dict[str, float]) -> float:
-    return _clamp_0_100(weights["base"] * base + weights["event"] * event + weights["cyber"] * cyber)
+def _merge_total(
+    base: float,
+    event: float,
+    cyber: float,
+    weights: Dict[str, float],
+) -> float:
+    return _clamp_0_100(
+        weights["base"] * base
+        + weights["event"] * event
+        + weights["cyber"] * cyber
+    )
 
 
 def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
@@ -75,7 +84,10 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
     load_event = select_event_loader()
 
     # 1) Base (structural) dataset
-    base_rows: List[Dict[str, Any]] = load_base(as_of=as_of, raw_dir=raw_dir)  # type: ignore
+    base_rows: List[Dict[str, Any]] = load_base(  # type: ignore
+        as_of=as_of,
+        raw_dir=raw_dir,
+    )
 
     base_by_iso3: Dict[str, Dict[str, Any]] = {}
     for r in base_rows:
@@ -123,7 +135,12 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
         event_score = float(event_by_iso3.get(iso3, 0.0))
         cyber_score = 0.0
 
-        total = _merge_total(float(base_score), float(event_score), float(cyber_score), weights)
+        total = _merge_total(
+            float(base_score),
+            float(event_score),
+            float(cyber_score),
+            weights,
+        )
 
         # Minimal confidence policy:
         # - Start from base confidence

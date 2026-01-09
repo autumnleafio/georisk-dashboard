@@ -61,7 +61,11 @@ def build_outputs(data_dir: Path) -> OutputPaths:
     curated_dir = data_dir / "curated"
     latest_link = curated_dir / "latest"
     snapshots_dir = curated_dir / "snapshots"
-    return OutputPaths(curated_dir=curated_dir, latest_link=latest_link, snapshots_dir=snapshots_dir)
+    return OutputPaths(
+        curated_dir=curated_dir,
+        latest_link=latest_link,
+        snapshots_dir=snapshots_dir,
+    )
 
 
 def normalize_as_of(as_of: str | None) -> str:
@@ -96,7 +100,9 @@ def atomic_symlink_update(link_path: Path, target_path: Path) -> None:
 
     # If "latest" exists as a directory (not a symlink), move it aside.
     if link_path.exists() and link_path.is_dir() and not link_path.is_symlink():
-        backup_dir = link_path.parent / f"latest_legacy_backup_{int(datetime.now(timezone.utc).timestamp())}"
+        backup_dir = link_path.parent / (
+            f"latest_legacy_backup_{int(datetime.now(timezone.utc).timestamp())}"
+        )
         shutil.move(str(link_path), str(backup_dir))
 
     tmp_link = link_path.with_name(f".tmp_latest_{os.getpid()}")
@@ -151,7 +157,9 @@ def run_local_etl(data_dir: Path, as_of: str) -> OutputPaths:
     outputs.curated_dir.mkdir(parents=True, exist_ok=True)
 
     # Write into a temp directory first, then publish into snapshots/<as_of>
-    tmp_root = Path(tempfile.mkdtemp(prefix="curated_tmp_", dir=str(outputs.curated_dir)))
+    tmp_root = Path(
+        tempfile.mkdtemp(prefix="curated_tmp_", dir=str(outputs.curated_dir))
+    )
 
     # meta.json
     write_json(tmp_root / "meta.json", payloads["meta"])
@@ -164,7 +172,9 @@ def run_local_etl(data_dir: Path, as_of: str) -> OutputPaths:
 
     # Keep only countries that have a detail JSON file under countries/<ISO3>.json
     available_iso3 = {p.stem for p in countries_dir.glob("*.json")}
-    payloads["countries"] = [c for c in payloads["countries"] if c.get("iso3") in available_iso3]
+    payloads["countries"] = [
+        c for c in payloads["countries"] if c.get("iso3") in available_iso3
+    ]
 
     # countries.json
     write_json(tmp_root / "countries.json", payloads["countries"])
@@ -183,7 +193,12 @@ def run_local_etl(data_dir: Path, as_of: str) -> OutputPaths:
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--target", choices=["local"], default="local")
-    p.add_argument("--as-of", dest="as_of", default=None, help="Snapshot date (YYYY-MM-DD). Defaults to today.")
+    p.add_argument(
+        "--as-of",
+        dest="as_of",
+        default=None,
+        help="Snapshot date (YYYY-MM-DD). Defaults to today.",
+    )
     p.add_argument(
         "--config",
         default="pipeline/config.georisk.json",

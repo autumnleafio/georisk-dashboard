@@ -52,7 +52,8 @@ def _extract_pages(meta: Any) -> Tuple[int, int]:
 
 def _wb_is_aggregate_or_invalid_country(item: dict) -> bool:
     """
-    World Bank /country API includes "Aggregates" (regions / income groups / world totals).
+    World Bank /country API includes "Aggregates" (regions / income groups / world
+    totals).
     We want only country-like rows, so exclude aggregates and invalid entries.
     """
     region = item.get("region") or {}
@@ -136,8 +137,15 @@ def _list_all_countries(raw_dir: Path, as_of: str) -> List[CountryInfo]:
     return dedup
 
 
-def _indicator_url(iso3_list: List[str], indicator: str, year_from: int, year_to: int, page: int) -> str:
-    # /country/JPN;USA/indicator/SP.POP.TOTL?format=json&date=2020:2024&per_page=...&page=...
+def _indicator_url(
+    iso3_list: List[str],
+    indicator: str,
+    year_from: int,
+    year_to: int,
+    page: int,
+) -> str:
+    # /country/JPN;USA/indicator/SP.POP.TOTL?format=json&date=2020:2024&per_page=...&
+    # page=...
     path = f"/country/{';'.join(iso3_list)}/indicator/{indicator}"
     return _wb_url(
         path,
@@ -256,7 +264,13 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
         p = 1
         pages = 1
         while p <= pages:
-            url = _indicator_url(group, INDICATORS["gdp_current_usd"], year_from, year_to, page=p)
+            url = _indicator_url(
+                group,
+                INDICATORS["gdp_current_usd"],
+                year_from,
+                year_to,
+                page=p,
+            )
             payload = _http_get_json(url)
             (raw_dir / f"worldbank_gdp_{as_of}_chunk{group[0]}_{p}.json").write_text(
                 json.dumps(payload, indent=2),
@@ -269,7 +283,13 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
         p = 1
         pages = 1
         while p <= pages:
-            url = _indicator_url(group, INDICATORS["population"], year_from, year_to, page=p)
+            url = _indicator_url(
+                group,
+                INDICATORS["population"],
+                year_from,
+                year_to,
+                page=p,
+            )
             payload = _http_get_json(url)
             (raw_dir / f"worldbank_pop_{as_of}_chunk{group[0]}_{p}.json").write_text(
                 json.dumps(payload, indent=2),

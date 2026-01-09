@@ -4,9 +4,10 @@ import json
 import os
 import re
 from pathlib import Path
+
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 _ASOF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -19,13 +20,16 @@ def get_data_dir() -> Path:
     return (Path(__file__).resolve().parents[2] / "data").resolve()
 
 
+
 def curated_snapshots_dir() -> Path:
     return get_data_dir() / "curated" / "snapshots"
+
 
 
 def curated_latest_dir() -> Path:
     # "latest" is a symlink to snapshots/<as_of>
     return get_data_dir() / "curated" / "latest"
+
 
 
 def resolve_curated_dir(as_of: str | None) -> Path:
@@ -68,6 +72,7 @@ def resolve_curated_dir(as_of: str | None) -> Path:
     return snap
 
 
+
 def read_json_file(path: Path) -> dict | list:
     """
     Read a JSON file.
@@ -79,6 +84,7 @@ def read_json_file(path: Path) -> dict | list:
         raise HTTPException(status_code=404, detail="Not found")
     except json.JSONDecodeError:
         raise HTTPException(status_code=500, detail="Invalid JSON")
+
 
 
 app = FastAPI(title="GeoRisk Local API", version="0.1.0")
@@ -96,9 +102,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok"}
+
 
 
 @app.get("/meta")
@@ -114,6 +122,7 @@ def meta(as_of: str | None = Query(default=None)) -> JSONResponse:
         raise
 
 
+
 @app.get("/countries")
 def countries(as_of: str | None = Query(default=None)) -> JSONResponse:
     base = resolve_curated_dir(as_of)
@@ -124,6 +133,7 @@ def countries(as_of: str | None = Query(default=None)) -> JSONResponse:
         if e.status_code == 404 and e.detail == "Not found":
             raise HTTPException(status_code=404, detail="Countries index not found")
         raise
+
 
 
 @app.get("/countries/{iso3}")

@@ -119,3 +119,38 @@ jobs:
 
       - name: Build frontend image
         run: docker build --pull -t georisk-dashboard-frontend:ci -f frontend/Dockerfile ./frontend
+
+  semgrep:
+    name: Security (Semgrep)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Semgrep
+        run: |
+          python -m pip install --upgrade pip
+          pip install semgrep
+
+      - name: Semgrep scan
+        run: semgrep --config p/ci --error --metrics=off
+
+  trivy:
+    name: Security (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: table
+          exit-code: "1"
+          severity: "CRITICAL,HIGH"

@@ -95,10 +95,8 @@ export default async function CountryPage(props: LoosePageProps) {
   }
 
   // Current API fields (defensive access)
-  const risk =
-    typeof c.score?.total === "number" ? c.score.total : null;
-  const conf =
-    typeof c.confidence === "number" ? c.confidence : null;
+  const risk = typeof c.score?.total === "number" ? c.score.total : null;
+  const conf = typeof c.confidence === "number" ? c.confidence : null;
 
   return (
     <main style={{ maxWidth: 960, margin: "0 auto", padding: 24 }}>
@@ -109,14 +107,11 @@ export default async function CountryPage(props: LoosePageProps) {
       </h1>
 
       <p>
-        Latest:{" "}
-        <b>{risk !== null ? risk.toFixed(1) : "N/A"}</b>{" "}
-        / {conf !== null ? `${Math.round(conf * 100)}%` : "N/A"}
+        Latest: <b>{risk !== null ? risk.toFixed(1) : "N/A"}</b> /{" "}
+        {conf !== null ? `${Math.round(conf * 100)}%` : "N/A"}
       </p>
 
-      {c.notes ? (
-        <p style={{ color: "#555" }}>{c.notes}</p>
-      ) : null}
+      {c.notes ? <p style={{ color: "#555" }}>{c.notes}</p> : null}
 
       {/* Time series is not implemented in the API yet */}
       <h2>Time series</h2>

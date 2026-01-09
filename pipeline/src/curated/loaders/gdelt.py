@@ -33,7 +33,6 @@ def _as_of_range_utc(as_of: str, days: int) -> Tuple[str, str]:
         - timedelta(seconds=1)
     )
     start_dt = end_dt - timedelta(days=days)
-
     def fmt(dt: datetime) -> str:
         return dt.strftime("%Y%m%d%H%M%S")
 

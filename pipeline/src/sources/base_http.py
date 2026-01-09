@@ -72,7 +72,7 @@ def _get_json(url: str, timeout: float, token: str, retries: int) -> object:
             last_err = e
             # Basic exponential backoff for transient issues.
             if attempt < retries:
-                time.sleep(0.5 * (2 ** attempt))
+                time.sleep(0.5 * (2**attempt))
                 continue
             break
 

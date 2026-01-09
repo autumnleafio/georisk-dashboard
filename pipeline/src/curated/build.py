@@ -62,9 +62,7 @@ def _merge_total(
     weights: Dict[str, float],
 ) -> float:
     return _clamp_0_100(
-        weights["base"] * base
-        + weights["event"] * event
-        + weights["cyber"] * cyber
+        weights["base"] * base + weights["event"] * event + weights["cyber"] * cyber
     )
 
 

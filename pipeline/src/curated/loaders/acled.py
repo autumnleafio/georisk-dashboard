@@ -33,7 +33,11 @@ def _as_of_range_ymd(as_of: str, days: int) -> Tuple[str, str]:
     return start_dt.isoformat(), end_dt.isoformat()
 
 
-def _read_url_text(url_or_req, opener=None, headers: Optional[Dict[str, str]] = None) -> str:
+def _read_url_text(
+    url_or_req,
+    opener=None,
+    headers: Optional[Dict[str, str]] = None,
+) -> str:
     if isinstance(url_or_req, Request):
         req = url_or_req
     else:
@@ -51,7 +55,10 @@ def _read_url_text(url_or_req, opener=None, headers: Optional[Dict[str, str]] = 
 
 
 def _http_get_json_with_retry(
-    url: str, retries: int = 4, opener=None, headers: Optional[Dict[str, str]] = None
+    url: str,
+    retries: int = 4,
+    opener=None,
+    headers: Optional[Dict[str, str]] = None,
 ) -> Any:
     backoff = 1.0
     last_err: Exception | None = None
@@ -167,7 +174,9 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
     auth_mode = get_str("acled", "auth_mode", "cookie").lower()
     email = _strip_env(os.getenv("ACLED_EMAIL") or get_str("acled", "email"))
     password = _strip_env(os.getenv("ACLED_PASSWORD") or get_str("acled", "password"))
-    token = _strip_env(os.getenv("ACLED_OAUTH_TOKEN") or get_str("acled", "oauth_token"))
+    token = _strip_env(
+        os.getenv("ACLED_OAUTH_TOKEN") or get_str("acled", "oauth_token")
+    )
 
     window_days = get_int("acled", "window_days", 30)
     throttle_s = get_float("acled", "throttle_sec", 0.2)
@@ -211,10 +220,18 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
         payload = json.loads(cache_json.read_text(encoding="utf-8"))
     else:
         try:
-            payload = _http_get_json_with_retry(url, retries=4, opener=opener, headers=headers)
+            payload = _http_get_json_with_retry(
+                url,
+                retries=4,
+                opener=opener,
+                headers=headers,
+            )
             cache_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         except Exception as e:
-            cache_err.write_text(f"{type(e).__name__}: {e}\nURL: {url}\n", encoding="utf-8")
+            cache_err.write_text(
+                f"{type(e).__name__}: {e}\nURL: {url}\n",
+                encoding="utf-8",
+            )
             return {}
 
     data = payload.get("data") if isinstance(payload, dict) else None

@@ -4,9 +4,10 @@ import json
 import os
 import re
 from pathlib import Path
+
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 _ASOF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -56,7 +57,10 @@ def resolve_curated_dir(as_of: str | None) -> Path:
         return latest
 
     if not _ASOF_RE.match(as_of):
-        raise HTTPException(status_code=400, detail=f"Invalid as_of: {as_of} (expected YYYY-MM-DD)")
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid as_of: {as_of} (expected YYYY-MM-DD)",
+        )
 
     snap = curated_snapshots_dir() / as_of
     if not snap.exists():
@@ -92,6 +96,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 @app.get("/health")
 def health() -> dict:

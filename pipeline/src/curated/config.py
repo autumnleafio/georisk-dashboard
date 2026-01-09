@@ -31,9 +31,11 @@ def get_section(section: str) -> Dict[str, Any]:
     Get a top-level section.
 
     Compatibility behavior:
-    - If section == "gdelt" and it doesn't exist, fall back to cfg()["sources"]["event"].
-      This matches your config.georisk.json structure: sources.event.kind/window_days/...
-    - If section == "worldbank" and it doesn't exist, fall back to cfg()["worldbank"] (normal).
+    - If section == "gdelt" and it doesn't exist, fall back to
+      cfg()["sources"]["event"]. This matches your config.georisk.json structure:
+      sources.event.kind/window_days/...
+    - If section == "worldbank" and it doesn't exist, fall back to
+      cfg()["worldbank"] (normal).
     """
     root = cfg()
 

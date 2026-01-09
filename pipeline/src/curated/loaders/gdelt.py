@@ -27,8 +27,7 @@ def _as_of_range_utc(as_of: str, days: int) -> Tuple[str, str]:
     Build UTC start/end datetime strings in GDELT format: YYYYMMDDHHMMSS.
     """
     end_dt = (
-        datetime.strptime(as_of, "%Y-%m-%d")
-        .replace(tzinfo=timezone.utc)
+        datetime.strptime(as_of, "%Y-%m-%d").replace(tzinfo=timezone.utc)
         + timedelta(days=1)
         - timedelta(seconds=1)
     )
@@ -93,7 +92,8 @@ def _timeline_total(payload: Any) -> Optional[float]:
     Extract total volume from a timelinevol response.
     Expected shapes:
       - {"timeline":[{"date":"...","value":N}, ...], ...}
-      - {"timeline":[{"series":"Volume Intensity","data":[{"date":"...","value":N}, ...]}], ...}
+      - {"timeline":[{"series":"Volume Intensity","data":[{"date":"...","value":N},
+        ...]}], ...}
     """
     if not isinstance(payload, dict):
         return None
@@ -224,7 +224,9 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
     keywords = _keywords_list()
     chunk_size = get_int("gdelt", "keyword_chunk_size", 0)
     if chunk_size > 0:
-        keyword_chunks = [keywords[i : i + chunk_size] for i in range(0, len(keywords), chunk_size)]
+        keyword_chunks = [
+            keywords[i : i + chunk_size] for i in range(0, len(keywords), chunk_size)
+        ]
     else:
         keyword_chunks = [keywords]
 
@@ -283,7 +285,9 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
                     total += float(v)
                     hit = True
             except Exception as e:
-                cache_err.write_text(f"{type(e).__name__}: {e}\nURL: {url}\n", encoding="utf-8")
+                cache_err.write_text(
+                    f"{type(e).__name__}: {e}\nURL: {url}\n", encoding="utf-8"
+                )
 
             time.sleep(throttle_s)
 
@@ -305,4 +309,3 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
         out[iso3] = float(round(score, 1))
 
     return out
-    

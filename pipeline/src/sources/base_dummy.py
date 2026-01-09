@@ -26,5 +26,10 @@ def load_base(*, as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
     return [
         {"iso3": "JPN", "name": "Japan", "risk_score": 28.4, "confidence": 0.90},
         {"iso3": "CHN", "name": "China", "risk_score": 47.8, "confidence": 0.84},
-        {"iso3": "USA", "name": "United States", "risk_score": 22.1, "confidence": 0.92},
+        {
+            "iso3": "USA",
+            "name": "United States",
+            "risk_score": 22.1,
+            "confidence": 0.92,
+        },
     ]

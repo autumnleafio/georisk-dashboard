@@ -33,6 +33,7 @@ def _as_of_range_utc(as_of: str, days: int) -> Tuple[str, str]:
         - timedelta(seconds=1)
     )
     start_dt = end_dt - timedelta(days=days)
+
     def fmt(dt: datetime) -> str:
         return dt.strftime("%Y%m%d%H%M%S")
 
@@ -287,8 +288,7 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
                     hit = True
             except Exception as e:
                 cache_err.write_text(
-                    f"{type(e).__name__}: {e}\nURL: {url}\n",
-                    encoding="utf-8",
+                    f"{type(e).__name__}: {e}\nURL: {url}\n", encoding="utf-8"
                 )
 
             time.sleep(throttle_s)

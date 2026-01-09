@@ -73,6 +73,7 @@ def select_event_loader() -> Optional[Loader]:
     if kind in ("gdelt+acled", "acled+gdelt"):
         from src.curated.loaders.gdelt import load_event as load_gdelt  # type: ignore
         from src.curated.loaders.acled import load_event as load_acled  # type: ignore
+
         def load_event(as_of: str, raw_dir):  # type: ignore
             gd = load_gdelt(as_of=as_of, raw_dir=raw_dir)
             ac = load_acled(as_of=as_of, raw_dir=raw_dir)
@@ -86,6 +87,7 @@ def select_event_loader() -> Optional[Loader]:
                 if vals:
                     out[iso3] = sum(vals) / len(vals)
             return out
+
         return load_event
 
     return None

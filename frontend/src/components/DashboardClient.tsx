@@ -241,22 +241,6 @@ export default function DashboardClient({
           >
             Latest
           </button>
-
-          <a
-            href="/api/logout"
-            style={{
-              border: "1px solid rgba(255,255,255,0.18)",
-              background: "transparent",
-              color: "inherit",
-              borderRadius: 999,
-              padding: "6px 12px",
-              textDecoration: "none",
-              fontSize: 13,
-              fontWeight: 600,
-            }}
-          >
-            Logout
-          </a>
         </div>
 
         {loading && (

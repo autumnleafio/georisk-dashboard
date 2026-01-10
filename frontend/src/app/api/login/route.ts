@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   if (!expected) {
     return NextResponse.json(
       { error: "APP_AUTH_PASSWORD is not set" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 

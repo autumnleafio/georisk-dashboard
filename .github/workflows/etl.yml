@@ -1,0 +1,49 @@
+name: ETL (daily)
+
+on:
+  schedule:
+    - cron: "0 18 * * *" # 03:00 JST
+  workflow_dispatch:
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Tokyo
+      DATA_DIR: ${{ github.workspace }}/data
+      ACLED_OAUTH_TOKEN: ${{ secrets.ACLED_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: |
+            pipeline/requirements.txt
+
+      - name: Install pipeline deps (if present)
+        run: |
+          if [ -f "pipeline/requirements.txt" ]; then pip install -r pipeline/requirements.txt; else echo "pipeline/requirements.txt not present, skipping"; fi
+
+      - name: Run ETL
+        run: |
+          AS_OF=$(date +%F)
+          echo "AS_OF=$AS_OF" >> "$GITHUB_ENV"
+          PYTHONPATH=pipeline python3 pipeline/src/run.py --target local --as-of "$AS_OF"
+
+      - name: Configure R2 credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          aws-region: auto
+
+      - name: Upload curated data to R2
+        env:
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+        run: |
+          aws s3 sync "$DATA_DIR/curated/snapshots/$AS_OF" "s3://$R2_BUCKET/snapshots/$AS_OF" --endpoint-url "$R2_ENDPOINT_URL"
+          aws s3 sync "$DATA_DIR/curated/snapshots/$AS_OF" "s3://$R2_BUCKET/latest" --delete --endpoint-url "$R2_ENDPOINT_URL"

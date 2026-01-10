@@ -31,7 +31,6 @@ services:
     working_dir: /workspace/frontend
     environment:
       - INTERNAL_API_BASE=http://host.docker.internal:8000
-      - APP_AUTH_PASSWORD=${APP_AUTH_PASSWORD}
     volumes:
       - ./frontend:/workspace/frontend
     command: sh -lc "npm ci && npm run dev -- --hostname 0.0.0.0 --port 3000"

@@ -236,13 +236,17 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
     while True:
         page_label = params.get("page", "start")
         cache_json = raw_dir / f"ucdp_{resource}_{version}_{as_of}_{page_label}.json"
-        cache_err = raw_dir / f"ucdp_{resource}_{version}_{as_of}_{page_label}.error.txt"
+        cache_err = (
+            raw_dir / f"ucdp_{resource}_{version}_{as_of}_{page_label}.error.txt"
+        )
 
         try:
             payload = _http_get_json_with_retry(url, retries=4)
             cache_json.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         except Exception as e:
-            cache_err.write_text(f"{type(e).__name__}: {e}\nURL: {url}\n", encoding="utf-8")
+            cache_err.write_text(
+                f"{type(e).__name__}: {e}\nURL: {url}\n", encoding="utf-8"
+            )
             break
 
         page_count += 1

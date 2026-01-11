@@ -34,6 +34,8 @@ def get_section(section: str) -> Dict[str, Any]:
     - If section == "gdelt" and it doesn't exist, fall back to
       cfg()["sources"]["event"]. This matches your config.georisk.json structure:
       sources.event.kind/window_days/...
+    - If section == "ucdp" and it doesn't exist, fall back to
+      cfg()["sources"]["event"] for shared options like window_days/...
     - If section == "worldbank" and it doesn't exist, fall back to
       cfg()["worldbank"] (normal).
     """
@@ -43,6 +45,13 @@ def get_section(section: str) -> Dict[str, Any]:
         return root[section]
 
     if section == "gdelt":
+        sources = root.get("sources")
+        if isinstance(sources, dict):
+            ev = sources.get("event")
+            if isinstance(ev, dict):
+                return ev
+
+    if section == "ucdp":
         sources = root.get("sources")
         if isinstance(sources, dict):
             ev = sources.get("event")

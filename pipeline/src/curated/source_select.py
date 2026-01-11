@@ -70,4 +70,9 @@ def select_event_loader() -> Optional[Loader]:
 
         return load_event
 
+    if kind == "ucdp":
+        from src.curated.loaders.ucdp import load_event  # type: ignore
+
+        return load_event
+
     return None

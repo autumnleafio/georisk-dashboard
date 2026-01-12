@@ -82,6 +82,24 @@ def read_json_file(path: Path) -> dict | list:
         raise HTTPException(status_code=500, detail="Invalid JSON")
 
 
+def _safe_float(value: object) -> float | None:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _list_snapshot_dirs() -> list[Path]:
+    snaps = curated_snapshots_dir()
+    if not snaps.exists():
+        return []
+    dirs = []
+    for p in snaps.iterdir():
+        if p.is_dir() and _ASOF_RE.match(p.name):
+            dirs.append(p)
+    return sorted(dirs)
+
+
 app = FastAPI(title="GeoRisk Local API", version="0.1.0")
 
 # Enable CORS for the frontend dev server.
@@ -128,6 +146,47 @@ def countries(as_of: str | None = Query(default=None)) -> JSONResponse:
         raise
 
 
+@app.get("/news")
+def news(as_of: str | None = Query(default=None)) -> JSONResponse:
+    base = resolve_curated_dir(as_of)
+    path = base / "news.json"
+    try:
+        return JSONResponse(read_json_file(path))
+    except HTTPException as e:
+        if e.status_code == 404:
+            return JSONResponse([])
+        raise
+
+
+@app.get("/countries/{iso3}/news")
+def country_news(
+    iso3: str,
+    as_of: str | None = Query(default=None),
+    limit: int = Query(default=8, ge=1, le=50),
+) -> JSONResponse:
+    base = resolve_curated_dir(as_of)
+    path = base / "news.json"
+    try:
+        items = read_json_file(path)
+    except HTTPException as e:
+        if e.status_code == 404:
+            return JSONResponse([])
+        raise
+
+    if not isinstance(items, list):
+        return JSONResponse([])
+
+    iso3_u = iso3.upper()
+    filtered = [
+        item
+        for item in items
+        if isinstance(item, dict) and str(item.get("iso3") or "").upper() == iso3_u
+    ]
+    if limit > 0:
+        filtered = filtered[:limit]
+    return JSONResponse(filtered)
+
+
 @app.get("/countries/{iso3}")
 def country_detail(iso3: str, as_of: str | None = Query(default=None)) -> JSONResponse:
     base = resolve_curated_dir(as_of)
@@ -141,3 +200,40 @@ def country_detail(iso3: str, as_of: str | None = Query(default=None)) -> JSONRe
             # Hide internal paths; give a semantic message instead.
             raise HTTPException(status_code=404, detail=f"Country not found: {iso3_u}")
         raise
+
+
+@app.get("/countries/{iso3}/timeseries")
+def country_timeseries(
+    iso3: str,
+    limit: int = Query(default=12, ge=1, le=60),
+) -> JSONResponse:
+    iso3_u = iso3.upper()
+    snapshots = _list_snapshot_dirs()
+    if not snapshots:
+        return JSONResponse([])
+
+    entries: list[dict] = []
+    for snap in reversed(snapshots):
+        if len(entries) >= limit:
+            break
+        path = snap / "countries" / f"{iso3_u}.json"
+        if not path.exists():
+            continue
+        data = read_json_file(path)
+        if not isinstance(data, dict):
+            continue
+        score = data.get("score")
+        if not isinstance(score, dict):
+            score = {}
+        entries.append(
+            {
+                "as_of": snap.name,
+                "total": _safe_float(score.get("total")),
+                "base": _safe_float(score.get("base")),
+                "event": _safe_float(score.get("event")),
+                "confidence": _safe_float(data.get("confidence")),
+            }
+        )
+
+    entries.sort(key=lambda x: x.get("as_of") or "")
+    return JSONResponse(entries)

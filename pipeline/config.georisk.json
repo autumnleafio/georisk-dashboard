@@ -12,7 +12,8 @@
     "throttle_sec": 0.5,
     "fatality_mode": "best",
     "fatality_scale": 0.25,
-    "type_weights": { "1": 1.0, "2": 0.8, "3": 0.6 }
+    "type_weights": { "1": 1.0, "2": 0.8, "3": 0.6 },
+    "news_limit": 40
   },
   "worldbank": {
     "country_per_page": 300,

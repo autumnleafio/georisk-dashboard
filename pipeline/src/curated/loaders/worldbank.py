@@ -209,6 +209,56 @@ def _latest_value_by_iso3(payload: Any) -> Dict[str, Optional[float]]:
     return out
 
 
+def _latest_value_and_year_by_iso3(payload: Any) -> Dict[str, Tuple[float, int]]:
+    """
+    Return latest non-null value and its year per ISO3.
+    """
+    out: Dict[str, Tuple[float, int]] = {}
+    best_year: Dict[str, int] = {}
+
+    if not isinstance(payload, list) or len(payload) < 2:
+        return out
+
+    data = payload[1]
+    if not isinstance(data, list):
+        return out
+
+    for item in data:
+        if not isinstance(item, dict):
+            continue
+
+        iso3 = item.get("countryiso3code")
+        if not isinstance(iso3, str) or len(iso3) != 3:
+            country = item.get("country") or {}
+            if isinstance(country, dict):
+                iso3 = country.get("id")
+
+        if not isinstance(iso3, str) or len(iso3) != 3:
+            continue
+
+        iso3 = iso3.upper()
+
+        v = item.get("value")
+        if v is None:
+            continue
+        try:
+            fv = float(v)
+        except (TypeError, ValueError):
+            continue
+
+        y_raw = item.get("date")
+        try:
+            y = int(y_raw)
+        except (TypeError, ValueError):
+            continue
+
+        if iso3 not in best_year or y > best_year[iso3]:
+            best_year[iso3] = y
+            out[iso3] = (fv, y)
+
+    return out
+
+
 def _extract_indicator_pages(payload: Any) -> int:
     if not isinstance(payload, list) or len(payload) < 1:
         return 1
@@ -259,6 +309,8 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
 
     gdp_latest: Dict[str, Optional[float]] = {}
     pop_latest: Dict[str, Optional[float]] = {}
+    gdp_year: Dict[str, Optional[int]] = {}
+    pop_year: Dict[str, Optional[int]] = {}
 
     for group in _chunk(iso3_all, chunk_size):
         p = 1
@@ -277,7 +329,10 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
                 encoding="utf-8",
             )
             pages = _extract_indicator_pages(payload)
-            gdp_latest.update(_latest_value_by_iso3(payload))
+            gdp_pairs = _latest_value_and_year_by_iso3(payload)
+            for iso3, (val, yr) in gdp_pairs.items():
+                gdp_latest[iso3] = val
+                gdp_year[iso3] = yr
             p += 1
 
         p = 1
@@ -296,7 +351,10 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
                 encoding="utf-8",
             )
             pages = _extract_indicator_pages(payload)
-            pop_latest.update(_latest_value_by_iso3(payload))
+            pop_pairs = _latest_value_and_year_by_iso3(payload)
+            for iso3, (val, yr) in pop_pairs.items():
+                pop_latest[iso3] = val
+                pop_year[iso3] = yr
             p += 1
 
     gdp_pc_by_iso3: Dict[str, Optional[float]] = {}
@@ -333,6 +391,11 @@ def load_base(as_of: str, raw_dir: Path) -> List[Dict[str, Any]]:
                 "name": name,
                 "risk_score": float(round(risk, 1)),
                 "confidence": float(conf),
+                "gdp_current_usd": gdp_latest.get(iso3),
+                "population": pop_latest.get(iso3),
+                "gdp_per_capita": gdp_pc,
+                "gdp_year": gdp_year.get(iso3),
+                "population_year": pop_year.get(iso3),
             }
         )
 

@@ -13,6 +13,14 @@ export type CountrySummary = {
   confidence: number;
 };
 
+type NewsItem = {
+  iso3: string;
+  country: string;
+  date: string;
+  headline: string;
+  source?: string;
+};
+
 type FilterKey = "all" | "high" | "medium" | "low";
 
 type Meta = {
@@ -25,6 +33,7 @@ type Meta = {
 
 type Props = {
   initialCountries: CountrySummary[];
+  initialNews: NewsItem[];
   initialAsOf: string;
 };
 
@@ -75,6 +84,16 @@ async function fetchCountries(asOf?: string): Promise<CountrySummary[]> {
   return res.json();
 }
 
+async function fetchNews(asOf?: string): Promise<NewsItem[]> {
+  const base = publicApiBase();
+  const url = asOf ? `${base}/news?as_of=${encodeURIComponent(asOf)}` : `${base}/news`;
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) {
+    return [];
+  }
+  return res.json();
+}
+
 /**
  * Convert API errors into a user-friendly message.
  * We intentionally hide raw JSON/stack traces in the UI.
@@ -92,6 +111,7 @@ function friendlyError(message: string, asOf: string | null): string {
 
 export default function DashboardClient({
   initialCountries,
+  initialNews,
   initialAsOf,
 }: Props) {
   const [filter, setFilter] = useState<FilterKey>("all");
@@ -106,6 +126,7 @@ export default function DashboardClient({
   // Data currently displayed.
   const [countries, setCountries] =
     useState<CountrySummary[]>(initialCountries);
+  const [news, setNews] = useState<NewsItem[]>(initialNews);
   const [meta, setMeta] = useState<Meta | null>(null);
 
   // Loading & error for the apply action.
@@ -126,14 +147,16 @@ export default function DashboardClient({
     setError("");
 
     try {
-      const [m, c] = await Promise.all([
+      const [m, c, n] = await Promise.all([
         fetchMeta(nextAsOf ?? undefined),
         fetchCountries(nextAsOf ?? undefined),
+        fetchNews(nextAsOf ?? undefined),
       ]);
 
       // Update displayed data.
       setMeta(m);
       setCountries(c);
+      setNews(n);
 
       // Commit the selection.
       setActiveAsOf(nextAsOf);
@@ -321,38 +344,103 @@ export default function DashboardClient({
         </div>
       </section>
 
-      {/* Table uses filtered list */}
-      <table
+      <section
         style={{
-          width: "100%",
-          borderCollapse: "collapse",
           marginTop: 12,
-          color: "inherit",
+          padding: "18px 18px",
+          borderRadius: 18,
+          border: "1px solid rgba(255,255,255,0.12)",
+          background: "rgba(15, 23, 42, 0.55)",
+          backdropFilter: "blur(14px)",
         }}
       >
-        <thead>
-          <tr>
-            <th style={{ textAlign: "left" }}>Country</th>
-            <th style={{ textAlign: "left" }}>ISO3</th>
-            <th style={{ textAlign: "right" }}>Risk</th>
-            <th style={{ textAlign: "right" }}>Conf.</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filtered.map((c) => (
-            <tr key={c.iso3}>
-              <td>
-                <Link href={`/country/${c.iso3}`}>{c.name}</Link>
-              </td>
-              <td>{c.iso3}</td>
-              <td style={{ textAlign: "right" }}>{c.risk_score.toFixed(1)}</td>
-              <td style={{ textAlign: "right" }}>
-                {Math.round(c.confidence * 100)}%
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
+            marginBottom: 12,
+          }}
+        >
+          <h2 style={{ margin: 0, fontSize: 16, letterSpacing: "0.08em" }}>
+            Latest conflict reports
+          </h2>
+          <span style={{ fontSize: 12, opacity: 0.7 }}>
+            {news.length ? `${news.length} items` : "No news yet"}
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: "grid",
+            gap: 10,
+            maxHeight: 360,
+            overflowY: "auto",
+            paddingRight: 4,
+          }}
+        >
+          {news.length ? (
+            news.map((item, idx) => (
+              <div
+                key={`${item.iso3}-${item.date}-${idx}`}
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "minmax(90px, 120px) minmax(0, 1fr) auto",
+                  gap: 12,
+                  alignItems: "center",
+                  padding: "10px 12px",
+                  borderRadius: 12,
+                  background: "rgba(255,255,255,0.08)",
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 12,
+                    opacity: 0.75,
+                    fontVariantNumeric: "tabular-nums",
+                  }}
+                >
+                  {item.date || "N/A"}
+                </div>
+                <div style={{ display: "grid", gap: 4 }}>
+                  <div
+                    style={{
+                      fontWeight: 600,
+                      lineHeight: 1.4,
+                      wordBreak: "break-word",
+                    }}
+                  >
+                    {item.headline}
+                  </div>
+                  <div style={{ fontSize: 12, opacity: 0.7 }}>
+                    {item.country} ({item.iso3}){" "}
+                    {item.source ? `· ${item.source}` : ""}
+                  </div>
+                </div>
+                <Link
+                  href={`/country/${item.iso3}`}
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 600,
+                    color: "#f8fafc",
+                    padding: "6px 10px",
+                    borderRadius: 999,
+                    border: "1px solid rgba(255,255,255,0.2)",
+                    textDecoration: "none",
+                  }}
+                >
+                  View
+                </Link>
+              </div>
+            ))
+          ) : (
+            <div style={{ opacity: 0.7, fontSize: 13 }}>
+              News will appear after the next UCDP refresh.
+            </div>
+          )}
+        </div>
+      </section>
     </>
   );
 }

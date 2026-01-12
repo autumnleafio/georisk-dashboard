@@ -1,6 +1,4 @@
-import DashboardClient, {
-  type CountrySummary,
-} from "@/components/DashboardClient";
+import DashboardClient, { type CountrySummary } from "@/components/DashboardClient";
 
 type Meta = {
   dataset_version: string;
@@ -36,9 +34,30 @@ async function getCountries(asOf?: string): Promise<CountrySummary[]> {
   return res.json();
 }
 
+type NewsItem = {
+  iso3: string;
+  country: string;
+  date: string;
+  headline: string;
+  source?: string;
+};
+
+async function getNews(asOf?: string): Promise<NewsItem[]> {
+  const base = apiBase();
+  const url = asOf
+    ? `${base}/news?as_of=${encodeURIComponent(asOf)}`
+    : `${base}/news`;
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) return [];
+  return res.json();
+}
+
 export default async function HomePage() {
   const meta = await getMeta();
-  const countries = await getCountries(meta.as_of);
+  const [countries, news] = await Promise.all([
+    getCountries(meta.as_of),
+    getNews(meta.as_of),
+  ]);
 
   return (
     <main style={{ maxWidth: 1280, margin: "0 auto", padding: 24 }}>
@@ -47,7 +66,11 @@ export default async function HomePage() {
         As-of: <b>{meta.as_of}</b> / Updated: {meta.last_updated_utc}
       </p>
 
-      <DashboardClient initialCountries={countries} initialAsOf={meta.as_of} />
+      <DashboardClient
+        initialCountries={countries}
+        initialNews={news}
+        initialAsOf={meta.as_of}
+      />
     </main>
   );
 }

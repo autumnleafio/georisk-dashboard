@@ -192,12 +192,19 @@ def _normalize_0_100(x: float, mn: float, mx: float) -> float:
     return max(0.0, min(100.0, (x - mn) / (mx - mn) * 100.0))
 
 
-def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
+def _first_value(value: object, sep: str) -> str:
+    if not isinstance(value, str):
+        return ""
+    head = value.split(sep)[0].strip()
+    return head
+
+
+def load_event(as_of: str, raw_dir: Path) -> Dict[str, Dict[str, Any]]:
     """
     UCDP GED loader: weighted events per country within a date window.
 
     Returns:
-      { ISO3 -> event_score_0_100 }
+      { ISO3 -> { score, count, fatalities, type_counts, fatality_mode, fatality_scale } }
     """
     raw_dir.mkdir(parents=True, exist_ok=True)
 
@@ -224,11 +231,17 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
     aliases = _load_name_aliases()
 
     counts_by_iso3: Dict[str, float] = {}
+    event_count_by_iso3: Dict[str, int] = {}
+    fatality_sum_by_iso3: Dict[str, float] = {}
+    type_counts_by_iso3: Dict[str, Dict[str, int]] = {}
+    news_items: list[Dict[str, Any]] = []
+    news_seen: set[tuple[str, str, str]] = set()
     unmatched: Dict[str, int] = {}
 
     fatality_mode = get_str("ucdp", "fatality_mode", "best")
     fatality_scale = max(0.0, get_float("ucdp", "fatality_scale", 0.25))
     type_weights = _load_type_weights()
+    news_limit = get_int("ucdp", "news_limit", 40)
 
     url = _ucdp_url(resource, version, params)
     page_count = 0
@@ -273,6 +286,41 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
 
                     weight = float(type_weight) * float(fatality_factor)
                     counts_by_iso3[iso3] = counts_by_iso3.get(iso3, 0.0) + weight
+
+                    event_count_by_iso3[iso3] = event_count_by_iso3.get(iso3, 0) + 1
+                    fatality_sum_by_iso3[iso3] = (
+                        fatality_sum_by_iso3.get(iso3, 0.0) + fatalities
+                    )
+
+                    type_counts = type_counts_by_iso3.get(iso3)
+                    if type_counts is None:
+                        type_counts = {}
+                        type_counts_by_iso3[iso3] = type_counts
+                    type_counts[str(type_id)] = type_counts.get(str(type_id), 0) + 1
+
+                    if len(news_items) < max(0, news_limit):
+                        headline = _first_value(item.get("source_headline"), ";")
+                        if not headline:
+                            headline = _first_value(item.get("source_article"), ";")
+                        date_val = (
+                            item.get("date_end")
+                            or item.get("date_start")
+                            or _first_value(item.get("source_date"), ";")
+                        )
+                        source = _first_value(item.get("source_office"), ";")
+                        if headline and isinstance(date_val, str):
+                            key = (iso3, date_val, headline)
+                            if key not in news_seen:
+                                news_seen.add(key)
+                                news_items.append(
+                                    {
+                                        "iso3": iso3,
+                                        "country": name,
+                                        "date": date_val,
+                                        "headline": headline,
+                                        "source": source,
+                                    }
+                                )
                 else:
                     key = _normalize_name(name)
                     if key:
@@ -302,9 +350,22 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, float]:
     else:
         mn, mx = 0.0, 1.0
 
-    out: Dict[str, float] = {}
+    out: Dict[str, Dict[str, Any]] = {}
     for iso3, v in counts_by_iso3.items():
         score = _normalize_0_100(float(v), mn, mx)
-        out[iso3] = float(round(score, 1))
+        out[iso3] = {
+            "score": float(round(score, 1)),
+            "count": event_count_by_iso3.get(iso3, 0),
+            "fatalities": float(round(fatality_sum_by_iso3.get(iso3, 0.0), 1)),
+            "type_counts": type_counts_by_iso3.get(iso3, {}),
+            "fatality_mode": fatality_mode,
+            "fatality_scale": fatality_scale,
+        }
+
+    if news_items:
+        news_items.sort(key=lambda x: x.get("date") or "", reverse=True)
+        if news_limit > 0:
+            news_items = news_items[:news_limit]
+        out["_news"] = news_items
 
     return out

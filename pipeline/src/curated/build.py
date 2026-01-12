@@ -97,19 +97,45 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
             "name": str(r.get("name") or iso3).strip(),
             "base": _safe_float(r.get("risk_score")),
             "base_conf": _safe_float(r.get("confidence")),
+            "indicators": {
+                "gdp_current_usd": _safe_float(r.get("gdp_current_usd")),
+                "population": _safe_float(r.get("population")),
+                "gdp_per_capita": _safe_float(r.get("gdp_per_capita")),
+                "gdp_year": r.get("gdp_year"),
+                "population_year": r.get("population_year"),
+            },
         }
 
     # 2) Event dataset (optional)
     event_by_iso3: Dict[str, float] = {}
+    event_summary_by_iso3: Dict[str, Dict[str, Any]] = {}
+    event_news: list[Dict[str, Any]] = []
     if load_event is not None:
         raw_event = load_event(as_of=as_of, raw_dir=raw_dir)  # type: ignore
         cleaned: Dict[str, float] = {}
 
         if isinstance(raw_event, dict):
+            news = raw_event.get("_news")
+            if isinstance(news, list):
+                event_news = [n for n in news if isinstance(n, dict)]
             for k, v in raw_event.items():
                 kk = str(k).strip().upper()
                 if len(kk) != 3:
                     continue
+                if isinstance(v, dict):
+                    vv = _safe_float(v.get("score"))
+                    if vv is None:
+                        continue
+                    cleaned[kk] = _clamp_0_100(vv)
+                    event_summary_by_iso3[kk] = {
+                        "count": _safe_float(v.get("count")),
+                        "fatalities": _safe_float(v.get("fatalities")),
+                        "type_counts": v.get("type_counts"),
+                        "fatality_mode": v.get("fatality_mode"),
+                        "fatality_scale": v.get("fatality_scale"),
+                    }
+                    continue
+
                 vv = _safe_float(v)
                 if vv is None:
                     continue
@@ -124,6 +150,7 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
     for iso3, b in sorted(base_by_iso3.items(), key=lambda x: x[0]):
         base_score = b["base"]
         base_conf = b["base_conf"]
+        indicators = b.get("indicators") if isinstance(b, dict) else None
 
         if base_score is None:
             base_score = 50.0
@@ -168,6 +195,8 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
             coverage_base=True,
             coverage_event=(iso3 in event_by_iso3),
             coverage_cyber=False,
+            indicators=indicators if isinstance(indicators, dict) else None,
+            event_summary=event_summary_by_iso3.get(iso3),
         )
 
     meta = {
@@ -181,4 +210,9 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
         ],
     }
 
-    return {"meta": meta, "countries": countries, "country_details": country_details}
+    return {
+        "meta": meta,
+        "countries": countries,
+        "country_details": country_details,
+        "news": event_news,
+    }

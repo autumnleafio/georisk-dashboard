@@ -164,6 +164,10 @@ def run_local_etl(data_dir: Path, as_of: str) -> OutputPaths:
     # meta.json
     write_json(tmp_root / "meta.json", payloads["meta"])
 
+    # news.json (optional)
+    if "news" in payloads:
+        write_json(tmp_root / "news.json", payloads["news"])
+
     # Country details as split files (write first)
     countries_dir = tmp_root / "countries"
     countries_dir.mkdir(parents=True, exist_ok=True)

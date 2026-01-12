@@ -1,6 +1,7 @@
 import DashboardClient, {
   type CountrySummary,
 } from "@/components/DashboardClient";
+import Link from "next/link";
 
 type Meta = {
   dataset_version: string;
@@ -63,7 +64,15 @@ export default async function HomePage() {
 
   return (
     <main style={{ maxWidth: 1280, margin: "0 auto", padding: 24 }}>
-      <h1 style={{ margin: 0 }}>GeoRisk Dashboard</h1>
+      <h1 style={{ margin: 0 }}>
+        <Link
+          href="/"
+          style={{ textDecoration: "none", color: "inherit" }}
+          title="Refresh"
+        >
+          GeoRisk Dashboard
+        </Link>
+      </h1>
       <p style={{ marginTop: 6, color: "#555" }}>
         As-of: <b>{meta.as_of}</b> / Updated: {meta.last_updated_utc}
       </p>

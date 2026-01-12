@@ -73,10 +73,6 @@ export default async function HomePage() {
           GeoRisk Dashboard
         </Link>
       </h1>
-      <p style={{ marginTop: 6, color: "#555" }}>
-        As-of: <b>{meta.as_of}</b> / Updated: {meta.last_updated_utc}
-      </p>
-
       <DashboardClient
         initialCountries={countries}
         initialNews={news}

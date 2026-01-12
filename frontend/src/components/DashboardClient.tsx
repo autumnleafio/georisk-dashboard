@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import DashboardKpi from "@/components/DashboardKpi";
 import TopRiskPanel from "@/components/TopRiskPanel";
 import WorldMapLeaflet from "@/components/WorldMapLeaflet";
@@ -135,6 +135,17 @@ export default function DashboardClient({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
 
+  useEffect(() => {
+    setCountries(initialCountries);
+    setNews(initialNews);
+    setActiveAsOf(initialAsOf);
+    setInputAsOf(initialAsOf);
+    setMeta(null);
+    setError("");
+    setLoading(false);
+    setFilter("all");
+  }, [initialCountries, initialNews, initialAsOf]);
+
   const filtered = useMemo(
     () => countries.filter((c) => matchesFilter(c, filter)),
     [countries, filter],
@@ -144,7 +155,7 @@ export default function DashboardClient({
    * Apply the selected snapshot date.
    * This fetches data first; only on success do we update the active snapshot.
    */
-  async function applyAsOf(nextAsOf: string | null) {
+  const applyAsOf = useCallback(async (nextAsOf: string | null) => {
     setLoading(true);
     setError("");
 
@@ -171,7 +182,18 @@ export default function DashboardClient({
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
+
+  useEffect(() => {
+    const handler = () => {
+      setInputAsOf(initialAsOf);
+      void applyAsOf(null);
+    };
+    window.addEventListener("georisk:refresh", handler);
+    return () => {
+      window.removeEventListener("georisk:refresh", handler);
+    };
+  }, [applyAsOf, initialAsOf]);
 
   // Display label for "latest" mode.
   const activeLabel = activeAsOf ?? "Latest";

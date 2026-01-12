@@ -1,7 +1,7 @@
 import DashboardClient, {
   type CountrySummary,
 } from "@/components/DashboardClient";
-import Link from "next/link";
+import TitleRefresh from "@/components/TitleRefresh";
 
 type Meta = {
   dataset_version: string;
@@ -65,13 +65,7 @@ export default async function HomePage() {
   return (
     <main style={{ maxWidth: 1280, margin: "0 auto", padding: 24 }}>
       <h1 style={{ margin: 0 }}>
-        <Link
-          href="/"
-          style={{ textDecoration: "none", color: "inherit" }}
-          title="Refresh"
-        >
-          GeoRisk Dashboard
-        </Link>
+        <TitleRefresh title="GeoRisk Dashboard" />
       </h1>
       <DashboardClient
         initialCountries={countries}

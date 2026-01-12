@@ -1,4 +1,6 @@
-import DashboardClient, { type CountrySummary } from "@/components/DashboardClient";
+import DashboardClient, {
+  type CountrySummary,
+} from "@/components/DashboardClient";
 
 type Meta = {
   dataset_version: string;

@@ -86,7 +86,9 @@ async function fetchCountries(asOf?: string): Promise<CountrySummary[]> {
 
 async function fetchNews(asOf?: string): Promise<NewsItem[]> {
   const base = publicApiBase();
-  const url = asOf ? `${base}/news?as_of=${encodeURIComponent(asOf)}` : `${base}/news`;
+  const url = asOf
+    ? `${base}/news?as_of=${encodeURIComponent(asOf)}`
+    : `${base}/news`;
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) {
     return [];
@@ -386,7 +388,8 @@ export default function DashboardClient({
                 key={`${item.iso3}-${item.date}-${idx}`}
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "minmax(90px, 120px) minmax(0, 1fr) auto",
+                  gridTemplateColumns:
+                    "minmax(90px, 120px) minmax(0, 1fr) auto",
                   gap: 12,
                   alignItems: "center",
                   padding: "10px 12px",

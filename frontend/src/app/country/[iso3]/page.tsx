@@ -86,9 +86,12 @@ async function getCountryTimeseries(
   limit = 12,
 ): Promise<CountrySeriesPoint[]> {
   const base = apiBase();
-  const res = await fetch(`${base}/countries/${iso3}/timeseries?limit=${limit}`, {
-    cache: "no-store",
-  });
+  const res = await fetch(
+    `${base}/countries/${iso3}/timeseries?limit=${limit}`,
+    {
+      cache: "no-store",
+    },
+  );
 
   if (!res.ok) {
     return [];
@@ -99,10 +102,9 @@ async function getCountryTimeseries(
 
 async function getCountryNews(iso3: string, limit = 8): Promise<NewsItem[]> {
   const base = apiBase();
-  const res = await fetch(
-    `${base}/countries/${iso3}/news?limit=${limit}`,
-    { cache: "no-store" },
-  );
+  const res = await fetch(`${base}/countries/${iso3}/news?limit=${limit}`, {
+    cache: "no-store",
+  });
 
   if (!res.ok) {
     return [];
@@ -120,7 +122,10 @@ function normalizeIso3(maybe: unknown): string | null {
 
 const numberFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 
-function fmtNum(value: number | null | undefined, opts?: Intl.NumberFormatOptions) {
+function fmtNum(
+  value: number | null | undefined,
+  opts?: Intl.NumberFormatOptions,
+) {
   if (typeof value !== "number" || Number.isNaN(value)) return "N/A";
   const fmt = opts ? new Intl.NumberFormat("en-US", opts) : numberFmt;
   return fmt.format(value);
@@ -226,8 +231,7 @@ export default async function CountryPage(props: LoosePageProps) {
   const seriesMax = seriesValues.length ? Math.max(...seriesValues) : 0;
   const seriesSpan = seriesMax === seriesMin ? 1 : seriesMax - seriesMin;
   const seriesFlat = seriesValues.length > 0 && seriesMin === seriesMax;
-  const seriesMidY =
-    chartPadding + (chartHeight - chartPadding * 2) * 0.5;
+  const seriesMidY = chartPadding + (chartHeight - chartPadding * 2) * 0.5;
   const seriesY = (value: number) => {
     if (seriesFlat) return seriesMidY;
     return (
@@ -289,7 +293,6 @@ export default async function CountryPage(props: LoosePageProps) {
               Event {event !== null ? event.toFixed(1) : "N/A"}
             </span>
           </div>
-
         </section>
 
         <section className={styles.grid}>
@@ -332,7 +335,9 @@ export default async function CountryPage(props: LoosePageProps) {
                   Fatalities ({eventSummary.fatality_mode ?? "best"})
                 </span>
                 <span className={styles.metricValue}>
-                  {fmtNum(eventSummary.fatalities, { maximumFractionDigits: 0 })}
+                  {fmtNum(eventSummary.fatalities, {
+                    maximumFractionDigits: 0,
+                  })}
                 </span>
               </div>
             </div>
@@ -409,7 +414,9 @@ export default async function CountryPage(props: LoosePageProps) {
                   </svg>
                 </div>
               ) : (
-                <div className={styles.placeholder}>Not enough history yet.</div>
+                <div className={styles.placeholder}>
+                  Not enough history yet.
+                </div>
               )}
               <div className={styles.chartLabel}>
                 <span>{startLabel || "N/A"}</span>

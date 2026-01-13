@@ -259,10 +259,10 @@ export default function DashboardClient({
           Data sources & constraints
         </div>
         <div style={{ opacity: 0.9, marginTop: 6 }}>
-          Sources: World Bank (macro indicators), UCDP GED Candidate (conflict
-          events), MITRE ATT&amp;CK (APT groups). Constraints: UCDP is paged and
-          rate-limited; MITRE country attribution is heuristic; cyber scores are
-          proxy counts, not incident totals.
+          Sources: World Bank (macro indicators), UCDP GED Candidate 25.01.25.09
+          (conflict events), MITRE ATT&amp;CK (APT groups). Constraints: UCDP is
+          paged and rate-limited; MITRE country attribution is heuristic; cyber
+          scores are proxy counts, not incident totals.
         </div>
       </section>
 

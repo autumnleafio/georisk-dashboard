@@ -7,6 +7,29 @@ type Props = {
   heightPx?: number;
 };
 
+const DISPLAY_NAME_OVERRIDES: Record<string, string> = {
+  "Russian Federation": "Russia",
+  "Iran, Islamic Rep.": "Iran",
+  "Korea, Rep.": "South Korea",
+  "Korea, Dem. People's Rep.": "North Korea",
+  "Syrian Arab Republic": "Syria",
+  "Venezuela, RB": "Venezuela",
+  "Egypt, Arab Rep.": "Egypt",
+  "Gambia, The": "Gambia",
+  "Bahamas, The": "Bahamas",
+  "Yemen, Rep.": "Yemen",
+  "Congo, Dem. Rep.": "DR Congo",
+  "Congo, Rep.": "Republic of the Congo",
+  "Lao PDR": "Laos",
+  "Kyrgyz Republic": "Kyrgyzstan",
+  "Slovak Republic": "Slovakia",
+  Turkiye: "Turkey",
+};
+
+function displayName(name: string): string {
+  return DISPLAY_NAME_OVERRIDES[name] ?? name;
+}
+
 /**
  * Return a label for risk tiers used in the dashboard.
  */
@@ -100,7 +123,7 @@ export default function TopRiskPanel({ countries, topN = 8, heightPx }: Props) {
                     href={`/country/${c.iso3}`}
                     style={{ color: "CanvasText", textDecoration: "none" }}
                   >
-                    {c.name}
+                    {displayName(c.name)}
                   </Link>
                 </div>
                 <div style={{ fontSize: 12, opacity: 0.8, marginTop: 4 }}>

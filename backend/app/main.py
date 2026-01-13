@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import date, datetime
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
@@ -98,6 +99,15 @@ def _list_snapshot_dirs() -> list[Path]:
         if p.is_dir() and _ASOF_RE.match(p.name):
             dirs.append(p)
     return sorted(dirs)
+
+
+def _parse_asof(value: str, label: str) -> date:
+    if not _ASOF_RE.match(value):
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid {label}: {value} (expected YYYY-MM-DD)",
+        )
+    return datetime.strptime(value, "%Y-%m-%d").date()
 
 
 app = FastAPI(title="GeoRisk Local API", version="0.1.0")
@@ -206,16 +216,39 @@ def country_detail(iso3: str, as_of: str | None = Query(default=None)) -> JSONRe
 def country_timeseries(
     iso3: str,
     limit: int = Query(default=12, ge=1, le=60),
+    start: str | None = Query(default=None),
+    end: str | None = Query(default=None),
+    interval: str | None = Query(default=None),
 ) -> JSONResponse:
     iso3_u = iso3.upper()
     snapshots = _list_snapshot_dirs()
     if not snapshots:
         return JSONResponse([])
 
+    start_date = _parse_asof(start, "start") if start else None
+    end_date = _parse_asof(end, "end") if end else None
+
+    filtered: list[Path] = []
+    for snap in snapshots:
+        snap_date = _parse_asof(snap.name, "snapshot")
+        if start_date and snap_date < start_date:
+            continue
+        if end_date and snap_date > end_date:
+            continue
+        filtered.append(snap)
+
+    if interval and interval.lower() == "month":
+        by_month: dict[str, Path] = {}
+        for snap in filtered:
+            month_key = snap.name[:7]
+            by_month[month_key] = snap
+        filtered = [by_month[k] for k in sorted(by_month.keys())]
+
+    if limit and len(filtered) > limit:
+        filtered = filtered[-limit:]
+
     entries: list[dict] = []
-    for snap in reversed(snapshots):
-        if len(entries) >= limit:
-            break
+    for snap in filtered:
         path = snap / "countries" / f"{iso3_u}.json"
         if not path.exists():
             continue

@@ -55,6 +55,13 @@ type CountrySeriesPoint = {
   confidence?: number | null;
 };
 
+type TimeseriesOptions = {
+  limit?: number;
+  start?: string;
+  end?: string;
+  interval?: string;
+};
+
 type NewsItem = {
   iso3: string;
   country: string;
@@ -89,14 +96,17 @@ async function getCountry(iso3: string): Promise<CountryDetail | null> {
 
 async function getCountryTimeseries(
   iso3: string,
-  limit = 12,
+  options: TimeseriesOptions = {},
 ): Promise<CountrySeriesPoint[]> {
   const base = apiBase();
+  const params = new URLSearchParams();
+  params.set("limit", String(options.limit ?? 12));
+  if (options.start) params.set("start", options.start);
+  if (options.end) params.set("end", options.end);
+  if (options.interval) params.set("interval", options.interval);
   const res = await fetch(
-    `${base}/countries/${iso3}/timeseries?limit=${limit}`,
-    {
-      cache: "no-store",
-    },
+    `${base}/countries/${iso3}/timeseries?${params.toString()}`,
+    { cache: "no-store" },
   );
 
   if (!res.ok) {
@@ -200,7 +210,12 @@ export default async function CountryPage(props: LoosePageProps) {
   }
 
   const c = await getCountry(iso3);
-  const series = await getCountryTimeseries(iso3, 12);
+  const series = await getCountryTimeseries(iso3, {
+    limit: 12,
+    start: "2025-01-01",
+    end: "2025-09-30",
+    interval: "month",
+  });
   const news = await getCountryNews(iso3, 8);
 
   if (!c) {

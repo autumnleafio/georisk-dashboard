@@ -99,11 +99,20 @@ def atomic_symlink_update(link_path: Path, target_path: Path) -> None:
     link_path.parent.mkdir(parents=True, exist_ok=True)
 
     # If "latest" exists as a directory (not a symlink), move it aside.
-    if link_path.exists() and link_path.is_dir() and not link_path.is_symlink():
-        backup_dir = link_path.parent / (
-            f"latest_legacy_backup_{int(datetime.now(timezone.utc).timestamp())}"
-        )
-        shutil.move(str(link_path), str(backup_dir))
+    # Some host-mounted volumes may throw OSError on stat; ignore and proceed.
+    try:
+        if link_path.is_symlink():
+            pass
+        elif link_path.exists() and link_path.is_dir():
+            backup_dir = link_path.parent / (
+                f"latest_legacy_backup_{int(datetime.now(timezone.utc).timestamp())}"
+            )
+            shutil.move(str(link_path), str(backup_dir))
+    except OSError:
+        try:
+            link_path.unlink()
+        except OSError:
+            pass
 
     tmp_link = link_path.with_name(f".tmp_latest_{os.getpid()}")
     try:

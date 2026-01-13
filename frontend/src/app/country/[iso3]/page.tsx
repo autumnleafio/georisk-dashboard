@@ -56,6 +56,7 @@ type NewsItem = {
   date: string;
   headline: string;
   source?: string;
+  type_of_violence?: number | null;
 };
 
 function apiBase(): string {
@@ -138,6 +139,14 @@ function fmtUsd(value: number | null | undefined) {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+function formatViolenceType(typeId?: number | null): string | null {
+  if (typeId === 1) return "Type 1 (State-based)";
+  if (typeId === 2) return "Type 2 (Non-state)";
+  if (typeId === 3) return "Type 3 (One-sided)";
+  if (typeof typeId === "number") return `Type ${typeId}`;
+  return null;
 }
 
 function buildLinePath(values: number[], width: number, height: number) {
@@ -435,6 +444,9 @@ export default async function CountryPage(props: LoosePageProps) {
                     <div className={styles.newsHeadline}>{item.headline}</div>
                     <div className={styles.newsMeta}>
                       {item.source ? item.source : "UCDP"}
+                      {formatViolenceType(item.type_of_violence)
+                        ? ` · ${formatViolenceType(item.type_of_violence)}`
+                        : ""}
                     </div>
                   </div>
                 ))

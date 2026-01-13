@@ -4,6 +4,7 @@ import type { CountrySummary } from "@/components/DashboardClient";
 type Props = {
   countries: CountrySummary[];
   topN?: number;
+  heightPx?: number;
 };
 
 /**
@@ -40,7 +41,11 @@ function badgeStyle(tier: "High" | "Medium" | "Low"): React.CSSProperties {
   return { ...base, background: "rgba(16, 185, 129, 0.12)" };
 }
 
-export default function TopRiskPanel({ countries, topN = 8 }: Props) {
+export default function TopRiskPanel({
+  countries,
+  topN = 8,
+  heightPx,
+}: Props) {
   // Show the "highest risk" countries regardless of current filter.
   const top = [...countries]
     .sort((a, b) => b.risk_score - a.risk_score)
@@ -54,6 +59,9 @@ export default function TopRiskPanel({ countries, topN = 8 }: Props) {
         padding: 14,
         background: "Canvas",
         color: "CanvasText",
+        height: heightPx ? `${heightPx}px` : undefined,
+        display: "flex",
+        flexDirection: "column",
       }}
       aria-label="Top risk countries"
     >
@@ -64,7 +72,16 @@ export default function TopRiskPanel({ countries, topN = 8 }: Props) {
         </span>
       </div>
 
-      <div style={{ marginTop: 10, display: "grid", gap: 10 }}>
+      <div
+        style={{
+          marginTop: 10,
+          display: "grid",
+          gap: 10,
+          overflowY: "auto",
+          paddingRight: 2,
+          flex: "1 1 auto",
+        }}
+      >
         {top.map((c) => {
           const tier = riskTier(c.risk_score);
           return (

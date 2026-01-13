@@ -19,9 +19,10 @@ type NewsItem = {
   date: string;
   headline: string;
   source?: string;
+  type_of_violence?: number | null;
 };
 
-type FilterKey = "all" | "high" | "medium" | "low";
+type RiskFilter = "high" | "medium" | "low";
 
 type Meta = {
   dataset_version: string;
@@ -37,18 +38,36 @@ type Props = {
   initialAsOf: string;
 };
 
-function matchesFilter(c: CountrySummary, f: FilterKey): boolean {
-  if (f === "all") return true;
-  if (f === "high") return c.risk_score >= 70;
-  if (f === "medium") return c.risk_score >= 40 && c.risk_score < 70;
-  return c.risk_score < 40;
+const ALL_FILTERS: RiskFilter[] = ["low", "medium", "high"];
+
+function riskTier(score: number): RiskFilter {
+  if (score >= 70) return "high";
+  if (score >= 40) return "medium";
+  return "low";
 }
 
-function labelForFilter(f: FilterKey): string {
-  if (f === "high") return "High risk (≥ 70)";
-  if (f === "medium") return "Medium risk (40–69.9)";
-  if (f === "low") return "Low risk (< 40)";
-  return "All countries";
+function matchesFilter(c: CountrySummary, filters: RiskFilter[]): boolean {
+  if (filters.length === ALL_FILTERS.length) return true;
+  return filters.includes(riskTier(c.risk_score));
+}
+
+function labelForFilters(filters: RiskFilter[]): string {
+  if (filters.length === ALL_FILTERS.length) return "All countries";
+  const labels: Record<RiskFilter, string> = {
+    high: "High risk (≥ 70)",
+    medium: "Medium risk (40–69.9)",
+    low: "Low risk (< 40)",
+  };
+  const order: RiskFilter[] = ["high", "medium", "low"];
+  return order.filter((f) => filters.includes(f)).map((f) => labels[f]).join(" + ");
+}
+
+function formatViolenceType(typeId?: number | null): string | null {
+  if (typeId === 1) return "Type 1 (State-based)";
+  if (typeId === 2) return "Type 2 (Non-state)";
+  if (typeId === 3) return "Type 3 (One-sided)";
+  if (typeof typeId === "number") return `Type ${typeId}`;
+  return null;
 }
 
 function publicApiBase(): string {
@@ -116,7 +135,7 @@ export default function DashboardClient({
   initialNews,
   initialAsOf,
 }: Props) {
-  const [filter, setFilter] = useState<FilterKey>("all");
+  const [filters, setFilters] = useState<RiskFilter[]>(ALL_FILTERS);
 
   // "activeAsOf" is the applied snapshot date.
   // - null means "latest" (no as_of query parameter).
@@ -143,13 +162,32 @@ export default function DashboardClient({
     setMeta(null);
     setError("");
     setLoading(false);
-    setFilter("all");
+    setFilters(ALL_FILTERS);
   }, [initialCountries, initialNews, initialAsOf]);
 
   const filtered = useMemo(
-    () => countries.filter((c) => matchesFilter(c, filter)),
-    [countries, filter],
+    () => countries.filter((c) => matchesFilter(c, filters)),
+    [countries, filters],
   );
+
+  const toggleFilter = useCallback((f: RiskFilter) => {
+    setFilters((prev) => {
+      const next = new Set(prev);
+      if (next.has(f)) {
+        next.delete(f);
+      } else {
+        next.add(f);
+      }
+      if (next.size === 0) {
+        return prev;
+      }
+      return Array.from(next);
+    });
+  }, []);
+
+  const selectAllFilters = useCallback(() => {
+    setFilters(ALL_FILTERS);
+  }, []);
 
   /**
    * Apply the selected snapshot date.
@@ -175,7 +213,7 @@ export default function DashboardClient({
       setActiveAsOf(nextAsOf);
 
       // Optional: reset risk filter when the dataset changes.
-      setFilter("all");
+      setFilters(ALL_FILTERS);
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Unknown error";
       setError(friendlyError(msg, nextAsOf));
@@ -312,8 +350,9 @@ export default function DashboardClient({
       {/* KPI cards drive the risk filter */}
       <DashboardKpi
         countries={countries}
-        activeFilter={filter}
-        onFilterChange={setFilter}
+        activeFilters={filters}
+        onToggleFilter={toggleFilter}
+        onSelectAll={selectAllFilters}
       />
 
       {/* Filter indicator */}
@@ -327,13 +366,13 @@ export default function DashboardClient({
         }}
       >
         <div style={{ fontSize: 13, opacity: 0.9 }}>
-          Showing: <b>{labelForFilter(filter)}</b> — {filtered.length} countries
+          Showing: <b>{labelForFilters(filters)}</b> — {filtered.length} countries
         </div>
 
-        {filter !== "all" && (
+        {filters.length !== ALL_FILTERS.length && (
           <button
             type="button"
-            onClick={() => setFilter("all")}
+            onClick={selectAllFilters}
             style={{
               border: "1px solid rgba(255,255,255,0.18)",
               background: "rgba(255,255,255,0.10)",
@@ -345,7 +384,7 @@ export default function DashboardClient({
               fontWeight: 600,
             }}
           >
-            Clear filter
+            Reset filters
           </button>
         )}
       </div>
@@ -364,7 +403,7 @@ export default function DashboardClient({
           <WorldMapLeaflet countries={filtered} heightPx={560} />
         </div>
         <div style={{ flex: "0 1 320px", minWidth: 260 }}>
-          <TopRiskPanel countries={countries} topN={8} />
+          <TopRiskPanel countries={countries} topN={8} heightPx={560} />
         </div>
       </section>
 
@@ -439,8 +478,11 @@ export default function DashboardClient({
                     {item.headline}
                   </div>
                   <div style={{ fontSize: 12, opacity: 0.7 }}>
-                    {item.country} ({item.iso3}){" "}
-                    {item.source ? `· ${item.source}` : ""}
+                    {item.country} ({item.iso3})
+                    {item.source ? ` · ${item.source}` : ""}
+                    {formatViolenceType(item.type_of_violence)
+                      ? ` · ${formatViolenceType(item.type_of_violence)}`
+                      : ""}
                   </div>
                 </div>
                 <Link

@@ -7,13 +7,16 @@ type CountrySummary = {
   confidence: number;
 };
 
-type FilterKey = "all" | "high" | "medium" | "low";
+type RiskFilter = "high" | "medium" | "low";
 
 type Props = {
   countries: CountrySummary[];
-  activeFilter?: FilterKey;
-  onFilterChange?: (f: FilterKey) => void;
+  activeFilters?: RiskFilter[];
+  onToggleFilter?: (f: RiskFilter) => void;
+  onSelectAll?: () => void;
 };
+
+const ALL_FILTERS: RiskFilter[] = ["low", "medium", "high"];
 
 /**
  * Format a number with a fixed number of decimals, but avoid "-0.0" etc.
@@ -43,24 +46,57 @@ function cardStyle(active: boolean): React.CSSProperties {
 /**
  * Pill buttons need explicit background + text color to prevent unreadable styles.
  */
-function pillStyle(active: boolean): React.CSSProperties {
+function pillStyle(
+  active: boolean,
+  tone: RiskFilter | "all",
+): React.CSSProperties {
+  const colors: Record<RiskFilter | "all", string> = {
+    low: "#22c55e",
+    medium: "#f59e0b",
+    high: "#ef4444",
+    all: "#1f2937",
+  };
+  const accent = colors[tone];
   return {
-    border: "1px solid #e5e7eb",
-    background: active ? "#111827" : "#ffffff",
-    color: active ? "#ffffff" : "#111827",
+    border: `1px solid ${active ? accent : "#e5e7eb"}`,
+    background: active ? "rgba(15, 23, 42, 0.92)" : "#ffffff",
+    color: active ? "#f8fafc" : "#111827",
     borderRadius: 999,
-    padding: "6px 10px",
+    padding: "6px 12px",
     cursor: "pointer",
     fontSize: 12,
     lineHeight: 1.2,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+    boxShadow: active ? "0 0 0 2px rgba(15, 23, 42, 0.2)" : "none",
+  };
+}
+
+function dotStyle(tone: RiskFilter | "all", active: boolean) {
+  const colors: Record<RiskFilter | "all", string> = {
+    low: "#22c55e",
+    medium: "#f59e0b",
+    high: "#ef4444",
+    all: "#1f2937",
+  };
+  return {
+    width: 8,
+    height: 8,
+    borderRadius: 999,
+    background: colors[tone],
+    boxShadow: active ? `0 0 0 2px ${colors[tone]}33` : "none",
   };
 }
 
 export default function DashboardKpi({
   countries,
-  activeFilter = "all",
-  onFilterChange,
+  activeFilters = ALL_FILTERS,
+  onToggleFilter,
+  onSelectAll,
 }: Props) {
+  const selected = new Set(activeFilters);
+  const isAllSelected = selected.size === ALL_FILTERS.length;
   // Defensive: avoid divide-by-zero in early dev or empty datasets.
   const n = countries.length;
 
@@ -88,11 +124,11 @@ export default function DashboardKpi({
         <div
           role="button"
           tabIndex={0}
-          onClick={() => onFilterChange?.("all")}
+          onClick={() => onSelectAll?.()}
           onKeyDown={(e) =>
-            e.key === "Enter" ? onFilterChange?.("all") : null
+            e.key === "Enter" ? onSelectAll?.() : null
           }
-          style={cardStyle(activeFilter === "all")}
+          style={cardStyle(isAllSelected)}
           aria-label="Show all countries"
         >
           <div style={{ fontSize: 12, color: "#374151" }}>Countries</div>
@@ -125,11 +161,11 @@ export default function DashboardKpi({
         <div
           role="button"
           tabIndex={0}
-          onClick={() => onFilterChange?.("high")}
+          onClick={() => onToggleFilter?.("high")}
           onKeyDown={(e) =>
-            e.key === "Enter" ? onFilterChange?.("high") : null
+            e.key === "Enter" ? onToggleFilter?.("high") : null
           }
-          style={cardStyle(activeFilter === "high")}
+          style={cardStyle(selected.has("high"))}
           aria-label="Show high risk countries"
         >
           <div style={{ fontSize: 12, color: "#374151" }}>High Risk</div>
@@ -164,33 +200,40 @@ export default function DashboardKpi({
       <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
         <button
           type="button"
-          onClick={() => onFilterChange?.("low")}
-          style={pillStyle(activeFilter === "low")}
+          onClick={() => onToggleFilter?.("low")}
+          style={pillStyle(selected.has("low"), "low")}
         >
+          <span style={dotStyle("low", selected.has("low"))} />
           Low (&lt; 40)
         </button>
 
         <button
           type="button"
-          onClick={() => onFilterChange?.("medium")}
-          style={pillStyle(activeFilter === "medium")}
+          onClick={() => onToggleFilter?.("medium")}
+          style={pillStyle(selected.has("medium"), "medium")}
         >
+          <span style={dotStyle("medium", selected.has("medium"))} />
           Medium (40–69.9)
         </button>
 
         <button
           type="button"
-          onClick={() => onFilterChange?.("high")}
-          style={pillStyle(activeFilter === "high")}
+          onClick={() => onToggleFilter?.("high")}
+          style={pillStyle(selected.has("high"), "high")}
         >
+          <span style={dotStyle("high", selected.has("high"))} />
           High (≥ 70)
         </button>
 
         <button
           type="button"
-          onClick={() => onFilterChange?.("all")}
-          style={{ ...pillStyle(activeFilter === "all"), marginLeft: "auto" }}
+          onClick={() => onSelectAll?.()}
+          style={{
+            ...pillStyle(isAllSelected, "all"),
+            marginLeft: "auto",
+          }}
         >
+          <span style={dotStyle("all", isAllSelected)} />
           Show all
         </button>
       </div>

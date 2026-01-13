@@ -319,6 +319,7 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, Dict[str, Any]]:
                                         "date": date_val,
                                         "headline": headline,
                                         "source": source,
+                                        "type_of_violence": type_id or None,
                                     }
                                 )
                 else:

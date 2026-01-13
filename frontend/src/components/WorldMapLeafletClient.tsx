@@ -96,6 +96,9 @@ export default function WorldMapLeafletClient({
   countries,
   heightPx = 520,
 }: Props) {
+  const legendHeight = 52;
+  const totalHeight = Math.max(320, heightPx);
+  const mapHeight = Math.max(220, totalHeight - legendHeight);
   const idx = useMemo(() => indexByIso3(countries), [countries]);
 
   const [geo, setGeo] = useState<CountryCollection | null>(null);
@@ -201,9 +204,12 @@ export default function WorldMapLeafletClient({
         overflow: "hidden",
         background: "#fff",
         color: "#111",
+        height: totalHeight,
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      <div style={{ height: heightPx }}>
+      <div style={{ height: mapHeight }}>
         <MapContainer
           center={[20, 0]}
           zoom={2}
@@ -238,6 +244,9 @@ export default function WorldMapLeafletClient({
           fontSize: 12,
           background: "#fff",
           color: "#111",
+          height: legendHeight,
+          boxSizing: "border-box",
+          flex: "0 0 auto",
         }}
       >
         {/* Legend */}

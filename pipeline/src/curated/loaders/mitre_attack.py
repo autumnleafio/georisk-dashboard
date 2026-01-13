@@ -4,7 +4,7 @@ import json
 import re
 import time
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional, Set, Tuple
+from typing import Any, Dict, Iterable, Set
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 

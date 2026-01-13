@@ -391,7 +391,9 @@ export default async function CountryPage(props: LoosePageProps) {
           </div>
 
           <div className={`${styles.card} ${styles.cardWide}`}>
-            <div className={styles.cardTitle}>Cyber activity (MITRE ATT&amp;CK)</div>
+            <div className={styles.cardTitle}>
+              Cyber activity (MITRE ATT&amp;CK)
+            </div>
             <div className={styles.metricList}>
               <div className={styles.metricRow}>
                 <span className={styles.metricLabel}>APT groups</span>

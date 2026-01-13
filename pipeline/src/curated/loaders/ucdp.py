@@ -5,7 +5,7 @@ import math
 import os
 import re
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from http.client import IncompleteRead
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
@@ -59,6 +59,56 @@ def _as_of_range(as_of: str, days: int) -> Tuple[str, str]:
     days = max(1, int(days))
     start_dt = end_dt - timedelta(days=days - 1)
     return start_dt.strftime("%Y-%m-%d"), end_dt.strftime("%Y-%m-%d")
+
+
+def _parse_date(value: str, fallback: date) -> date:
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return fallback
+
+
+def _has_data_since(start_date: date, resource: str, version: str, token: str) -> bool:
+    params: Dict[str, str] = {
+        "pagesize": "1",
+        "StartDate": start_date.isoformat(),
+        "EndDate": "2100-01-01",
+    }
+    if token:
+        params["token"] = token
+    url = _ucdp_url(resource, version, params)
+    payload = _http_get_json_with_retry(url, retries=3)
+    total = payload.get("TotalCount") if isinstance(payload, dict) else 0
+    try:
+        return int(total) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def resolve_latest_date_end() -> str:
+    """
+    Find the latest date_end that returns any UCDP events (binary search).
+    """
+    resource = get_str("ucdp", "resource", "gedevents").strip() or "gedevents"
+    version = get_str("ucdp", "version", "25.1").strip() or "25.1"
+    token = os.getenv("UCDP_TOKEN") or os.getenv("UCDP_API_KEY") or ""
+
+    default_start = date(1989, 1, 1)
+    start_raw = get_str("ucdp", "latest_search_start", default_start.isoformat())
+    lo = _parse_date(start_raw, default_start)
+    hi = date.today()
+
+    if lo > hi:
+        lo, hi = default_start, hi
+
+    while lo < hi:
+        mid = lo + timedelta(days=(hi - lo).days // 2 + 1)
+        if _has_data_since(mid, resource, version, token):
+            lo = mid
+        else:
+            hi = mid - timedelta(days=1)
+
+    return lo.isoformat()
 
 
 def _read_json(url: str) -> Any:

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Dict
 
 from src.curated.build import build_payloads
-from src.curated.config import load_config
+from src.curated.config import get_bool, load_config
 
 _ASOF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -222,7 +222,13 @@ def main() -> int:
     load_config(cfg_path)
 
     data_dir = get_data_dir()
-    as_of = normalize_as_of(args.as_of)
+    as_of_arg = args.as_of
+    if as_of_arg is None and get_bool("ucdp", "auto_as_of_latest", False):
+        from src.curated.loaders.ucdp import resolve_latest_date_end
+
+        as_of_arg = resolve_latest_date_end()
+
+    as_of = normalize_as_of(as_of_arg)
 
     if args.target == "local":
         outputs = run_local_etl(data_dir, as_of=as_of)

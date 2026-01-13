@@ -1,2 +1,2 @@
-# Daily at 03:00 JST (TZ is set via docker-compose)
-0 3 * * * mkdir -p /workspace/data/logs && cd /workspace/pipeline && python -m src.run --target local >> /workspace/data/logs/etl.log 2>&1
+# Scheduled ETL is disabled (dataset is fixed).
+# Enable by restoring a cron entry.

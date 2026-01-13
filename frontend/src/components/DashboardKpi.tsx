@@ -5,6 +5,8 @@ type CountrySummary = {
   name: string;
   risk_score: number;
   confidence: number;
+  cyber_score?: number;
+  cyber_coverage?: boolean;
 };
 
 type RiskFilter = "high" | "medium" | "low";
@@ -111,13 +113,21 @@ export default function DashboardKpi({
     (c) => c.risk_score >= 40 && c.risk_score < 70,
   ).length;
   const lowRisk = countries.filter((c) => c.risk_score < 40).length;
+  const cyberCountries = countries.filter((c) => c.cyber_coverage).length;
+  const cyberAvg =
+    cyberCountries === 0
+      ? 0
+      : countries.reduce((acc, c) => {
+          if (!c.cyber_coverage) return acc;
+          return acc + (typeof c.cyber_score === "number" ? c.cyber_score : 0);
+        }, 0) / cyberCountries;
 
   return (
     <section style={{ margin: "14px 0 18px" }}>
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
           gap: 12,
         }}
       >
@@ -184,12 +194,12 @@ export default function DashboardKpi({
             color: "#111827",
           }}
         >
-          <div style={{ fontSize: 12, color: "#374151" }}>Avg Confidence</div>
+          <div style={{ fontSize: 12, color: "#374151" }}>Cyber signal</div>
           <div style={{ fontSize: 32, fontWeight: 800, lineHeight: 1.1 }}>
-            {Math.round(avgConf * 100)}%
+            {cyberCountries}
           </div>
           <div style={{ fontSize: 12, color: "#374151", marginTop: 6 }}>
-            Average reliability of source data
+            Avg score {formatNumber(cyberAvg, 1)}
           </div>
         </div>
       </div>

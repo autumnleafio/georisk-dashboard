@@ -23,6 +23,7 @@ type CountryDetail = {
     total?: number;
     base?: number;
     event?: number;
+    cyber?: number;
   };
   confidence?: number;
   notes?: string;
@@ -39,6 +40,10 @@ type CountryDetail = {
     type_counts?: Record<string, number> | null;
     fatality_mode?: string | null;
     fatality_scale?: number | null;
+  };
+  cyber_summary?: {
+    count?: number | null;
+    groups?: string[] | null;
   };
 };
 
@@ -215,7 +220,14 @@ export default async function CountryPage(props: LoosePageProps) {
   const conf = typeof c.confidence === "number" ? c.confidence : null;
   const indicators = c.indicators ?? {};
   const eventSummary = c.event_summary ?? {};
+  const cyberSummary = c.cyber_summary ?? {};
   const typeCounts = eventSummary.type_counts ?? {};
+  const cyberGroups = Array.isArray(cyberSummary.groups)
+    ? cyberSummary.groups.filter((g) => typeof g === "string" && g.trim())
+    : [];
+  const cyberGroupLabel = cyberGroups.length
+    ? `Top groups: ${cyberGroups.join(", ")}`
+    : "No group attribution yet.";
   const latestDataLabel = (() => {
     const gdpYear = indicators.gdp_year;
     const popYear = indicators.population_year;
@@ -361,6 +373,19 @@ export default async function CountryPage(props: LoosePageProps) {
                 Type 3 (One-sided): {typeCounts["3"] ?? 0}
               </span>
             </div>
+          </div>
+
+          <div className={`${styles.card} ${styles.cardWide}`}>
+            <div className={styles.cardTitle}>Cyber activity (MITRE ATT&amp;CK)</div>
+            <div className={styles.metricList}>
+              <div className={styles.metricRow}>
+                <span className={styles.metricLabel}>APT groups</span>
+                <span className={styles.metricValue}>
+                  {fmtNum(cyberSummary.count, { maximumFractionDigits: 0 })}
+                </span>
+              </div>
+            </div>
+            <div className={styles.footnote}>{cyberGroupLabel}</div>
           </div>
 
           <div className={`${styles.card} ${styles.cardWide}`}>

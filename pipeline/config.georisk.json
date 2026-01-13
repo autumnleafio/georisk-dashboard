@@ -1,11 +1,14 @@
 {
   "sources": {
     "base": { "kind": "worldbank" },
-    "event": { "kind": "ucdp" }
+    "event": { "kind": "ucdp" },
+    "cyber": { "kind": "mitre_attack" }
   },
   "ucdp": {
     "resource": "gedevents",
-    "version": "25.1",
+    "version": "25.01.25.09",
+    "auto_as_of_latest": true,
+    "latest_search_start": "1989-01-01",
     "window_days": 30,
     "pagesize": 200,
     "max_pages": 10,
@@ -19,6 +22,26 @@
     "country_per_page": 300,
     "indicator_chunk_size": 80,
     "indicator_years": 5
+  },
+  "mitre_attack": {
+    "source_url": "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json",
+    "group_list_limit": 5,
+    "max_groups": 0,
+    "country_keywords": {
+      "russian": "russian federation",
+      "chinese": "china",
+      "iranian": "iran",
+      "north korean": "korea, dem. people's rep.",
+      "south korean": "korea, rep.",
+      "israeli": "israel",
+      "palestinian": "west bank and gaza",
+      "ukrainian": "ukraine",
+      "belarusian": "belarus",
+      "syrian": "syrian arab republic",
+      "turkish": "turkiye",
+      "american": "united states",
+      "british": "united kingdom"
+    }
   },
   "scoring": {
     "weights": { "base": 0.6, "event": 0.25, "cyber": 0.15 }

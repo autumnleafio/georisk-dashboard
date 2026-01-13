@@ -6,7 +6,11 @@ from typing import Any, Dict, List, Optional
 
 from src.curated.config import get_section
 from src.curated.country_detail import build_country_detail_v1
-from src.curated.source_select import select_base_loader, select_event_loader
+from src.curated.source_select import (
+    select_base_loader,
+    select_cyber_loader,
+    select_event_loader,
+)
 
 # Default weights (used if config does not provide scoring.weights)
 DEFAULT_WEIGHTS: Dict[str, float] = {"base": 0.60, "event": 0.25, "cyber": 0.15}
@@ -80,6 +84,7 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
 
     load_base = select_base_loader()
     load_event = select_event_loader()
+    load_cyber = select_cyber_loader()
 
     # 1) Base (structural) dataset
     base_rows: List[Dict[str, Any]] = load_base(  # type: ignore
@@ -143,7 +148,37 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
 
         event_by_iso3 = cleaned
 
-    # 3) Build final countries list (risk_score = TOTAL)
+    # 3) Cyber dataset (optional)
+    cyber_by_iso3: Dict[str, float] = {}
+    cyber_summary_by_iso3: Dict[str, Dict[str, Any]] = {}
+    if load_cyber is not None:
+        raw_cyber = load_cyber(as_of=as_of, raw_dir=raw_dir)  # type: ignore
+        cleaned: Dict[str, float] = {}
+
+        if isinstance(raw_cyber, dict):
+            for k, v in raw_cyber.items():
+                kk = str(k).strip().upper()
+                if len(kk) != 3:
+                    continue
+                if isinstance(v, dict):
+                    vv = _safe_float(v.get("score"))
+                    if vv is None:
+                        continue
+                    cleaned[kk] = _clamp_0_100(vv)
+                    cyber_summary_by_iso3[kk] = {
+                        "count": _safe_float(v.get("count")),
+                        "groups": v.get("groups"),
+                    }
+                    continue
+
+                vv = _safe_float(v)
+                if vv is None:
+                    continue
+                cleaned[kk] = _clamp_0_100(vv)
+
+        cyber_by_iso3 = cleaned
+
+    # 4) Build final countries list (risk_score = TOTAL)
     countries: List[Dict[str, Any]] = []
     country_details: Dict[str, Any] = {}
 
@@ -158,7 +193,7 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
             base_conf = 0.2
 
         event_score = float(event_by_iso3.get(iso3, 0.0))
-        cyber_score = 0.0
+        cyber_score = float(cyber_by_iso3.get(iso3, 0.0))
 
         total = _merge_total(
             float(base_score),
@@ -173,6 +208,8 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
         conf = float(base_conf)
         if iso3 in event_by_iso3:
             conf = min(1.0, conf + 0.1)
+        if iso3 in cyber_by_iso3:
+            conf = min(1.0, conf + 0.05)
 
         countries.append(
             {
@@ -180,6 +217,8 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
                 "name": b["name"],
                 "risk_score": float(round(total, 1)),
                 "confidence": float(round(conf, 2)),
+                "cyber_score": float(round(cyber_score, 1)),
+                "cyber_coverage": bool(iso3 in cyber_by_iso3),
             }
         )
 
@@ -194,9 +233,10 @@ def build_payloads(data_dir: Path, as_of: str) -> Dict[str, Any]:
             weights=weights,
             coverage_base=True,
             coverage_event=(iso3 in event_by_iso3),
-            coverage_cyber=False,
+            coverage_cyber=(iso3 in cyber_by_iso3),
             indicators=indicators if isinstance(indicators, dict) else None,
             event_summary=event_summary_by_iso3.get(iso3),
+            cyber_summary=cyber_summary_by_iso3.get(iso3),
         )
 
     meta = {

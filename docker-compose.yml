@@ -9,7 +9,6 @@ services:
       - ./pipeline:/workspace/pipeline
       - ./data:/workspace/data
     working_dir: /workspace/pipeline
-    command: ["/usr/local/bin/supercronic", "/workspace/pipeline/cron/etl.cron"]
 
   api:
     image: python:3.11-slim

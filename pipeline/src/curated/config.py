@@ -63,6 +63,13 @@ def get_section(section: str) -> Dict[str, Any]:
         if isinstance(wb, dict):
             return wb
 
+    if section == "mitre_attack":
+        sources = root.get("sources")
+        if isinstance(sources, dict):
+            cyber = sources.get("cyber")
+            if isinstance(cyber, dict):
+                return cyber
+
     return {}
 
 
@@ -92,6 +99,17 @@ def get_float(section: str, key: str, default: float = 0.0) -> float:
         return float(v)
     except (TypeError, ValueError):
         return default
+
+
+def get_bool(section: str, key: str, default: bool = False) -> bool:
+    v = _get_value(section, key)
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, (int, float)):
+        return bool(v)
+    if isinstance(v, str):
+        return v.strip().lower() in ("1", "true", "yes", "on")
+    return default
 
 
 def get_list(section: str, key: str) -> List[Any]:

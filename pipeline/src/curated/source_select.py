@@ -76,3 +76,34 @@ def select_event_loader() -> Optional[Loader]:
         return load_event
 
     return None
+
+
+def select_cyber_loader() -> Optional[Loader]:
+    """
+    Select cyber loader from config.
+
+    Expected config:
+      {
+        "sources": {
+          "cyber": { "kind": "mitre_attack", ... }
+        }
+      }
+    """
+    root = cfg()
+    kind: Optional[str] = None
+
+    sources = root.get("sources")
+    if isinstance(sources, dict):
+        cyber = sources.get("cyber")
+        if isinstance(cyber, dict):
+            kind = str(cyber.get("kind") or "").strip().lower()
+
+    if not kind:
+        return None
+
+    if kind == "mitre_attack":
+        from src.curated.loaders.mitre_attack import load_cyber  # type: ignore
+
+        return load_cyber
+
+    return None

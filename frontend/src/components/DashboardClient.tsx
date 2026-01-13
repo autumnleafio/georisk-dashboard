@@ -11,6 +11,8 @@ export type CountrySummary = {
   name: string;
   risk_score: number;
   confidence: number;
+  cyber_score?: number;
+  cyber_coverage?: boolean;
 };
 
 type NewsItem = {
@@ -241,6 +243,29 @@ export default function DashboardClient({
 
   return (
     <>
+      <section
+        style={{
+          margin: "12px 0 14px",
+          padding: "12px 14px",
+          borderRadius: 14,
+          border: "1px solid rgba(255,255,255,0.12)",
+          background: "rgba(15, 23, 42, 0.5)",
+          color: "inherit",
+          fontSize: 12,
+          lineHeight: 1.5,
+        }}
+      >
+        <div style={{ fontWeight: 700, letterSpacing: "0.06em" }}>
+          Data sources & constraints
+        </div>
+        <div style={{ opacity: 0.9, marginTop: 6 }}>
+          Sources: World Bank (macro indicators), UCDP GED Candidate (conflict
+          events), MITRE ATT&amp;CK (APT groups). Constraints: UCDP is paged and
+          rate-limited; MITRE country attribution is heuristic; cyber scores are
+          proxy counts, not incident totals.
+        </div>
+      </section>
+
       {/* As-of control row */}
       <section
         style={{

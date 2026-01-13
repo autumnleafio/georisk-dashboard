@@ -125,9 +125,7 @@ export default function DashboardKpi({
           role="button"
           tabIndex={0}
           onClick={() => onSelectAll?.()}
-          onKeyDown={(e) =>
-            e.key === "Enter" ? onSelectAll?.() : null
-          }
+          onKeyDown={(e) => (e.key === "Enter" ? onSelectAll?.() : null)}
           style={cardStyle(isAllSelected)}
           aria-label="Show all countries"
         >

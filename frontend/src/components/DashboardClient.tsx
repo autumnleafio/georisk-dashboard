@@ -59,7 +59,10 @@ function labelForFilters(filters: RiskFilter[]): string {
     low: "Low risk (< 40)",
   };
   const order: RiskFilter[] = ["high", "medium", "low"];
-  return order.filter((f) => filters.includes(f)).map((f) => labels[f]).join(" + ");
+  return order
+    .filter((f) => filters.includes(f))
+    .map((f) => labels[f])
+    .join(" + ");
 }
 
 function formatViolenceType(typeId?: number | null): string | null {
@@ -366,7 +369,8 @@ export default function DashboardClient({
         }}
       >
         <div style={{ fontSize: 13, opacity: 0.9 }}>
-          Showing: <b>{labelForFilters(filters)}</b> — {filtered.length} countries
+          Showing: <b>{labelForFilters(filters)}</b> — {filtered.length}{" "}
+          countries
         </div>
 
         {filters.length !== ALL_FILTERS.length && (

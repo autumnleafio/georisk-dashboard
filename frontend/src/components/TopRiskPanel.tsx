@@ -41,11 +41,7 @@ function badgeStyle(tier: "High" | "Medium" | "Low"): React.CSSProperties {
   return { ...base, background: "rgba(16, 185, 129, 0.12)" };
 }
 
-export default function TopRiskPanel({
-  countries,
-  topN = 8,
-  heightPx,
-}: Props) {
+export default function TopRiskPanel({ countries, topN = 8, heightPx }: Props) {
   // Show the "highest risk" countries regardless of current filter.
   const top = [...countries]
     .sort((a, b) => b.risk_score - a.risk_score)

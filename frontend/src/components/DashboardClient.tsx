@@ -501,7 +501,7 @@ export default function DashboardClient({
                     textDecoration: "none",
                   }}
                 >
-                  View
+                  See country
                 </Link>
               </div>
             ))

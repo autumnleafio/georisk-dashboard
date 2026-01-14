@@ -194,12 +194,14 @@ export default function DashboardKpi({
             color: "#111827",
           }}
         >
-          <div style={{ fontSize: 12, color: "#374151" }}>Cyber signal</div>
+          <div style={{ fontSize: 12, color: "#374151" }}>
+            Countries with APT attribution
+          </div>
           <div style={{ fontSize: 32, fontWeight: 800, lineHeight: 1.1 }}>
             {cyberCountries}
           </div>
           <div style={{ fontSize: 12, color: "#374151", marginTop: 6 }}>
-            Avg score {formatNumber(cyberAvg, 1)}
+            Avg proxy score {formatNumber(cyberAvg, 1)}
           </div>
         </div>
       </div>

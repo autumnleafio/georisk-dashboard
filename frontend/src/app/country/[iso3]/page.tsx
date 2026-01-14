@@ -127,7 +127,6 @@ function formatViolenceType(typeId?: number | null): string | null {
   return null;
 }
 
-
 type PageProps = {
   params: { iso3: string };
 };
@@ -180,8 +179,7 @@ export default async function CountryPage(props: LoosePageProps) {
   const typeCounts = eventSummary.type_counts ?? {};
   const ucdpWindowLabel = "2025-01-01 to 2025-09-30";
   const hasEventWindow =
-    typeof eventSummary.count === "number" &&
-    !Number.isNaN(eventSummary.count);
+    typeof eventSummary.count === "number" && !Number.isNaN(eventSummary.count);
   const cyberGroups = Array.isArray(cyberSummary.groups)
     ? cyberSummary.groups.filter((g) => typeof g === "string" && g.trim())
     : [];
@@ -310,9 +308,7 @@ export default async function CountryPage(props: LoosePageProps) {
                     Type 3 (One-sided): {typeCounts["3"] ?? 0}
                   </span>
                 </div>
-                <div className={styles.footnote}>
-                  Window: {ucdpWindowLabel}
-                </div>
+                <div className={styles.footnote}>Window: {ucdpWindowLabel}</div>
               </>
             ) : (
               <div className={styles.placeholder}>

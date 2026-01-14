@@ -263,7 +263,9 @@ export default function DashboardClient({
   }, [applyAsOf, initialAsOf]);
 
   // Display label for "latest" mode.
-  const activeLabel = activeAsOf ? monthKey(activeAsOf) ?? activeAsOf : "Latest";
+  const activeLabel = activeAsOf
+    ? (monthKey(activeAsOf) ?? activeAsOf)
+    : "Latest";
   const activeMonth = useMemo(() => {
     const direct = monthKey(activeAsOf);
     if (direct) return direct;
@@ -301,12 +303,12 @@ export default function DashboardClient({
         </div>
         <div style={{ opacity: 0.9, marginTop: 6 }}>
           Sources: World Bank (macro indicators), UCDP GED Candidate 25.01.25.09
-          (conflict events), MITRE ATT&amp;CK (APT groups). Scoring: total = 0.4 ×
-          base + 0.45 × event + 0.15 × cyber; UCDP window is fixed to 2025-01-01
-          through 2025-09-30. Constraints: UCDP is paged and rate-limited, but
-          the pipeline attempts full coverage within the window (no max_pages
-          cap). MITRE country attribution is heuristic; cyber scores are proxy
-          counts, not incident totals.
+          (conflict events), MITRE ATT&amp;CK (APT groups). Scoring: total = 0.4
+          × base + 0.45 × event + 0.15 × cyber; UCDP window is fixed to
+          2025-01-01 through 2025-09-30. Constraints: UCDP is paged and
+          rate-limited, but the pipeline attempts full coverage within the
+          window (no max_pages cap). MITRE country attribution is heuristic;
+          cyber scores are proxy counts, not incident totals.
         </div>
       </section>
 

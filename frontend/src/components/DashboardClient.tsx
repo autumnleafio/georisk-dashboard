@@ -75,6 +75,27 @@ function formatViolenceType(typeId?: number | null): string | null {
   return null;
 }
 
+function monthKey(value?: string | null): string | null {
+  if (!value || typeof value !== "string") return null;
+  const match = value.match(/^(\d{4}-\d{2})/);
+  return match ? match[1] : null;
+}
+
+function monthFromDate(value?: string | null): string {
+  return monthKey(value) ?? "";
+}
+
+function endOfMonthFromMonth(value: string): string | null {
+  const match = value.match(/^(\d{4})-(\d{2})$/);
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  if (!Number.isInteger(year) || !Number.isInteger(month)) return null;
+  if (month < 1 || month > 12) return null;
+  const lastDay = new Date(Date.UTC(year, month, 0));
+  return lastDay.toISOString().slice(0, 10);
+}
+
 function publicApiBase(): string {
   // Browser fetch should use NEXT_PUBLIC_API_BASE.
   return process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
@@ -127,7 +148,8 @@ async function fetchNews(asOf?: string): Promise<NewsItem[]> {
 function friendlyError(message: string, asOf: string | null): string {
   // Example: Failed to fetch meta: 404 {"detail":"Snapshot not found: 2026-01-07"}
   if (message.includes("Snapshot not found") && asOf) {
-    return `No snapshot for ${asOf}. Try another date or click “Latest”.`;
+    const label = monthKey(asOf) ?? asOf;
+    return `No snapshot for ${label}. Try another month or click “Latest”.`;
   }
   if (message.includes("404")) {
     return "Data not found for the selected snapshot.";
@@ -147,7 +169,9 @@ export default function DashboardClient({
   const [activeAsOf, setActiveAsOf] = useState<string | null>(initialAsOf);
 
   // Input state is independent from the applied snapshot.
-  const [inputAsOf, setInputAsOf] = useState<string>(initialAsOf);
+  const [inputMonth, setInputMonth] = useState<string>(
+    monthFromDate(initialAsOf),
+  );
 
   // Data currently displayed.
   const [countries, setCountries] =
@@ -163,7 +187,7 @@ export default function DashboardClient({
     setCountries(initialCountries);
     setNews(initialNews);
     setActiveAsOf(initialAsOf);
-    setInputAsOf(initialAsOf);
+    setInputMonth(monthFromDate(initialAsOf));
     setMeta(null);
     setError("");
     setLoading(false);
@@ -229,7 +253,7 @@ export default function DashboardClient({
 
   useEffect(() => {
     const handler = () => {
-      setInputAsOf(initialAsOf);
+      setInputMonth(monthFromDate(initialAsOf));
       void applyAsOf(null);
     };
     window.addEventListener("georisk:refresh", handler);
@@ -239,7 +263,24 @@ export default function DashboardClient({
   }, [applyAsOf, initialAsOf]);
 
   // Display label for "latest" mode.
-  const activeLabel = activeAsOf ?? "Latest";
+  const activeLabel = activeAsOf ? monthKey(activeAsOf) ?? activeAsOf : "Latest";
+  const activeMonth = useMemo(() => {
+    const direct = monthKey(activeAsOf);
+    if (direct) return direct;
+    const months = news
+      .map((item) => monthKey(item.date))
+      .filter((item): item is string => Boolean(item))
+      .sort();
+    return months.length ? months[months.length - 1] : null;
+  }, [activeAsOf, news]);
+  const visibleNews = useMemo(() => {
+    const scoped = activeMonth
+      ? news.filter((item) => monthKey(item.date) === activeMonth)
+      : news;
+    return [...scoped].sort((a, b) =>
+      (b.date ?? "").localeCompare(a.date ?? ""),
+    );
+  }, [activeMonth, news]);
 
   return (
     <>
@@ -260,9 +301,12 @@ export default function DashboardClient({
         </div>
         <div style={{ opacity: 0.9, marginTop: 6 }}>
           Sources: World Bank (macro indicators), UCDP GED Candidate 25.01.25.09
-          (conflict events), MITRE ATT&amp;CK (APT groups). Constraints: UCDP is
-          paged and rate-limited; MITRE country attribution is heuristic; cyber
-          scores are proxy counts, not incident totals.
+          (conflict events), MITRE ATT&amp;CK (APT groups). Scoring: total = 0.4 ×
+          base + 0.45 × event + 0.15 × cyber; UCDP window is fixed to 2025-01-01
+          through 2025-09-30. Constraints: UCDP is paged and rate-limited, but
+          the pipeline attempts full coverage within the window (no max_pages
+          cap). MITRE country attribution is heuristic; cyber scores are proxy
+          counts, not incident totals.
         </div>
       </section>
 
@@ -300,9 +344,9 @@ export default function DashboardClient({
           }}
         >
           <input
-            type="date"
-            value={inputAsOf}
-            onChange={(e) => setInputAsOf(e.target.value)}
+            type="month"
+            value={inputMonth}
+            onChange={(e) => setInputMonth(e.target.value)}
             style={{
               border: "1px solid rgba(255,255,255,0.18)",
               borderRadius: 10,
@@ -311,13 +355,18 @@ export default function DashboardClient({
               background: "rgba(0,0,0,0.15)",
               color: "inherit",
             }}
-            aria-label="Select snapshot date"
+            aria-label="Select snapshot month"
           />
 
           <button
             type="button"
-            onClick={() => applyAsOf(inputAsOf)}
-            disabled={loading || !inputAsOf}
+            onClick={() => {
+              const asOf = inputMonth ? endOfMonthFromMonth(inputMonth) : null;
+              if (asOf) {
+                void applyAsOf(asOf);
+              }
+            }}
+            disabled={loading || !inputMonth}
             style={{
               border: "1px solid rgba(255,255,255,0.18)",
               background: "rgba(255,255,255,0.10)",
@@ -337,7 +386,7 @@ export default function DashboardClient({
             onClick={() => {
               // Switch to "latest" mode (no as_of query param).
               // Keep the input at initialAsOf for convenience.
-              setInputAsOf(initialAsOf);
+              setInputMonth(monthFromDate(initialAsOf));
               void applyAsOf(null);
             }}
             disabled={loading}
@@ -456,10 +505,14 @@ export default function DashboardClient({
           }}
         >
           <h2 style={{ margin: 0, fontSize: 16, letterSpacing: "0.08em" }}>
-            Latest conflict reports
+            Conflict reports (selected month)
           </h2>
           <span style={{ fontSize: 12, opacity: 0.7 }}>
-            {news.length ? `${news.length} items` : "No news yet"}
+            {visibleNews.length
+              ? `${visibleNews.length} items${
+                  activeMonth ? ` · ${activeMonth}` : ""
+                }`
+              : "No news yet"}
           </span>
         </div>
 
@@ -472,8 +525,8 @@ export default function DashboardClient({
             paddingRight: 4,
           }}
         >
-          {news.length ? (
-            news.map((item, idx) => (
+          {visibleNews.length ? (
+            visibleNews.map((item, idx) => (
               <div
                 key={`${item.iso3}-${item.date}-${idx}`}
                 style={{

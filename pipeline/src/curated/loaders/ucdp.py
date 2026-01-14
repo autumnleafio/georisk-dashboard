@@ -55,9 +55,21 @@ def _as_of_range(as_of: str, days: int) -> Tuple[str, str]:
     """
     Return YYYY-MM-DD start/end for UCDP StartDate/EndDate filters.
     """
-    end_dt = datetime.strptime(as_of, "%Y-%m-%d")
+    end_dt = datetime.strptime(as_of, "%Y-%m-%d").date()
     days = max(1, int(days))
     start_dt = end_dt - timedelta(days=days - 1)
+
+    start_override = get_str("ucdp", "window_start", "").strip()
+    end_override = get_str("ucdp", "window_end", "").strip()
+
+    if start_override:
+        start_dt = _parse_date(start_override, start_dt)
+    if end_override:
+        end_dt = _parse_date(end_override, end_dt)
+
+    if start_dt > end_dt:
+        start_dt, end_dt = end_dt, start_dt
+
     return start_dt.strftime("%Y-%m-%d"), end_dt.strftime("%Y-%m-%d")
 
 
@@ -348,7 +360,7 @@ def load_event(as_of: str, raw_dir: Path) -> Dict[str, Dict[str, Any]]:
                         type_counts_by_iso3[iso3] = type_counts
                     type_counts[str(type_id)] = type_counts.get(str(type_id), 0) + 1
 
-                    if len(news_items) < max(0, news_limit):
+                    if news_limit <= 0 or len(news_items) < news_limit:
                         headline = _first_value(item.get("source_headline"), ";")
                         if not headline:
                             headline = _first_value(item.get("source_article"), ";")

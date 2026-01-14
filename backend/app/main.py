@@ -172,7 +172,7 @@ def news(as_of: str | None = Query(default=None)) -> JSONResponse:
 def country_news(
     iso3: str,
     as_of: str | None = Query(default=None),
-    limit: int = Query(default=8, ge=1, le=50),
+    limit: int = Query(default=0, ge=0, le=200),
 ) -> JSONResponse:
     base = resolve_curated_dir(as_of)
     path = base / "news.json"

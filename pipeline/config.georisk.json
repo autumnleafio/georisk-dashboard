@@ -9,14 +9,16 @@
     "version": "25.01.25.09",
     "auto_as_of_latest": true,
     "latest_search_start": "1989-01-01",
+    "window_start": "2025-01-01",
+    "window_end": "2025-09-30",
     "window_days": 30,
-    "pagesize": 200,
-    "max_pages": 10,
-    "throttle_sec": 0.5,
+    "pagesize": 1000,
+    "max_pages": 0,
+    "throttle_sec": 0.2,
     "fatality_mode": "best",
     "fatality_scale": 0.25,
     "type_weights": { "1": 1.0, "2": 0.8, "3": 0.6 },
-    "news_limit": 40
+    "news_limit": 0
   },
   "worldbank": {
     "country_per_page": 300,
@@ -44,6 +46,6 @@
     }
   },
   "scoring": {
-    "weights": { "base": 0.6, "event": 0.25, "cyber": 0.15 }
+    "weights": { "base": 0.4, "event": 0.45, "cyber": 0.15 }
   }
 }

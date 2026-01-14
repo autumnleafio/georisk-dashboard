@@ -5,7 +5,7 @@ import styles from "./country.module.css";
 /**
  * Country detail shape returned by the current API.
  * NOTE:
- * - The API does NOT return `latest.*` or `timeseries` yet.
+ * - The API does NOT return `latest.*` yet.
  * - It returns:
  *   {
  *     iso3,
@@ -47,21 +47,6 @@ type CountryDetail = {
   };
 };
 
-type CountrySeriesPoint = {
-  as_of: string;
-  total?: number | null;
-  base?: number | null;
-  event?: number | null;
-  confidence?: number | null;
-};
-
-type TimeseriesOptions = {
-  limit?: number;
-  start?: string;
-  end?: string;
-  interval?: string;
-};
-
 type NewsItem = {
   iso3: string;
   country: string;
@@ -94,29 +79,7 @@ async function getCountry(iso3: string): Promise<CountryDetail | null> {
   return res.json();
 }
 
-async function getCountryTimeseries(
-  iso3: string,
-  options: TimeseriesOptions = {},
-): Promise<CountrySeriesPoint[]> {
-  const base = apiBase();
-  const params = new URLSearchParams();
-  params.set("limit", String(options.limit ?? 12));
-  if (options.start) params.set("start", options.start);
-  if (options.end) params.set("end", options.end);
-  if (options.interval) params.set("interval", options.interval);
-  const res = await fetch(
-    `${base}/countries/${iso3}/timeseries?${params.toString()}`,
-    { cache: "no-store" },
-  );
-
-  if (!res.ok) {
-    return [];
-  }
-
-  return res.json();
-}
-
-async function getCountryNews(iso3: string, limit = 8): Promise<NewsItem[]> {
+async function getCountryNews(iso3: string, limit = 0): Promise<NewsItem[]> {
   const base = apiBase();
   const res = await fetch(`${base}/countries/${iso3}/news?limit=${limit}`, {
     cache: "no-store",
@@ -164,22 +127,6 @@ function formatViolenceType(typeId?: number | null): string | null {
   return null;
 }
 
-function buildLinePath(values: number[], width: number, height: number) {
-  if (values.length === 0) return "";
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = max === min ? 1 : max - min;
-  const padding = 10;
-  const innerW = width - padding * 2;
-  const innerH = height - padding * 2;
-  return values
-    .map((v, idx) => {
-      const x = padding + (innerW * idx) / Math.max(1, values.length - 1);
-      const y = padding + innerH - ((v - min) / span) * innerH;
-      return `${idx === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
-    })
-    .join(" ");
-}
 
 type PageProps = {
   params: { iso3: string };
@@ -210,13 +157,7 @@ export default async function CountryPage(props: LoosePageProps) {
   }
 
   const c = await getCountry(iso3);
-  const series = await getCountryTimeseries(iso3, {
-    limit: 12,
-    start: "2025-01-01",
-    end: "2025-09-30",
-    interval: "month",
-  });
-  const news = await getCountryNews(iso3, 8);
+  const news = await getCountryNews(iso3);
 
   if (!c) {
     return (
@@ -237,9 +178,16 @@ export default async function CountryPage(props: LoosePageProps) {
   const eventSummary = c.event_summary ?? {};
   const cyberSummary = c.cyber_summary ?? {};
   const typeCounts = eventSummary.type_counts ?? {};
+  const ucdpWindowLabel = "2025-01-01 to 2025-09-30";
+  const hasEventWindow =
+    typeof eventSummary.count === "number" &&
+    !Number.isNaN(eventSummary.count);
   const cyberGroups = Array.isArray(cyberSummary.groups)
     ? cyberSummary.groups.filter((g) => typeof g === "string" && g.trim())
     : [];
+  const sortedNews = [...news].sort((a, b) =>
+    (b.date ?? "").localeCompare(a.date ?? ""),
+  );
   const cyberGroupLabel = cyberGroups.length
     ? `Top groups: ${cyberGroups.join(", ")}`
     : "No group attribution yet.";
@@ -255,51 +203,6 @@ export default async function CountryPage(props: LoosePageProps) {
     }
     return "Latest data year not available";
   })();
-
-  const seriesPoints = series.filter(
-    (p) => typeof p.total === "number" && !Number.isNaN(p.total),
-  );
-  const seriesValues = seriesPoints.map((p) => p.total as number);
-  const chartWidth = 640;
-  const chartHeight = 180;
-  const chartPadding = 10;
-  const seriesMin = seriesValues.length ? Math.min(...seriesValues) : 0;
-  const seriesMax = seriesValues.length ? Math.max(...seriesValues) : 0;
-  const seriesSpan = seriesMax === seriesMin ? 1 : seriesMax - seriesMin;
-  const seriesFlat = seriesValues.length > 0 && seriesMin === seriesMax;
-  const seriesMidY = chartPadding + (chartHeight - chartPadding * 2) * 0.5;
-  const seriesY = (value: number) => {
-    if (seriesFlat) return seriesMidY;
-    return (
-      chartPadding +
-      (chartHeight - chartPadding * 2) -
-      ((value - seriesMin) / seriesSpan) * (chartHeight - chartPadding * 2)
-    );
-  };
-  const seriesX = (idx: number) => {
-    if (seriesValues.length <= 1) {
-      return chartWidth * 0.5;
-    }
-    return (
-      chartPadding +
-      ((chartWidth - chartPadding * 2) * idx) /
-        Math.max(1, seriesValues.length - 1)
-    );
-  };
-  const linePoints =
-    seriesValues.length === 1
-      ? `${chartPadding},${seriesY(seriesValues[0]).toFixed(1)} ${(
-          chartWidth - chartPadding
-        ).toFixed(1)},${seriesY(seriesValues[0]).toFixed(1)}`
-      : seriesValues
-          .map((v, idx) => {
-            const x = seriesX(idx);
-            const y = seriesY(v);
-            return `${x.toFixed(1)},${y.toFixed(1)}`;
-          })
-          .join(" ");
-  const startLabel = seriesPoints[0]?.as_of ?? "";
-  const endLabel = seriesPoints[seriesPoints.length - 1]?.as_of ?? "";
 
   return (
     <main className={styles.page}>
@@ -358,39 +261,6 @@ export default async function CountryPage(props: LoosePageProps) {
           </div>
 
           <div className={styles.card}>
-            <div className={styles.cardTitle}>Conflict events (UCDP)</div>
-            <div className={styles.metricList}>
-              <div className={styles.metricRow}>
-                <span className={styles.metricLabel}>Events</span>
-                <span className={styles.metricValue}>
-                  {fmtNum(eventSummary.count, { maximumFractionDigits: 0 })}
-                </span>
-              </div>
-              <div className={styles.metricRow}>
-                <span className={styles.metricLabel}>
-                  Fatalities ({eventSummary.fatality_mode ?? "best"})
-                </span>
-                <span className={styles.metricValue}>
-                  {fmtNum(eventSummary.fatalities, {
-                    maximumFractionDigits: 0,
-                  })}
-                </span>
-              </div>
-            </div>
-            <div className={styles.typeRow}>
-              <span className={styles.typePill}>
-                Type 1 (State-based): {typeCounts["1"] ?? 0}
-              </span>
-              <span className={styles.typePill}>
-                Type 2 (Non-state): {typeCounts["2"] ?? 0}
-              </span>
-              <span className={styles.typePill}>
-                Type 3 (One-sided): {typeCounts["3"] ?? 0}
-              </span>
-            </div>
-          </div>
-
-          <div className={`${styles.card} ${styles.cardWide}`}>
             <div className={styles.cardTitle}>
               Cyber activity (MITRE ATT&amp;CK)
             </div>
@@ -406,81 +276,56 @@ export default async function CountryPage(props: LoosePageProps) {
           </div>
 
           <div className={`${styles.card} ${styles.cardWide}`}>
-            <div className={styles.cardTitle}>Time series</div>
-            <div className={styles.chartWrap}>
-              {seriesPoints.length ? (
-                <div className={styles.chartFrame}>
-                  {seriesFlat ? (
-                    <div className={styles.axisSingle}>
-                      <span className={styles.axisLabel}>Risk score</span>
-                      <span className={styles.axisValue}>
-                        {fmtNum(seriesMax, { maximumFractionDigits: 1 })}
-                      </span>
-                    </div>
-                  ) : (
-                    <div className={styles.chartAxis}>
-                      <span className={styles.axisValue}>
-                        {fmtNum(seriesMax, { maximumFractionDigits: 1 })}
-                      </span>
-                      <span className={styles.axisLabel}>Risk score</span>
-                      <span className={styles.axisValue}>
-                        {fmtNum(seriesMin, { maximumFractionDigits: 1 })}
-                      </span>
-                    </div>
-                  )}
-                  <svg
-                    width="100%"
-                    height="180"
-                    viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-                  >
-                    {seriesFlat ? (
-                      <line
-                        x1={chartPadding}
-                        y1={seriesMidY}
-                        x2={chartWidth - chartPadding}
-                        y2={seriesMidY}
-                        stroke="#fbbf24"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                        opacity="0.9"
-                      />
-                    ) : (
-                      <polyline
-                        points={linePoints}
-                        fill="none"
-                        stroke="#fbbf24"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        opacity="0.9"
-                      />
-                    )}
-                    {seriesValues.map((v, idx) => {
-                      const x = seriesX(idx);
-                      const y = seriesY(v);
-                      return (
-                        <circle key={idx} cx={x} cy={y} r="4" fill="#f8fafc" />
-                      );
-                    })}
-                  </svg>
-                </div>
-              ) : (
-                <div className={styles.placeholder}>
-                  Not enough history yet.
-                </div>
-              )}
-              <div className={styles.chartLabel}>
-                <span>{startLabel || "N/A"}</span>
-                <span>{endLabel || "N/A"}</span>
-              </div>
+            <div className={styles.cardTitle}>
+              Jan-Sep totals (UCDP events / fatalities / types)
             </div>
+            {hasEventWindow ? (
+              <>
+                <div className={styles.metricList}>
+                  <div className={styles.metricRow}>
+                    <span className={styles.metricLabel}>Events</span>
+                    <span className={styles.metricValue}>
+                      {fmtNum(eventSummary.count, { maximumFractionDigits: 0 })}
+                    </span>
+                  </div>
+                  <div className={styles.metricRow}>
+                    <span className={styles.metricLabel}>
+                      Fatalities ({eventSummary.fatality_mode ?? "best"})
+                    </span>
+                    <span className={styles.metricValue}>
+                      {fmtNum(eventSummary.fatalities, {
+                        maximumFractionDigits: 0,
+                      })}
+                    </span>
+                  </div>
+                </div>
+                <div className={styles.typeRow}>
+                  <span className={styles.typePill}>
+                    Type 1 (State-based): {typeCounts["1"] ?? 0}
+                  </span>
+                  <span className={styles.typePill}>
+                    Type 2 (Non-state): {typeCounts["2"] ?? 0}
+                  </span>
+                  <span className={styles.typePill}>
+                    Type 3 (One-sided): {typeCounts["3"] ?? 0}
+                  </span>
+                </div>
+                <div className={styles.footnote}>
+                  Window: {ucdpWindowLabel}
+                </div>
+              </>
+            ) : (
+              <div className={styles.placeholder}>
+                No UCDP events in the selected window.
+              </div>
+            )}
           </div>
 
           <div className={`${styles.card} ${styles.cardWide}`}>
             <div className={styles.cardTitle}>Recent reports</div>
             <div className={`${styles.newsList} ${styles.newsScroll}`}>
-              {news.length ? (
-                news.map((item, idx) => (
+              {sortedNews.length ? (
+                sortedNews.map((item, idx) => (
                   <div key={`${item.date}-${idx}`} className={styles.newsItem}>
                     <div className={styles.newsDate}>{item.date || "N/A"}</div>
                     <div className={styles.newsHeadline}>{item.headline}</div>

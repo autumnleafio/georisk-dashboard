@@ -112,22 +112,14 @@ def _parse_asof(value: str, label: str) -> date:
 
 app = FastAPI(title="GeoRisk Local API", version="0.1.0")
 
-def _cors_origins() -> list[str]:
-    configured = os.getenv("CORS_ALLOW_ORIGINS", "").strip()
-    if not configured:
-        return [
-            "http://localhost:3000",
-            "http://127.0.0.1:3000",
-        ]
-    return [origin.strip() for origin in configured.split(",") if origin.strip()]
-
-
-_CORS_ALLOW_ORIGIN_REGEX = os.getenv("CORS_ALLOW_ORIGIN_REGEX")
-
+# Enable CORS for the frontend dev server.
+# Without this, browser fetch() from http://localhost:3000 will fail.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=_cors_origins(),
-    allow_origin_regex=_CORS_ALLOW_ORIGIN_REGEX,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

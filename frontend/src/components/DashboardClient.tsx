@@ -97,7 +97,8 @@ function endOfMonthFromMonth(value: string): string | null {
 }
 
 function publicApiBase(): string {
-  return "/api";
+  // Browser fetch should use NEXT_PUBLIC_API_BASE.
+  return process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
 }
 
 async function fetchMeta(asOf?: string): Promise<Meta> {

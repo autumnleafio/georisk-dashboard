@@ -1,0 +1,39 @@
+#!/bin/bash
+set -euxo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y docker.io docker-compose-plugin git
+systemctl enable --now docker
+usermod -aG docker ubuntu || true
+
+mkdir -p /opt/georisk
+cd /opt/georisk
+
+if [ ! -d georisk-dashboard ]; then
+  git clone --depth 1 --branch "${repo_branch}" "${repo_url}" georisk-dashboard
+else
+  cd georisk-dashboard
+  git fetch origin
+  git checkout "${repo_branch}"
+  git reset --hard "origin/${repo_branch}"
+  cd ..
+fi
+
+cd /opt/georisk/georisk-dashboard
+
+PUBLIC_IP=$(curl -s -H "Authorization: Bearer Oracle" http://169.254.169.254/opc/v2/vnics/ | python3 -c 'import json,sys; v=json.load(sys.stdin); print((v[0] if isinstance(v,list) and v else {}).get("publicIp", ""))')
+
+if [ -z "${PUBLIC_IP}" ]; then
+  PUBLIC_IP=$(hostname -I | awk '{print $1}')
+fi
+
+cat > .env.production <<EOF
+PUBLIC_API_BASE=http://${PUBLIC_IP}:8000
+CORS_ALLOW_ORIGIN_REGEX=^https?://.*$
+API_IMAGE=${api_image}
+FRONTEND_IMAGE=${frontend_image}
+EOF
+
+docker compose -f docker-compose.oci.yml --env-file .env.production pull
+docker compose -f docker-compose.oci.yml --env-file .env.production up -d

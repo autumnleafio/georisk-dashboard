@@ -1,0 +1,22 @@
+services:
+  api:
+    image: ${API_IMAGE}
+    pull_policy: always
+    environment:
+      - DATA_DIR=/data
+      - CORS_ALLOW_ORIGIN_REGEX=${CORS_ALLOW_ORIGIN_REGEX:-^https?://.*$}
+    volumes:
+      - ./data:/data:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: ${FRONTEND_IMAGE}
+    pull_policy: always
+    environment:
+      - INTERNAL_API_BASE=http://api:8000
+      - NEXT_PUBLIC_API_BASE=${PUBLIC_API_BASE:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api

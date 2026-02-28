@@ -1,0 +1,148 @@
+name: Deploy via HCP Terraform
+
+on:
+  workflow_run:
+    workflows: ["Publish Images (GHCR)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag to deploy (example: sha-abc1234 or latest)"
+        required: true
+        default: "latest"
+
+permissions:
+  contents: read
+
+env:
+  HCP_TF_WORKSPACE: georisk-dashboard-oci-free
+  API_IMAGE_REPO: ghcr.io/${{ github.repository_owner }}/georisk-dashboard-api
+  FRONTEND_IMAGE_REPO: ghcr.io/${{ github.repository_owner }}/georisk-dashboard-frontend
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve deployment tag
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.image_tag }}"
+          else
+            TAG="sha-${{ github.event.workflow_run.head_sha }}"
+            TAG="${TAG:0:11}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Using image tag: ${TAG}"
+
+      - name: Update HCP Terraform variables and create run
+        env:
+          TFC_TOKEN: ${{ secrets.TFC_TOKEN }}
+          TFC_ORGANIZATION: ${{ secrets.TFC_ORGANIZATION }}
+          HCP_TF_WORKSPACE: ${{ env.HCP_TF_WORKSPACE }}
+          API_IMAGE: ${{ env.API_IMAGE_REPO }}:${{ steps.tag.outputs.tag }}
+          FRONTEND_IMAGE: ${{ env.FRONTEND_IMAGE_REPO }}:${{ steps.tag.outputs.tag }}
+          RUN_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+
+          base = "https://app.terraform.io/api/v2"
+          token = os.environ["TFC_TOKEN"]
+          organization = os.environ["TFC_ORGANIZATION"]
+          workspace_name = os.environ["HCP_TF_WORKSPACE"]
+          api_image = os.environ["API_IMAGE"]
+          frontend_image = os.environ["FRONTEND_IMAGE"]
+          run_tag = os.environ["RUN_TAG"]
+
+
+          def request(method: str, path: str, payload: dict | None = None) -> dict:
+              url = f"{base}{path}"
+              data = None
+              if payload is not None:
+                  data = json.dumps(payload).encode("utf-8")
+              req = urllib.request.Request(url=url, data=data, method=method)
+              req.add_header("Authorization", f"Bearer {token}")
+              req.add_header("Content-Type", "application/vnd.api+json")
+              try:
+                  with urllib.request.urlopen(req) as resp:
+                      body = resp.read().decode("utf-8")
+                      return json.loads(body) if body else {}
+              except urllib.error.HTTPError as exc:
+                  detail = exc.read().decode("utf-8", errors="replace")
+                  raise RuntimeError(f"{method} {path} failed: {exc.code} {detail}") from exc
+
+
+          workspace = request("GET", f"/organizations/{organization}/workspaces/{workspace_name}")
+          workspace_id = workspace["data"]["id"]
+
+          current_vars = request("GET", f"/workspaces/{workspace_id}/vars")
+          data = current_vars.get("data", [])
+          by_key = {item["attributes"]["key"]: item for item in data}
+
+
+          def upsert_var(key: str, value: str) -> None:
+              existing = by_key.get(key)
+              if existing:
+                  var_id = existing["id"]
+                  payload = {
+                      "data": {
+                          "id": var_id,
+                          "type": "vars",
+                          "attributes": {
+                              "key": key,
+                              "value": value,
+                              "category": "terraform",
+                              "hcl": False,
+                              "sensitive": False,
+                          },
+                      }
+                  }
+                  request("PATCH", f"/vars/{var_id}", payload)
+              else:
+                  payload = {
+                      "data": {
+                          "type": "vars",
+                          "attributes": {
+                              "key": key,
+                              "value": value,
+                              "category": "terraform",
+                              "hcl": False,
+                              "sensitive": False,
+                          }
+                      }
+                  }
+                  request("POST", f"/workspaces/{workspace_id}/vars", payload)
+
+
+          upsert_var("api_image", api_image)
+          upsert_var("frontend_image", frontend_image)
+
+          run_payload = {
+              "data": {
+                  "type": "runs",
+                  "attributes": {
+                      "message": f"Deploy images with tag {run_tag}",
+                  },
+                  "relationships": {
+                      "workspace": {
+                          "data": {
+                              "type": "workspaces",
+                              "id": workspace_id,
+                          }
+                      }
+                  },
+              }
+          }
+          run = request("POST", "/runs", run_payload)
+          run_id = run["data"]["id"]
+          print(f"Created HCP Terraform run: {run_id}")
+          print(f"api_image={api_image}")
+          print(f"frontend_image={frontend_image}")
+          PY

@@ -146,11 +146,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Trivy filesystem scan
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          format: table
-          exit-code: "1"
-          severity: "CRITICAL,HIGH"
+      - name: Trivy filesystem scan (Docker)
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/work" \
+            aquasec/trivy:0.69.2 \
+            fs /work \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --format table

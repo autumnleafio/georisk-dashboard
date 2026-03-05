@@ -1,4 +1,5 @@
 version: 2
+# no-op: touch config to refresh Dependabot processing
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"

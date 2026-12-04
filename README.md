@@ -6,9 +6,9 @@ around the world.
 ## What it shows
 
 - A world map colored by the number of distinct article links associated with
-  each country or territory in the selected daily export.
+  each country or territory in the latest available daily export.
 - A country panel with example reports, their dates, and links to the
-  original publishers. Select a colored country on the map or use the country
+  source articles. Select a colored country on the map or use the country
   dropdown to see its reports.
 - Gemini source picks, when available. Gemini compares a sample of publisher
   headlines and descriptions with the event categories and locations assigned
@@ -45,7 +45,7 @@ dashboard, run `docker compose down`.
   [GDELT daily exports](https://data.gdeltproject.org/events/)
 - GeoNames provides the conversion from GDELT's country codes to ISO
   three-letter codes. [GeoNames country data](https://www.geonames.org/export/)
-- The original publishers provide the headlines and descriptions used for
+- The linked publishers provide the headlines and descriptions used for
   Gemini screening. The selected links point back to those publishers.
 - OpenStreetMap provides the background map tiles.
   [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)

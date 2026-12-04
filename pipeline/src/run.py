@@ -7,7 +7,7 @@ import re
 import shutil
 import tempfile
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Dict
 
@@ -25,12 +25,7 @@ class OutputPaths:
 
 
 def utc_now_iso() -> str:
-    return (
-        datetime.now(timezone.utc)
-        .replace(microsecond=0)
-        .isoformat()
-        .replace("+00:00", "Z")
-    )
+    return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def get_repo_root() -> Path:
@@ -105,7 +100,7 @@ def atomic_symlink_update(link_path: Path, target_path: Path) -> None:
             pass
         elif link_path.exists() and link_path.is_dir():
             backup_dir = link_path.parent / (
-                f"latest_legacy_backup_{int(datetime.now(timezone.utc).timestamp())}"
+                f"latest_legacy_backup_{int(datetime.now(UTC).timestamp())}"
             )
             shutil.move(str(link_path), str(backup_dir))
     except OSError:

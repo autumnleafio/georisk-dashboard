@@ -5,7 +5,7 @@ import logging
 import os
 import re
 from collections import defaultdict
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
@@ -95,6 +95,6 @@ def humanitarian_context(day: date) -> dict:
         return {"status": "unavailable"}
     return {
         "status": "ready",
-        "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "checked_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "by_country": reports,
     }

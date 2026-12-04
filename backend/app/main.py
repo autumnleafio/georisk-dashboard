@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from statistics import median
 
@@ -195,9 +195,7 @@ def daily_risk(as_of: str | None = Query(default=None)) -> JSONResponse:
     return JSONResponse(
         {
             **snapshot,
-            "coverage": daily_coverage(
-                directory, snapshot, datetime.now(timezone.utc).date()
-            ),
+            "coverage": daily_coverage(directory, snapshot, datetime.now(UTC).date()),
         }
     )
 

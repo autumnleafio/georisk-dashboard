@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.error import HTTPError, URLError
@@ -27,7 +27,7 @@ def _as_of_range_utc(as_of: str, days: int) -> Tuple[str, str]:
     Build UTC start/end datetime strings in GDELT format: YYYYMMDDHHMMSS.
     """
     end_dt = (
-        datetime.strptime(as_of, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        datetime.strptime(as_of, "%Y-%m-%d").replace(tzinfo=UTC)
         + timedelta(days=1)
         - timedelta(seconds=1)
     )

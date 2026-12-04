@@ -7,7 +7,7 @@ import logging
 import os
 import tempfile
 import zipfile
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 from src.daily_sources import GDELT_EXPORT, ExportPending, collect
@@ -54,7 +54,7 @@ def refresh(data_dir: Path, day: date, *, enrich: bool = True) -> Path:
         countries = collect(day)
         payload = {
             "as_of": day.isoformat(),
-            "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "updated_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "source_url": GDELT_EXPORT.format(day=day.strftime("%Y%m%d")),
             "countries": countries,
             "briefing": review_sources(day, countries)
@@ -99,7 +99,7 @@ def main() -> int:
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
     )
     data_dir = get_data_dir()
-    yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
+    yesterday = datetime.now(UTC).date() - timedelta(days=1)
     try:
         if args.as_of:
             refresh(data_dir, args.as_of)

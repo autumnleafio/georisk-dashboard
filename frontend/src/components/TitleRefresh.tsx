@@ -1,10 +1,14 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+
 type TitleRefreshProps = {
   title: string;
 };
 
 export default function TitleRefresh({ title }: TitleRefreshProps) {
+  const router = useRouter();
+
   return (
     <button
       type="button"
@@ -12,6 +16,7 @@ export default function TitleRefresh({ title }: TitleRefreshProps) {
         if (typeof window !== "undefined") {
           window.dispatchEvent(new CustomEvent("georisk:refresh"));
         }
+        router.refresh();
       }}
       title="Refresh"
       style={{

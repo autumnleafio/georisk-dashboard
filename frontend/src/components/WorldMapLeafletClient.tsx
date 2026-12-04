@@ -25,12 +25,15 @@ type CountrySummary = {
   iso3: string;
   name: string;
   risk_score: number;
-  confidence: number;
+  confidence?: number;
+  report_count?: number;
 };
 
 type Props = {
   countries: CountrySummary[];
   heightPx?: number;
+  showReports?: boolean;
+  onSelectCountry?: (iso3: string) => void;
 };
 
 type HoverInfo = {
@@ -38,6 +41,7 @@ type HoverInfo = {
   name: string;
   riskScore: number | null;
   confidence: number | null;
+  reportCount: number | null;
 };
 
 type FeatureProps = Record<string, unknown>;
@@ -95,8 +99,10 @@ function isPathLayer(layer: Layer): layer is L.Path {
 export default function WorldMapLeafletClient({
   countries,
   heightPx = 520,
+  showReports = false,
+  onSelectCountry,
 }: Props) {
-  const legendHeight = 52;
+  const legendHeight = showReports ? 76 : 52;
   const totalHeight = Math.max(320, heightPx);
   const mapHeight = Math.max(220, totalHeight - legendHeight);
   const idx = useMemo(() => indexByIso3(countries), [countries]);
@@ -168,7 +174,8 @@ export default function WorldMapLeafletClient({
           iso3: iso3 ?? "N/A",
           name,
           riskScore: c ? c.risk_score : null,
-          confidence: c ? c.confidence : null,
+          confidence: c?.confidence ?? null,
+          reportCount: c?.report_count ?? null,
         });
 
         if (isPathLayer(layer))
@@ -188,6 +195,10 @@ export default function WorldMapLeafletClient({
 
       click: () => {
         if (!iso3) return;
+        if (onSelectCountry) {
+          if (c) onSelectCountry(iso3);
+          return;
+        }
 
         // Navigate to the country page. (The page handles 404 gracefully.)
         window.location.assign(`/country/${iso3}`);
@@ -238,6 +249,7 @@ export default function WorldMapLeafletClient({
         style={{
           display: "flex",
           gap: 12,
+          flexWrap: showReports ? "wrap" : "nowrap",
           alignItems: "center",
           padding: 10,
           borderTop: "1px solid #e5e5e5",
@@ -261,7 +273,7 @@ export default function WorldMapLeafletClient({
               marginRight: 6,
             }}
           />
-          Low
+          {showReports ? "1–9 reports" : "Low"}
         </span>
         <span>
           <span
@@ -274,7 +286,7 @@ export default function WorldMapLeafletClient({
               marginRight: 6,
             }}
           />
-          Medium
+          {showReports ? "10–49" : "Medium"}
         </span>
         <span>
           <span
@@ -287,8 +299,10 @@ export default function WorldMapLeafletClient({
               marginRight: 6,
             }}
           />
-          High
+          {showReports ? "50+" : "High"}
         </span>
+
+        {showReports && <span>Gray: no mapped reports</span>}
 
         {/* Hover info */}
         <span style={{ marginLeft: 14, color: "#444" }}>
@@ -297,31 +311,35 @@ export default function WorldMapLeafletClient({
               <b style={{ color: "#111" }}>
                 {hover.name} ({hover.iso3})
               </b>
-              {" — "}
-              Risk:{" "}
-              <b style={{ color: "#111" }}>
-                {hover.riskScore == null ? "N/A" : hover.riskScore.toFixed(1)}
-              </b>
-              {" — "}
-              Conf:{" "}
-              <b style={{ color: "#111" }}>
-                {hover.confidence == null
-                  ? "N/A"
-                  : `${Math.round(hover.confidence * 100)}%`}
-              </b>
-              {" — "}
-              <span style={{ color: "#666" }}>Click to open details</span>
+              {showReports ? (
+                <> · {hover.reportCount ?? 0} linked reports</>
+              ) : (
+                <>
+                  {" · Risk "}
+                  <b>{hover.riskScore?.toFixed(1) ?? "N/A"}</b>
+                  {" · Confidence "}
+                  <b>
+                    {hover.confidence == null
+                      ? "N/A"
+                      : `${Math.round(hover.confidence * 100)}%`}
+                  </b>
+                </>
+              )}
             </>
           ) : (
             <span style={{ color: "#666" }}>
-              Hover a country to preview, click to open details
+              {showReports
+                ? "Select a colored country to see its sources"
+                : "Hover a country to preview, click to open details"}
             </span>
           )}
         </span>
 
         {/* Coverage */}
         <span style={{ marginLeft: "auto", color: "#666" }}>
-          Data coverage: {countries.length} countries
+          {showReports
+            ? `Reports for ${countries.length} countries and territories`
+            : `Data coverage: ${countries.length} countries`}
         </span>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import DailyRisk, { type DailySnapshot } from "@/components/DailyRisk";
 import DashboardClient, {
   type CountrySummary,
 } from "@/components/DashboardClient";
@@ -20,9 +21,10 @@ function apiBase(): string {
   );
 }
 
-async function getMeta(): Promise<Meta> {
+async function getMeta(): Promise<Meta | null> {
   const base = apiBase();
   const res = await fetch(`${base}/meta`, { cache: "no-store" });
+  if (res.status === 404) return null;
   if (!res.ok) throw new Error("Failed to fetch meta");
   return res.json();
 }
@@ -55,23 +57,62 @@ async function getNews(asOf?: string): Promise<NewsItem[]> {
   return res.json();
 }
 
-export default async function HomePage() {
+async function getDailySnapshot(): Promise<DailySnapshot | null> {
+  const res = await fetch(`${apiBase()}/daily-risk`, { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("Failed to fetch the daily export");
+  return res.json();
+}
+
+async function getHistoricalSnapshot() {
   const meta = await getMeta();
+  if (!meta) return null;
   const [countries, news] = await Promise.all([
     getCountries(meta.as_of),
     getNews(meta.as_of),
   ]);
+  return { asOf: meta.as_of, countries, news };
+}
+
+export default async function HomePage() {
+  const [daily, historical] = await Promise.allSettled([
+    getDailySnapshot(),
+    getHistoricalSnapshot(),
+  ]);
+  const snapshot = daily.status === "fulfilled" ? daily.value : null;
+  const baseline = historical.status === "fulfilled" ? historical.value : null;
+  const utcToday = new Date().toISOString().slice(0, 10);
+  const stale = snapshot
+    ? Date.parse(utcToday) - Date.parse(snapshot.as_of) > 2 * 86_400_000
+    : false;
 
   return (
     <main style={{ maxWidth: 1280, margin: "0 auto", padding: 24 }}>
       <h1 style={{ margin: 0 }}>
         <TitleRefresh title="GeoRisk Dashboard" />
       </h1>
-      <DashboardClient
-        initialCountries={countries}
-        initialNews={news}
-        initialAsOf={meta.as_of}
-      />
+      {snapshot ? (
+        <DailyRisk key={snapshot.as_of} snapshot={snapshot} stale={stale} />
+      ) : (
+        <p>
+          {daily.status === "rejected"
+            ? "The daily export could not be loaded."
+            : "The first daily risk export is pending."}
+        </p>
+      )}
+      {baseline && (
+        <section aria-label="Historical risk index">
+          <h2>Historical risk index</h2>
+          <DashboardClient
+            initialCountries={baseline.countries}
+            initialNews={baseline.news}
+            initialAsOf={baseline.asOf}
+          />
+        </section>
+      )}
+      {historical.status === "rejected" && (
+        <p>The historical index could not be loaded.</p>
+      )}
     </main>
   );
 }

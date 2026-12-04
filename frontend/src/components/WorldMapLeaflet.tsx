@@ -6,12 +6,15 @@ type CountrySummary = {
   iso3: string;
   name: string;
   risk_score: number;
-  confidence: number;
+  confidence?: number;
+  report_count?: number;
 };
 
 type Props = {
   countries: CountrySummary[];
   heightPx?: number;
+  showReports?: boolean;
+  onSelectCountry?: (iso3: string) => void;
 };
 
 /**

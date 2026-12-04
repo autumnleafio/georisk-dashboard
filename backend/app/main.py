@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
@@ -107,7 +107,12 @@ def _parse_asof(value: str, label: str) -> date:
             status_code=400,
             detail=f"Invalid {label}: {value} (expected YYYY-MM-DD)",
         )
-    return datetime.strptime(value, "%Y-%m-%d").date()
+    try:
+        return date.fromisoformat(value)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400, detail=f"Invalid {label}: {value}"
+        ) from exc
 
 
 app = FastAPI(title="GeoRisk Local API", version="0.1.0")
@@ -129,6 +134,24 @@ app.add_middleware(
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+@app.get("/daily-risk")
+def daily_risk(as_of: str | None = Query(default=None)) -> JSONResponse:
+    directory = get_data_dir() / "daily-risk"
+    if as_of is not None:
+        day = _parse_asof(as_of, "as_of")
+        return JSONResponse(read_json_file(directory / f"{day}.json"))
+
+    snapshots = (
+        item
+        for item in directory.glob("*.json")
+        if _ASOF_RE.fullmatch(item.stem) and item.is_file()
+    )
+    latest = max(snapshots, default=None)
+    if latest is None:
+        raise HTTPException(status_code=404, detail="Daily risk data is not available")
+    return JSONResponse(read_json_file(latest))
 
 
 @app.get("/meta")

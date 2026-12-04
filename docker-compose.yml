@@ -6,7 +6,7 @@ services:
     environment:
       - DATA_DIR=/workspace/data
     volumes:
-      - ./data:/workspace/data
+      - ./data/synced-daily-risk:/workspace/data/daily-risk
 
   api:
     image: python:3.11-slim
@@ -15,7 +15,8 @@ services:
       - DATA_DIR=/workspace/data
     volumes:
       - ./backend:/workspace/backend
-      - ./data:/workspace/data
+      - ./data:/workspace/data:ro
+      - ./data/synced-daily-risk:/workspace/data/daily-risk:ro
     command: bash -lc "pip install -r backend/requirements.txt && uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"
     ports:
       - "127.0.0.1:8000:8000"

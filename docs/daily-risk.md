@@ -7,8 +7,10 @@ risk data workflow manually to import a specific UTC date.
 
 Start the dashboard with `docker compose up -d --build` and open
 <http://127.0.0.1:3000>. Compose runs a one-time sync from GitHub before the API
-starts. Snapshots are kept under `data/daily-risk/`. Compose binds the dashboard
-and API ports to the host's loopback address. If the sync fails, the dashboard
+starts. The Mac keeps downloaded snapshots under `data/synced-daily-risk/`.
+The public repository stores the source copies under `data/daily-risk/`.
+Compose binds the dashboard and API ports to the host's loopback address.
+If the sync fails, the dashboard
 can use the snapshots already on disk.
 
 To fetch new snapshots while the dashboard is running, use

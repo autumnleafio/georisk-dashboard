@@ -1,7 +1,9 @@
 # Daily risk watch
 
 Start the dashboard with `docker compose up -d --build` and open
-<http://localhost:3000>. Docker must remain running for automatic updates.
+<http://127.0.0.1:3000>. Compose binds the dashboard and API ports to the
+host's loopback address for use on the same machine. Docker must remain
+running for automatic updates.
 The pipeline checks for the preceding UTC day's GDELT export on startup and
 every 30 minutes. Published days are skipped. If yesterday's export has yet
 to appear, the pipeline also checks the day before. An unsuccessful refresh

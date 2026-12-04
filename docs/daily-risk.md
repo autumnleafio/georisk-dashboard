@@ -56,8 +56,10 @@ from up to 16 links from supported publishers, sampling across countries.
 date for each candidate. Fighting candidates need a clear headline reference
 to armed action or a blockade. Gemini can mark each criterion as supported,
 contradicted, or unclear. A supported or contradicted verdict requires a short
-excerpt present in the fetched metadata. The top picks must have support for
-all three criteria. Publisher headlines, descriptions, and excerpts stay out
+excerpt present in the fetched metadata. A location match requires the
+country name in the excerpt, and an event date match requires an explicit
+calendar date with a year. The top picks must have support for all three
+criteria. Publisher headlines, descriptions, and excerpts stay out
 of the snapshot. The assessments and selected links are published. They can
 help readers choose what to inspect in the linked articles.
 

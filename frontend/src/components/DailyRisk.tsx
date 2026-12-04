@@ -105,7 +105,8 @@ export default function DailyRisk({
   );
   const { briefing, coverage, reliefweb } = snapshot;
   const median = coverage?.baseline_median[selected];
-  const change = country && median != null ? country.report_count - median : null;
+  const change =
+    country && median != null ? country.report_count - median : null;
   const humanitarianReports =
     reliefweb?.status === "ready" ? (reliefweb.by_country[selected] ?? []) : [];
   const mapData = snapshot.countries.map((entry) => ({
@@ -158,9 +159,7 @@ export default function DailyRisk({
               {briefing.assessments ? ", including the event dates." : "."}
             </p>
           )}
-          <p>
-            {briefing.summary} Check the linked articles for details.
-          </p>
+          <p>{briefing.summary} Check the linked articles for details.</p>
           <ul>
             {briefing.evidence_ids.map((id) => {
               const item = evidence.get(id);
@@ -211,7 +210,9 @@ export default function DailyRisk({
               </p>
               {country.event_group_count != null && (
                 <p>
-                  <strong>{country.event_group_count.toLocaleString("en-US")}</strong>{" "}
+                  <strong>
+                    {country.event_group_count.toLocaleString("en-US")}
+                  </strong>{" "}
                   groups of related reports based on the GDELT event details.
                 </p>
               )}
@@ -222,7 +223,8 @@ export default function DailyRisk({
                       Typical volume: {median.toLocaleString("en-US")} links per
                       export (median of {coverage.baseline_days} available days
                       in the previous 28).
-                      {change !== null && change !== 0 &&
+                      {change !== null &&
+                        change !== 0 &&
                         ` This export has ${Math.abs(change).toLocaleString("en-US")} ${change > 0 ? "more" : "fewer"} links.`}
                     </>
                   ) : (
@@ -236,31 +238,40 @@ export default function DailyRisk({
                   evidenceLink(item, briefing.assessments?.[item.id]),
                 )}
               </ul>
-              {humanitarianReports.length > 0 && reliefweb?.status === "ready" && (
-                <>
-                  <h4>Humanitarian updates from ReliefWeb</h4>
-                  <p className={styles.muted}>
-                    Checked{" "}
-                    <time dateTime={reliefweb.checked_at}>
-                      {timestamp.format(new Date(reliefweb.checked_at))} UTC
-                    </time>
-                  </p>
-                  <ul>
-                    {humanitarianReports.map((report) => (
-                      <li key={report.url}>
-                        <a href={report.url} target="_blank" rel="noopener noreferrer">
-                          {report.title}
-                        </a>
-                        <small className={styles.assessment}>
-                          {[report.published_date, ...report.publishers].join(" · ")}
-                        </small>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
+              {humanitarianReports.length > 0 &&
+                reliefweb?.status === "ready" && (
+                  <>
+                    <h4>Humanitarian updates from ReliefWeb</h4>
+                    <p className={styles.muted}>
+                      Checked{" "}
+                      <time dateTime={reliefweb.checked_at}>
+                        {timestamp.format(new Date(reliefweb.checked_at))} UTC
+                      </time>
+                    </p>
+                    <ul>
+                      {humanitarianReports.map((report) => (
+                        <li key={report.url}>
+                          <a
+                            href={report.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {report.title}
+                          </a>
+                          <small className={styles.assessment}>
+                            {[report.published_date, ...report.publishers].join(
+                              " · ",
+                            )}
+                          </small>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               {reliefweb?.status === "unavailable" && (
-                <p className={styles.muted}>ReliefWeb updates are temporarily unavailable.</p>
+                <p className={styles.muted}>
+                  ReliefWeb updates are temporarily unavailable.
+                </p>
               )}
             </>
           ) : (

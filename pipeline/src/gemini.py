@@ -6,12 +6,13 @@ import os
 import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from src.article_metadata import allowed_article_url, read_article
 
-REVIEW_VERSION = 3
+REVIEW_VERSION = 4
 FIGHTING_HEADLINE = re.compile(
     r"\b(?:air[ -]?strikes?|ambush(?:es|ed)?|armed clashes?|artillery fire|blockades?"
     r"|drone (?:attacks?|strikes?)|exchang(?:e|ed|es) fire|gunfights?"
@@ -22,6 +23,9 @@ FIGHTING_HEADLINE = re.compile(
 API = "https://generativelanguage.googleapis.com/v1/interactions"
 DIMENSIONS = ("category", "location", "event_date")
 VERDICTS = ("supported", "contradicted", "insufficient")
+MONTHS = (
+    "January February March April May June July August September October November December"
+).split()
 CHECK_SCHEMA = {
     "type": "object",
     "properties": {
@@ -57,10 +61,36 @@ INSTRUCTIONS = (
     "or contradicted, and an empty excerpt for insufficient. Do not use external knowledge. "
     "Fighting means reported armed combat, military attack, or blockade. Arrests, "
     "extraditions, court cases, and policy discussions do not support that category. "
-    "For location, check where the event occurred; nationality or a passing mention "
-    "is insufficient. For event_date, require the actual event date, not the publication "
-    "or export date. Unresolved relative dates and background references are insufficient."
+    "For location, require an excerpt that names the country where the event occurred. "
+    "Nationality or a passing mention is insufficient. For event_date, require an "
+    "absolute date with a year for the event itself. Do not use a publication date, "
+    "export date, vague relative time, or the date of a different event mentioned "
+    "in the same article. A court ruling or anniversary may refer to a much older event."
 )
+
+
+def contains_event_date(excerpt: str, event_date: str) -> bool:
+    day = date.fromisoformat(event_date)
+    month = MONTHS[day.month - 1]
+    name = rf"(?:{month}|{month[:3]}\.?)"
+    ordinal = rf"0?{day.day}(?:st|nd|rd|th)?"
+    numeric = rf"{day.year}[-/]{day.month:02}[-/]{day.day:02}"
+    month_first = rf"{name}\s+{ordinal},?\s+{day.year}"
+    day_first = rf"{ordinal}\s+{name}\s+{day.year}"
+    return bool(
+        re.search(
+            rf"(?<!\w)(?:{numeric}|{month_first}|{day_first})(?!\w)", excerpt, re.I
+        )
+    )
+
+
+def explicit_support(dimension: str, excerpt: str, item: dict) -> bool:
+    if dimension == "location":
+        country = re.escape(item["country"])
+        return bool(re.search(rf"(?<!\w){country}(?!\w)", excerpt, re.I))
+    if dimension == "event_date":
+        return contains_event_date(excerpt, item["event_date"])
+    return True
 
 
 def checked_assessments(rows: list[dict], evidence: dict[str, dict]) -> dict:
@@ -71,7 +101,8 @@ def checked_assessments(rows: list[dict], evidence: dict[str, dict]) -> dict:
         identifier = row["id"]
         if identifier not in evidence or identifier in results:
             raise ValueError("Unknown or repeated evidence ID")
-        text = (evidence[identifier]["headline"], evidence[identifier]["description"])
+        item = evidence[identifier]
+        text = (item["headline"], item["description"])
         assessment = {}
         for dimension in DIMENSIONS:
             check = row[dimension]
@@ -81,6 +112,10 @@ def checked_assessments(rows: list[dict], evidence: dict[str, dict]) -> dict:
             excerpt = excerpt.strip()
             if not 3 <= len(excerpt) <= 140 or not any(
                 excerpt in field for field in text
+            ):
+                verdict = "insufficient"
+            if verdict == "supported" and not explicit_support(
+                dimension, excerpt, item
             ):
                 verdict = "insufficient"
             assessment[dimension] = verdict

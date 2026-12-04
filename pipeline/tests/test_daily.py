@@ -103,11 +103,13 @@ def test_refresh_preserves_published_snapshot(
 @pytest.mark.parametrize(
     "identifier, date_check, location, status",
     [
-        ("GDELT-1", "on December 2", "Tokyo", "ready"),
-        ("other", "on December 2", "Tokyo", "unavailable"),
-        ("GDELT-1", "", "Tokyo", "no_evidence"),
-        ("GDELT-1", "on December 3", "Tokyo", "no_evidence"),
-        ("GDELT-1", "on December 2", "Osaka", "no_evidence"),
+        ("GDELT-1", "on December 2, 2026", "Tokyo, Japan", "ready"),
+        ("other", "on December 2, 2026", "Tokyo, Japan", "unavailable"),
+        ("GDELT-1", "", "Tokyo, Japan", "no_evidence"),
+        ("GDELT-1", "on December 2", "Tokyo, Japan", "no_evidence"),
+        ("GDELT-1", "on December 2, 2026", "Tokyo", "no_evidence"),
+        ("GDELT-1", "on December 2, 2026", "Osaka", "no_evidence"),
+        ("GDELT-1", "in June 2024", "Tokyo, Japan", "no_evidence"),
     ],
 )
 def test_gemini_requires_source_excerpts_for_each_dimension(
@@ -165,10 +167,10 @@ def test_gemini_requires_source_excerpts_for_each_dimension(
         assert "test fixture" not in request.full_url
         assert data["response_format"]["schema"]["required"] == ["assessments"]
         evidence = json.loads(data["input"])["evidence"]["GDELT-1"]
-        assert evidence["headline"] == "Residents protest in Tokyo"
+        assert evidence["headline"] == "Residents protest in Tokyo, Japan"
         assert (
             evidence["description"]
-            == "A march took place outside city hall on December 2."
+            == "A march took place outside city hall on December 2, 2026. An earlier rally happened in June 2024."
         )
         assert "tracking" not in data["input"]
         assert "reuters.com" not in data["input"]
@@ -177,8 +179,8 @@ def test_gemini_requires_source_excerpts_for_each_dimension(
     def fake_article(url: str) -> dict[str, str]:
         assert url == "https://www.reuters.com/asia/article"
         return {
-            "headline": "Residents protest in Tokyo",
-            "description": "A march took place outside city hall on December 2.",
+            "headline": "Residents protest in Tokyo, Japan",
+            "description": "A march took place outside city hall on December 2, 2026. An earlier rally happened in June 2024.",
         }
 
     monkeypatch.setattr(gemini, "read_article", fake_article)
@@ -189,9 +191,9 @@ def test_gemini_requires_source_excerpts_for_each_dimension(
         assert "excerpt" not in json.dumps(result)
         assert result["assessments"]["GDELT-1"] == {
             "category": "supported",
-            "location": "supported" if location == "Tokyo" else "insufficient",
+            "location": "supported" if location == "Tokyo, Japan" else "insufficient",
             "event_date": "supported"
-            if date_check == "on December 2"
+            if date_check == "on December 2, 2026"
             else "insufficient",
         }
     if status == "ready":

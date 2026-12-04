@@ -1,65 +1,63 @@
 # GeoRisk Dashboard
 
-ローカルで Docker Compose で起動する手順です。
+Run the dashboard locally with Docker Compose.
 
-## 前提
+## Prerequisites
 
-- Docker Desktop が起動していること
+- Start Docker Desktop.
 
-## 起動
+## Start the services
 
 ```bash
 docker compose up -d --build
 ```
 
-## 動作確認
+## Verify the services
 
-- Frontend: http://localhost:3000
-- API health: http://localhost:8000/health
+- Frontend at <http://localhost:3000>
+- API health endpoint at <http://localhost:8000/health>
 
 ```bash
 curl -sS http://localhost:8000/health
 ```
 
-## ログ確認
+## View the logs
 
 ```bash
 docker compose logs --tail=200 api
 docker compose logs --tail=200 frontend
 ```
 
-## 停止
+## Stop the services
 
 ```bash
 docker compose down
 ```
 
-## セキュリティレビュー運用
+## Security review
 
-本リポジトリでは、以下の方針で運用する。
+1. All pull requests must pass Semgrep, Trivy, and the existing CI checks in GitHub Actions.
+2. Manual Codex review of the pull request diff is optional by default and required for high-risk changes.
 
-1. 自動（必須）: GitHub Actions の `Semgrep` / `Trivy` / 既存 CI を通す
-2. 手動（任意）: Codex に PR 差分のセキュリティレビューを依頼する
+### Manual Codex review
 
-### 手動 Codex レビュー手順
+1. Open a pull request and fix any issues until CI passes.
+2. Ask Codex for a review using the template below.
+3. Address the findings and run CI again.
+4. Confirm that all High and Critical findings are resolved before merging.
 
-1. PR を作成し、CI が通るまで修正する
-2. Codex に以下テンプレートでレビュー依頼する
-3. 指摘を反映し、再度 CI を通す
-4. 指摘が `High`/`Critical` で残っていないことを確認してマージする
-
-依頼テンプレート:
+#### Review request template
 
 ```text
-このPRをセキュリティ観点でレビューしてください。
-対象: 認証/認可、入力検証、XSS、SQLi、SSRF、シークレット漏えい、依存関係変更。
-出力形式: 重大度順に、ファイル/行番号、根拠、修正案、必要テストを簡潔に。
-差分のみを優先して確認してください。
+Review this pull request for security issues.
+Cover authentication, authorization, input validation, XSS, SQL injection, SSRF, secret exposure, and dependency changes.
+List findings by severity. For each finding, briefly include the file and line number, evidence, suggested fix, and tests needed.
+Prioritize the changes in the diff.
 PR: <PR URL>
 ```
 
-### 運用ルール
+### Review rules
 
-1. Codex レビューは「手動」で実施する（API キー連携の自動実行は行わない）
-2. CI の必須チェックは既存どおり `Semgrep` / `Trivy` / 各言語の lint/test/build
-3. リスクが高い変更（認証、外部公開 API、依存更新）では Codex レビューを必ず実施する
+1. Run Codex reviews manually. Keep API-key automation disabled for these reviews.
+2. The required CI checks are Semgrep, Trivy, and the existing lint, test, and build checks for each language.
+3. Always request a Codex review for high-risk changes involving authentication, public APIs, or dependency updates.

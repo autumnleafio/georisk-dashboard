@@ -1,49 +1,49 @@
-## 概要
+## Summary
 
-- 変更内容:
-- 背景/目的:
+- **Changes**
+- **Background and purpose**
 
-## 変更種別
+## Change type
 
-- [ ] 機能追加
-- [ ] バグ修正
-- [ ] リファクタリング
-- [ ] 依存関係更新
-- [ ] ドキュメント更新
+- [ ] New feature
+- [ ] Bug fix
+- [ ] Refactoring
+- [ ] Dependency update
+- [ ] Documentation update
 
-## セキュリティ影響
+## Security impact
 
-- [ ] 認証/認可に影響あり
-- [ ] 入力検証に影響あり
-- [ ] 外部公開 API に影響あり
-- [ ] シークレット/設定値に影響あり
-- [ ] 依存関係の追加/更新あり
-- [ ] 上記なし
+- [ ] Affects authentication or authorization
+- [ ] Affects input validation
+- [ ] Affects a public API
+- [ ] Affects secrets or configuration values
+- [ ] Adds or updates dependencies
+- [ ] None of the above
 
-## セキュリティレビュー（Codex 手動）
+## Manual security review with Codex
 
-- [ ] Codex に手動レビューを依頼した
-- [ ] 指摘を反映済み（または不要理由をコメント済み）
-- [ ] High/Critical の未解決指摘なし
+- [ ] Requested a manual Codex review
+- [ ] Addressed the findings or explained in a comment why changes were unnecessary
+- [ ] Resolved all High and Critical findings
 
-依頼テンプレート:
+### Review request template
 
 ```text
-このPRをセキュリティ観点でレビューしてください。
-対象: 認証/認可、入力検証、XSS、SQLi、SSRF、シークレット漏えい、依存関係変更。
-出力形式: 重大度順に、ファイル/行番号、根拠、修正案、必要テストを簡潔に。
-差分のみを優先して確認してください。
+Review this pull request for security issues.
+Cover authentication, authorization, input validation, XSS, SQL injection, SSRF, secret exposure, and dependency changes.
+List findings by severity. For each finding, briefly include the file and line number, evidence, suggested fix, and tests needed.
+Prioritize the changes in the diff.
 PR: <PR URL>
 ```
 
-## CI / テスト
+## CI and tests
 
-- [ ] `Semgrep` 通過
-- [ ] `Trivy` 通過
-- [ ] 既存 CI（lint/test/build）通過
+- [ ] Semgrep passed
+- [ ] Trivy passed
+- [ ] Existing CI checks passed (lint, test, and build)
 
-## 確認項目
+## Verification
 
-- [ ] ローカルでの動作確認を実施
-- [ ] 破壊的変更の有無を確認
-- [ ] 必要なドキュメント更新を実施
+- [ ] Verified the changes locally
+- [ ] Checked for breaking changes
+- [ ] Updated the relevant documentation

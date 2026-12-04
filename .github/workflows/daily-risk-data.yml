@@ -1,0 +1,52 @@
+name: Daily risk data
+
+on:
+  schedule:
+    - cron: "23 14 * * *"
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: UTC export date (YYYY-MM-DD; leave empty for the latest export)
+        type: string
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-risk-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Collect GDELT data
+        env:
+          PYTHONPATH: pipeline
+          DATA_DIR: ${{ github.workspace }}/data
+          AS_OF: ${{ inputs.as_of }}
+        run: |
+          if [[ -n "$AS_OF" ]]; then
+            python -m src.daily --as-of "$AS_OF"
+          else
+            python -m src.daily
+          fi
+      - name: Save public daily snapshots
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git add --force -- ':(glob)data/daily-risk/*.json'
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Update GDELT daily risk data'
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"

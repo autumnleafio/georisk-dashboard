@@ -1,21 +1,27 @@
 # Daily risk watch
 
-Start the dashboard with `docker compose up -d --build` and open
-<http://127.0.0.1:3000>. Compose binds the dashboard and API ports to the
-host's loopback address for use on the same machine. Docker must remain
-running for automatic updates.
-The pipeline checks for the preceding UTC day's GDELT export on startup and
-every 30 minutes. Published days are skipped. If yesterday's export has yet
-to appear, the pipeline also checks the day before. An unsuccessful refresh
-leaves the most recent complete snapshot available to the dashboard.
+The scheduled GitHub Actions workflow collects GDELT data at 14:23 UTC
+(23:23 in Tokyo) and commits new daily JSON snapshots to this repository's
+default branch. GitHub may delay a scheduled run. An operator can run the Daily
+risk data workflow manually to import a specific UTC date.
 
-Snapshots are stored under `data/daily-risk/`. The API serves the latest
-snapshot at `/daily-risk` and a specific snapshot at
-`/daily-risk?as_of=YYYY-MM-DD`. With the pipeline container running, the following
-command imports a specific export.
+Start the dashboard with `docker compose up -d --build` and open
+<http://127.0.0.1:3000>. Compose runs a one-time sync from GitHub before the API
+starts. Snapshots are kept under `data/daily-risk/`. Compose binds the dashboard
+and API ports to the host's loopback address. If the sync fails, the dashboard
+can use the snapshots already on disk.
+
+To fetch new snapshots while the dashboard is running, use
+`docker compose run --rm snapshot-sync` and refresh the dashboard.
+
+The API serves the latest snapshot at `/daily-risk` and a specific snapshot
+at `/daily-risk?as_of=YYYY-MM-DD`. You can also run the optional local collector
+with `docker compose --profile local-collector up -d --build pipeline`. It
+checks for missing daily exports every 30 minutes while Docker is running.
+The following command imports a specific UTC date locally.
 
 ```sh
-docker compose exec pipeline python -m src.daily --as-of YYYY-MM-DD
+docker compose --profile local-collector run --rm pipeline python -m src.daily --as-of YYYY-MM-DD
 ```
 
 ## What the map measures
@@ -37,8 +43,9 @@ exists.
 
 ## Optional Gemini source selection
 
-Set `GEMINI_API_KEY` in the shell or the project's ignored `.env` before
-starting Compose. The pipeline asks `gemini-3.1-flash-lite` to select source
+The GitHub workflow collects GDELT data. For local Gemini source selection,
+set `GEMINI_API_KEY` in the shell or the project's ignored `.env` before running
+the local collector. The collector adds selections to new local snapshots. The pipeline asks `gemini-3.1-flash-lite` to select source
 links for human review once per new snapshot. Set `GEMINI_MODEL` to override
 the model. The request includes coded event dates, country names, categories,
 article domains and paths, and evidence IDs drawn from the export. The

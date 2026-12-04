@@ -1,5 +1,15 @@
 services:
+  snapshot-sync:
+    build:
+      context: ./pipeline
+    command: [python, -m, src.sync_daily]
+    environment:
+      - DATA_DIR=/workspace/data
+    volumes:
+      - ./data:/workspace/data
+
   pipeline:
+    profiles: [local-collector]
     build:
       context: ./pipeline
     command: [python, -m, src.daily, --watch]
@@ -26,7 +36,8 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
-      - pipeline
+      snapshot-sync:
+        condition: service_completed_successfully
 
   frontend:
     image: node:20-alpine

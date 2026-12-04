@@ -1,0 +1,48 @@
+name: CI - GuardDog
+
+on:
+  pull_request:
+    paths:
+      - frontend/package-lock.json
+      - backend/requirements.txt
+  push:
+    branches: [main]
+    paths:
+      - frontend/package-lock.json
+      - backend/requirements.txt
+  workflow_dispatch:
+    inputs:
+      ecosystem:
+        description: Package registry to review
+        type: choice
+        options: [pypi, npm, all]
+        default: pypi
+
+permissions:
+  contents: read
+
+jobs:
+  guarddog:
+    name: Security (GuardDog advisory review)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install GuardDog
+        run: python -m pip install guarddog==3.2.0
+      - name: Review dependency versions
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          ECOSYSTEM: ${{ inputs.ecosystem || 'all' }}
+        run: |
+          if [[ -n "$BASE_SHA" ]]; then
+            python .github/scripts/guarddog_review.py --baseline "$BASE_SHA" --ecosystem "$ECOSYSTEM"
+          else
+            python .github/scripts/guarddog_review.py --ecosystem "$ECOSYSTEM"
+          fi

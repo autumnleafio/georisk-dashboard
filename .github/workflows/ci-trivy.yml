@@ -1,0 +1,23 @@
+name: CI - Trivy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  trivy:
+    name: Security (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Trivy filesystem scan (Docker)
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/work" \
+            aquasec/trivy:0.69.2 \
+            fs /work \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --format table

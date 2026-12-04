@@ -3,6 +3,7 @@ name: Daily risk data
 on:
   schedule:
     - cron: "23 14 * * *"
+    - cron: "47 20 * * *"
   workflow_dispatch:
     inputs:
       as_of:
@@ -27,12 +28,13 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Collect GDELT data
+      - name: Collect daily snapshot
         env:
           PYTHONPATH: pipeline
           DATA_DIR: ${{ github.workspace }}/data
           AS_OF: ${{ inputs.as_of }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
         run: |
           if [[ -n "$AS_OF" ]]; then
             python -m src.daily --as-of "$AS_OF"

@@ -12,6 +12,7 @@ from pathlib import Path
 
 from src.daily_sources import GDELT_EXPORT, ExportPending, collect
 from src.gemini import REVIEW_VERSION, briefing
+from src.reliefweb import humanitarian_context
 from src.run import get_data_dir, write_json
 
 
@@ -31,14 +32,14 @@ def publish_snapshot(snapshot: Path, payload: dict) -> None:
         os.replace(staged, snapshot)
 
 
-def refresh(data_dir: Path, day: date) -> Path:
+def refresh(data_dir: Path, day: date, *, enrich: bool = True) -> Path:
     directory = data_dir / "daily-risk"
     directory.mkdir(parents=True, exist_ok=True)
     snapshot = directory / f"{day}.json"
     with (directory / ".refresh.lock").open("a") as lock_file:
         fcntl.flock(lock_file, fcntl.LOCK_EX)
         if snapshot.exists():
-            if os.getenv("GEMINI_API_KEY", "").strip():
+            if enrich and os.getenv("GEMINI_API_KEY", "").strip():
                 payload = json.loads(snapshot.read_bytes())
                 if payload["briefing"].get("review_version", 0) < REVIEW_VERSION:
                     payload["briefing"] = review_sources(day, payload["countries"])
@@ -56,19 +57,38 @@ def refresh(data_dir: Path, day: date) -> Path:
             "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "source_url": GDELT_EXPORT.format(day=day.strftime("%Y%m%d")),
             "countries": countries,
-            "briefing": review_sources(day, countries),
+            "briefing": review_sources(day, countries)
+            if enrich
+            else {"status": "disabled"},
         }
+        if enrich:
+            payload["reliefweb"] = humanitarian_context(day)
         publish_snapshot(snapshot, payload)
         logging.info("Published %s with reports for %s countries", day, len(countries))
     return snapshot
 
 
 def refresh_latest(data_dir: Path, day: date) -> Path:
-    try:
-        return refresh(data_dir, day)
-    except ExportPending:
-        logging.info("Waiting for GDELT's %s export", day)
-        return refresh(data_dir, day - timedelta(days=1))
+    latest = None
+    for offset in range(3):
+        candidate = day - timedelta(days=offset)
+        try:
+            saved = refresh(data_dir, candidate, enrich=latest is None)
+        except ExportPending:
+            logging.info("GDELT export not yet available for %s", candidate)
+            continue
+        except (OSError, ValueError, zipfile.BadZipFile, KeyError) as exc:
+            if latest is None:
+                raise
+            logging.warning(
+                "GDELT catch-up failed for %s (%s)", candidate, type(exc).__name__
+            )
+            continue
+        if latest is None:
+            latest = saved
+    if latest is None:
+        raise ExportPending("No export available in the three-day lookback")
+    return latest
 
 
 def main() -> int:

@@ -8,20 +8,25 @@ from pathlib import Path
 
 import pytest
 
-from src import daily, gemini
+from src import daily, gemini, reliefweb
 from src.article_metadata import ArticleHead, allowed_article_url
 from src.daily_sources import ExportPending, country_reports
 
 DAY = date(2026, 12, 2)
 
 
-def export(*records: tuple[str, str, str, str], root: str = "1") -> bytes:
+def export(
+    *records: tuple[str, str, str, str], root: str = "1", city: str = ""
+) -> bytes:
     buffer = io.BytesIO()
     lines = []
     for number, (added, category, country, url) in enumerate(records):
         fields = [""] * 58
         fields[0], fields[1], fields[25] = str(number), "20261130", root
         fields[28], fields[51], fields[56], fields[57] = category, country, added, url
+        if city:
+            fields[6], fields[16], fields[26] = "Residents", "Police", category + "0"
+            fields[49], fields[55] = "4", city
         lines.append("\t".join(fields))
     with zipfile.ZipFile(buffer, "w") as archive:
         archive.writestr("20261202.export.CSV", "\n".join(lines))
@@ -53,6 +58,21 @@ def test_gdelt_report_counts_use_action_geography_and_export_date() -> None:
     }
 
 
+def test_related_reports_require_specific_event_details() -> None:
+    records = [
+        ("20261202", "14", "JA", "https://example.com/one?utm_source=feed"),
+        ("20261202", "14", "JA", "https://example.com/one?utm_source=share"),
+        ("20261202", "14", "JA", "https://another.example/news"),
+        ("20261202", "17", "JA", "https://example.com/two"),
+    ]
+    country = {"JA": ("JPN", "Japan")}
+    specific = country_reports(export(*records, city="city1"), DAY, country)[0]
+    uncertain = country_reports(export(*records), DAY, country)[0]
+    assert specific["report_count"] == uncertain["report_count"] == 4
+    assert specific["event_group_count"] == len(specific["evidence"]) == 2
+    assert uncertain["event_group_count"] == len(uncertain["evidence"]) == 3
+
+
 def test_gdelt_skips_events_outside_the_lead() -> None:
     archive = export(("20261202", "19", "JA", "https://example.com/article"), root="0")
     assert country_reports(archive, DAY, {"JA": ("JPN", "Japan")}) == []
@@ -81,11 +101,21 @@ def test_refresh_preserves_published_snapshot(
 
 
 @pytest.mark.parametrize(
-    "ids, expected",
-    [(["GDELT-1"], "ready"), (["other"], "unavailable"), ([], "no_evidence")],
+    "identifier, date_check, location, status",
+    [
+        ("GDELT-1", "on December 2", "Tokyo", "ready"),
+        ("other", "on December 2", "Tokyo", "unavailable"),
+        ("GDELT-1", "", "Tokyo", "no_evidence"),
+        ("GDELT-1", "on December 3", "Tokyo", "no_evidence"),
+        ("GDELT-1", "on December 2", "Osaka", "no_evidence"),
+    ],
 )
-def test_gemini_only_publishes_known_citations(
-    monkeypatch: pytest.MonkeyPatch, ids: list[str], expected: str
+def test_gemini_requires_source_excerpts_for_each_dimension(
+    monkeypatch: pytest.MonkeyPatch,
+    identifier: str,
+    date_check: str,
+    location: str,
+    status: str,
 ) -> None:
     monkeypatch.setenv("GEMINI_API_KEY", "test fixture")
     reports = [
@@ -104,7 +134,17 @@ def test_gemini_only_publishes_known_citations(
     model_output = json.dumps(
         {
             "summary": "This free-text claim must never reach the dashboard.",
-            "evidence_ids": ids,
+            "assessments": [
+                {
+                    "id": identifier,
+                    "category": {
+                        "verdict": "supported",
+                        "excerpt": "Residents protest",
+                    },
+                    "location": {"verdict": "supported", "excerpt": location},
+                    "event_date": {"verdict": "supported", "excerpt": date_check},
+                }
+            ],
         }
     )
     interaction = {
@@ -123,10 +163,13 @@ def test_gemini_only_publishes_known_citations(
         data = json.loads(request.data)
         assert data["store"] is False
         assert "test fixture" not in request.full_url
-        assert data["response_format"]["schema"]["required"] == ["evidence_ids"]
+        assert data["response_format"]["schema"]["required"] == ["assessments"]
         evidence = json.loads(data["input"])["evidence"]["GDELT-1"]
         assert evidence["headline"] == "Residents protest in Tokyo"
-        assert evidence["description"] == "A march took place outside city hall."
+        assert (
+            evidence["description"]
+            == "A march took place outside city hall on December 2."
+        )
         assert "tracking" not in data["input"]
         assert "reuters.com" not in data["input"]
         return io.BytesIO(json.dumps(interaction).encode())
@@ -135,14 +178,23 @@ def test_gemini_only_publishes_known_citations(
         assert url == "https://www.reuters.com/asia/article"
         return {
             "headline": "Residents protest in Tokyo",
-            "description": "A march took place outside city hall.",
+            "description": "A march took place outside city hall on December 2.",
         }
 
     monkeypatch.setattr(gemini, "read_article", fake_article)
     monkeypatch.setattr(gemini, "urlopen", fake_request)
     result = gemini.briefing(DAY.isoformat(), reports)
-    assert result["status"] == expected
-    if expected == "ready":
+    assert result["status"] == status
+    if status != "unavailable":
+        assert "excerpt" not in json.dumps(result)
+        assert result["assessments"]["GDELT-1"] == {
+            "category": "supported",
+            "location": "supported" if location == "Tokyo" else "insufficient",
+            "event_date": "supported"
+            if date_check == "on December 2"
+            else "insufficient",
+        }
+    if status == "ready":
         assert (
             result["summary"]
             == "Automated GDELT labels on the selected links: Protests (1)."
@@ -227,3 +279,75 @@ def test_fighting_requires_armed_action_in_the_headline(
         }
     ]
     assert list(gemini.candidate_metadata(reports)) == ["strike"]
+
+
+def test_catch_up_reviews_only_newest_day(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    reviewed = []
+    monkeypatch.setattr(daily, "collect", lambda _: [])
+    monkeypatch.setattr(
+        daily,
+        "briefing",
+        lambda day, _: (reviewed.append(day) or {"status": "disabled"}),
+    )
+    monkeypatch.delenv("RELIEFWEB_APPNAME", raising=False)
+    newest = daily.refresh_latest(tmp_path, DAY)
+    assert newest.name == "2026-12-02.json"
+    assert sorted(path.name for path in newest.parent.glob("*.json")) == [
+        "2026-11-30.json",
+        "2026-12-01.json",
+        "2026-12-02.json",
+    ]
+    assert reviewed == ["2026-12-02"]
+
+
+def test_reliefweb_stores_only_country_report_links(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("RELIEFWEB_APPNAME", "fixture app")
+    response = {
+        "data": [
+            {
+                "fields": {
+                    "url": "https://reliefweb.int/report/japan/situation-report",
+                    "title": "Situation report",
+                    "date": {"original": "2026-12-01T10:00:00+00:00"},
+                    "country": [{"iso3": "JPN"}, {"name": "World"}],
+                    "source": [{"name": "Example agency"}],
+                    "body": "The report text must stay out of any public snapshot.",
+                }
+            },
+            {
+                "fields": {
+                    "url": "https://elsewhere.example/news",
+                    "title": "Untrusted link",
+                }
+            },
+        ]
+    }
+
+    def request(request, timeout):
+        assert (
+            request.full_url
+            == "https://api.reliefweb.int/v2/reports?appname=fixture+app"
+        )
+        assert request.get_method() == "POST"
+        assert timeout == 25
+        assert "2026-11-26" in request.data.decode()
+        return io.BytesIO(json.dumps(response).encode())
+
+    monkeypatch.setattr(reliefweb, "urlopen", request)
+    result = reliefweb.humanitarian_context(DAY)
+    assert result["status"] == "ready"
+    assert result["by_country"] == {
+        "JPN": [
+            {
+                "url": "https://reliefweb.int/report/japan/situation-report",
+                "title": "Situation report",
+                "published_date": "2026-12-01",
+                "publishers": ["Example agency"],
+            }
+        ]
+    }
+    assert "fixture app" not in json.dumps(result)

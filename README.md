@@ -7,12 +7,13 @@ around the world.
 
 - A world map colored by the number of distinct article links associated with
   each country or territory in the latest available daily export.
-- A country panel with example reports, their dates, and links to the
-  source articles. Select a colored country on the map or use the country
-  dropdown to see its reports.
-- Gemini source picks, when available. Gemini compares a sample of publisher
-  headlines and descriptions with the event categories and locations assigned
-  by GDELT.
+- A country panel with groups of related reports, links to example articles,
+  and a comparison with typical daily coverage once enough exports are
+  available. Select a colored country on the map or use the country dropdown.
+- Gemini source assessments, when available. Gemini checks a sample of
+  publisher headlines and descriptions for support for the GDELT category,
+  action location, and event date.
+- Optional links to ReliefWeb humanitarian reports by country.
 
 The map measures how much coverage GDELT recorded. Media coverage, geocoding,
 and automated classification can affect the counts. The displayed day is the
@@ -49,11 +50,14 @@ dashboard, run `docker compose down`.
   Gemini screening. The selected links point back to those publishers.
 - OpenStreetMap provides the background map tiles.
   [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+- ReliefWeb can supply links to humanitarian updates from UN agencies and
+  other providers. [ReliefWeb API](https://apidoc.reliefweb.int/)
 
-GitHub Actions is scheduled to collect data at 14:23 UTC (23:23 in Tokyo) and
-publish the JSON snapshots in [`data/daily-risk/`](data/daily-risk/). See the
-[operating guide](docs/daily-risk.md) for the counting method, Gemini
-configuration, and API endpoints.
+GitHub Actions checks for exports at 14:23 and 20:47 UTC and publishes JSON
+snapshots in [`data/daily-risk/`](data/daily-risk/). The dashboard shows
+the most recent export and any missing dates in the past seven UTC days. See
+the [operating guide](docs/daily-risk.md) for the counting method, optional
+Gemini and ReliefWeb setup, and API endpoints.
 
 If curated snapshots are available under `data/curated/`, the dashboard
 also displays a historical index based on [World Bank indicators](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation),

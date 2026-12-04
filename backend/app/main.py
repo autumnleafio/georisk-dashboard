@@ -3,8 +3,9 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from statistics import median
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -134,6 +135,45 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+def daily_coverage(directory: Path, snapshot: dict, today: date) -> dict:
+    as_of = date.fromisoformat(snapshot["as_of"])
+    recent_days = [today - timedelta(days=offset) for offset in range(7, 0, -1)]
+    missing = [
+        day.isoformat()
+        for day in recent_days
+        if not (directory / f"{day}.json").is_file()
+    ]
+    history = []
+    for offset in range(1, 29):
+        day = as_of - timedelta(days=offset)
+        try:
+            earlier = read_json_file(directory / f"{day}.json")
+        except HTTPException:
+            continue
+        if (
+            isinstance(earlier, dict)
+            and earlier.get("as_of") == day.isoformat()
+            and isinstance(earlier.get("countries"), list)
+        ):
+            history.append(
+                {
+                    country["iso3"]: country["report_count"]
+                    for country in earlier["countries"]
+                }
+            )
+    medians = {}
+    if len(history) >= 14:
+        medians = {
+            iso3: median(day.get(iso3, 0) for day in history)
+            for iso3 in (country["iso3"] for country in snapshot["countries"])
+        }
+    return {
+        "missing_last_7_days": missing,
+        "baseline_days": len(history),
+        "baseline_median": medians,
+    }
+
+
 @app.get("/daily-risk")
 def daily_risk(as_of: str | None = Query(default=None)) -> JSONResponse:
     directory = get_data_dir() / "daily-risk"
@@ -149,7 +189,17 @@ def daily_risk(as_of: str | None = Query(default=None)) -> JSONResponse:
     latest = max(snapshots, default=None)
     if latest is None:
         raise HTTPException(status_code=404, detail="Daily risk data is not available")
-    return JSONResponse(read_json_file(latest))
+    snapshot = read_json_file(latest)
+    if not isinstance(snapshot, dict):
+        raise HTTPException(status_code=500, detail="Invalid daily snapshot")
+    return JSONResponse(
+        {
+            **snapshot,
+            "coverage": daily_coverage(
+                directory, snapshot, datetime.now(timezone.utc).date()
+            ),
+        }
+    )
 
 
 @app.get("/meta")

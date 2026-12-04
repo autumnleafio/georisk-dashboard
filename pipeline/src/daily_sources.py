@@ -5,7 +5,7 @@ import zipfile
 from collections import defaultdict
 from datetime import date
 from urllib.error import HTTPError
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import unquote_plus, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 GDELT_EXPORT = "https://data.gdeltproject.org/events/{day}.export.CSV.zip"
@@ -30,6 +30,7 @@ SPORTS_HOSTS = {
     "thehardtackle.com",
 }
 SPORTS_SECTIONS = {"football", "soccer", "sport", "sports"}
+TRACKING_PARAMETERS = {"fbclid", "gclid", "msclkid"}
 
 
 class ExportPending(Exception):
@@ -81,13 +82,39 @@ def article_url(value: str) -> str | None:
     return None
 
 
+def article_identity(link: str) -> str:
+    url = urlsplit(link)
+    query = []
+    for parameter in url.query.split("&"):
+        name = unquote_plus(parameter.partition("=")[0]).lower()
+        if name and not name.startswith("utm_") and name not in TRACKING_PARAMETERS:
+            query.append(parameter)
+    return urlunsplit((url.scheme, url.netloc, url.path, "&".join(query), ""))
+
+
+def event_identity(fields: list[str], link: str) -> tuple[str, ...]:
+    # Merge distinct links only when the full event code, day, city or
+    # landmark, and both named actors agree.
+    actors = tuple(" ".join(fields[index].casefold().split()) for index in (6, 16))
+    if (
+        fields[49] in {"3", "4"}
+        and fields[55]
+        and fields[26].startswith(fields[28])
+        and all(actors)
+    ):
+        return ("event", fields[1], fields[26], fields[55], *actors)
+    return ("article", article_identity(link))
+
+
 def country_reports(
     archive_data: bytes, day: date, countries: dict[str, tuple[str, str]]
 ) -> list[dict]:
     export_day = day.strftime("%Y%m%d")
     # GDELT 1.0 columns are zero-indexed here. DATEADDED is the date of
     # inclusion in the daily export. SQLDATE is the date of the coded event.
-    reports: dict[str, dict[str, tuple[str, str, str]]] = defaultdict(dict)
+    reports: dict[str, dict[str, tuple[str, str, str, tuple[str, ...]]]] = defaultdict(
+        dict
+    )
     matched_export = False
     with zipfile.ZipFile(io.BytesIO(archive_data)) as archive:
         member = archive.getinfo(f"{export_day}.export.CSV")
@@ -111,7 +138,7 @@ def country_reports(
                 link = article_url(fields[57])
                 if link is None:
                     continue
-                event = (category, fields[1], fields[0])
+                event = (category, fields[1], fields[0], event_identity(fields, link))
                 previous = reports[country_code].get(link)
                 if previous is None or event > previous:
                     reports[country_code][link] = event
@@ -122,14 +149,24 @@ def country_reports(
     results = []
     for country_code, linked_reports in reports.items():
         iso3, name = countries[country_code]
-        examples = sorted(
-            linked_reports.items(), key=lambda entry: (entry[1], entry[0]), reverse=True
-        )[:4]
+        ranked = sorted(
+            linked_reports.items(),
+            key=lambda entry: (entry[1][:3], entry[0]),
+            reverse=True,
+        )
+        articles = {}
+        for link, event in ranked:
+            articles.setdefault(article_identity(link), (link, event))
+        groups = {}
+        for link, event in articles.values():
+            groups.setdefault(event[3], (link, event))
+        examples = list(groups.values())[:4]
         results.append(
             {
                 "iso3": iso3,
                 "name": name,
                 "report_count": len(linked_reports),
+                "event_group_count": len(groups),
                 "evidence": [
                     {
                         "id": f"GDELT-{event_id}",
@@ -137,7 +174,7 @@ def country_reports(
                         "category": CATEGORIES[category],
                         "url": link,
                     }
-                    for link, (category, event_day, event_id) in examples
+                    for link, (category, event_day, event_id, _) in examples
                 ],
             }
         )

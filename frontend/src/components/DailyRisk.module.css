@@ -81,6 +81,12 @@
   margin-bottom: 6px;
 }
 
+.assessment {
+  display: block;
+  margin-top: 3px;
+  opacity: 0.85;
+}
+
 .section a {
   text-decoration: underline;
   text-underline-offset: 0.18em;

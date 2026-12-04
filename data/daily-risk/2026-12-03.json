@@ -4203,13 +4203,13 @@
     }
   ],
   "briefing": {
-    "status": "ready",
+    "status": "no_evidence",
     "model": "gemini-3.1-flash-lite",
     "article_metadata_count": 3,
     "assessments": {
       "GDELT-1336333315": {
         "category": "insufficient",
-        "location": "supported",
+        "location": "insufficient",
         "event_date": "insufficient"
       },
       "GDELT-1336308951": {
@@ -4219,15 +4219,11 @@
       },
       "GDELT-1336252034": {
         "category": "supported",
-        "location": "supported",
-        "event_date": "supported"
+        "location": "insufficient",
+        "event_date": "insufficient"
       }
     },
-    "summary": "Automated GDELT labels on the selected links: Coercion (1).",
-    "evidence_ids": [
-      "GDELT-1336252034"
-    ],
-    "review_version": 3
+    "review_version": 4
   },
   "reliefweb": {
     "status": "disabled"

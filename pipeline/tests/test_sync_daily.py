@@ -65,7 +65,11 @@ def test_sync_imports_new_snapshots_and_keeps_local_files(
     assert sync_daily.sync_daily(tmp_path) == 0
     assert sum(url.startswith("https://raw.") for url in downloads) == 1
 
-    payload["briefing"] = {"status": "ready", "evidence_ids": ["event-42"]}
+    payload["briefing"] = {
+        "status": "ready",
+        "review_version": 2,
+        "evidence_ids": ["event-42"],
+    }
     assert sync_daily.sync_daily(tmp_path) == 1
     assert json.loads((directory / "2026-12-02.json").read_bytes()) == payload
     assert sync_daily.sync_daily(tmp_path) == 0

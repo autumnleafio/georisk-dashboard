@@ -41,8 +41,9 @@ exists.
 Set the Actions repository secret `GEMINI_API_KEY` to enable article screening.
 The daily job retrieves headlines and descriptions from up to 16 links from
 supported publishers, then asks `gemini-3.1-flash-lite` to select examples whose
-metadata supports the GDELT category and location. The dashboard shows the
-selected links and their original automated labels. Published snapshots
+metadata supports the GDELT category and location. Fighting candidates need
+a clear headline reference to armed action or a blockade. The dashboard shows
+the selected links and their original automated labels. Published snapshots
 contain the selection and labels. Publisher descriptions and headlines stay
 out of the snapshot. The screening covers a sample of links. Check the
 linked articles before drawing conclusions about individual events.

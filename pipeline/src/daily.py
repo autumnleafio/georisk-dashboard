@@ -11,8 +11,15 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from src.daily_sources import GDELT_EXPORT, ExportPending, collect
-from src.gemini import briefing
+from src.gemini import REVIEW_VERSION, briefing
 from src.run import get_data_dir, write_json
+
+
+def review_sources(day: date, countries: list[dict]) -> dict:
+    result = briefing(day.isoformat(), countries)
+    if result["status"] != "disabled":
+        result["review_version"] = REVIEW_VERSION
+    return result
 
 
 def publish_snapshot(snapshot: Path, payload: dict) -> None:
@@ -33,10 +40,8 @@ def refresh(data_dir: Path, day: date) -> Path:
         if snapshot.exists():
             if os.getenv("GEMINI_API_KEY", "").strip():
                 payload = json.loads(snapshot.read_bytes())
-                if payload["briefing"]["status"] == "disabled":
-                    payload["briefing"] = briefing(
-                        day.isoformat(), payload["countries"]
-                    )
+                if payload["briefing"].get("review_version", 0) < REVIEW_VERSION:
+                    payload["briefing"] = review_sources(day, payload["countries"])
                     publish_snapshot(snapshot, payload)
                     logging.info(
                         "Gemini source selection for %s: %s",
@@ -51,7 +56,7 @@ def refresh(data_dir: Path, day: date) -> Path:
             "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "source_url": GDELT_EXPORT.format(day=day.strftime("%Y%m%d")),
             "countries": countries,
-            "briefing": briefing(day.isoformat(), countries),
+            "briefing": review_sources(day, countries),
         }
         publish_snapshot(snapshot, payload)
         logging.info("Published %s with reports for %s countries", day, len(countries))

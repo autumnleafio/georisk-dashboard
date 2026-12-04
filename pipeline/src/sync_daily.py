@@ -47,9 +47,9 @@ def sync_daily(data_dir: Path) -> int:
                 local = json.loads(previous)
             except ValueError:
                 continue
-            if not isinstance(local, dict) or local.get("briefing") != {
-                "status": "disabled"
-            }:
+            if not isinstance(local, dict) or not isinstance(
+                local.get("briefing"), dict
+            ):
                 continue
             blob_hash = hashlib.sha1(
                 f"blob {len(previous)}\0".encode() + previous, usedforsecurity=False
@@ -67,11 +67,14 @@ def sync_daily(data_dir: Path) -> int:
             or not isinstance(payload.get("briefing"), dict)
         ):
             raise ValueError(f"Invalid daily snapshot for {day}")
-        if local is not None and (
-            payload["briefing"].get("status") == "disabled"
-            or {**local, "briefing": payload["briefing"]} != payload
-        ):
-            continue
+        if local is not None:
+            previous_briefing = local["briefing"]
+            current_briefing = payload["briefing"]
+            more_recent = current_briefing.get(
+                "review_version", 0
+            ) > previous_briefing.get("review_version", 0)
+            if not more_recent or {**local, "briefing": current_briefing} != payload:
+                continue
         with tempfile.TemporaryDirectory(prefix=".sync-", dir=destination) as pending:
             staged = Path(pending) / target.name
             staged.write_bytes(content)

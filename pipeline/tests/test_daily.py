@@ -193,5 +193,37 @@ def test_existing_gdelt_snapshot_gets_gemini_selection_once(
     assert requested == [DAY.isoformat()]
     assert json.loads(path.read_bytes()) == {
         **original,
-        "briefing": {"status": "no_evidence"},
+        "briefing": {"status": "no_evidence", "review_version": gemini.REVIEW_VERSION},
     }
+
+
+def test_fighting_requires_armed_action_in_the_headline(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def article(url: str) -> dict[str, str]:
+        if url.endswith("/arrests"):
+            return {
+                "headline": "Group says authorities arrest six women",
+                "description": "A series of arrests.",
+            }
+        return {
+            "headline": "Drone strike hits Ukrainian city",
+            "description": "Officials report the strike in Kyiv.",
+        }
+
+    monkeypatch.setattr(gemini, "read_article", article)
+    reports = [
+        {
+            "name": "Ukraine",
+            "evidence": [
+                {
+                    "id": tag,
+                    "url": f"https://www.reuters.com/world/{tag}",
+                    "category": "Fighting",
+                    "event_date": "2026-12-02",
+                }
+                for tag in ("arrests", "strike")
+            ],
+        }
+    ]
+    assert list(gemini.candidate_metadata(reports)) == ["strike"]

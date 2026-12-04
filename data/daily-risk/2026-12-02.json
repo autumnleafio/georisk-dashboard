@@ -1,0 +1,4368 @@
+{
+  "as_of": "2026-12-02",
+  "updated_at": "2026-12-04T05:43:34+00:00",
+  "source_url": "https://data.gdeltproject.org/events/20261202.export.CSV.zip",
+  "countries": [
+    {
+      "iso3": "USA",
+      "name": "United States",
+      "report_count": 1781,
+      "evidence": [
+        {
+          "id": "GDELT-1336130393",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://www.livemint.com/news/us-news/ar15-bans-in-doubt-after-supreme-court-questions-gun-laws-11796239598235.html"
+        },
+        {
+          "id": "GDELT-1336108080",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://wrno.iheart.com/content/2026-12-02-scotus-weighs-constitutionality-of-ar-15-bans/"
+        },
+        {
+          "id": "GDELT-1336080658",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://www.christianpost.com/news/trump-ends-sanctions-against-azerbaijan-after-ethnic-cleansing.html"
+        },
+        {
+          "id": "GDELT-1336145374",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.wlky.com/article/indiana-man-arrested-harassing-family-ksp-trooper-killed-i-65/74591956"
+        }
+      ]
+    },
+    {
+      "iso3": "GBR",
+      "name": "United Kingdom",
+      "report_count": 325,
+      "evidence": [
+        {
+          "id": "GDELT-1336144995",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://timesofindia.indiatimes.com/entertainment/hindi/bollywood/news/shah-rukh-khan-arrives-in-udaipur-with-family-agastya-nanda-joins-rumoured-girlfriend-suhana-khan-watch/articleshow/136394280.cms"
+        },
+        {
+          "id": "GDELT-1336144298",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://goss.ie/featured/maura-higgins-confirms-she-was-offered-love-island-host-role-flattered-to-be-their-first-choice-495735"
+        },
+        {
+          "id": "GDELT-1336138709",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://timesofindia.indiatimes.com/india/14-years-on-sc-oks-uk-murder-case-extradition-plea/articleshow/136391814.cms"
+        },
+        {
+          "id": "GDELT-1336131599",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.arabnews.com/middle-east/hezbollah-supporters-block-roads-clash-with-soldiers-in-beirut-for-second-day-3014976"
+        }
+      ]
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "report_count": 256,
+      "evidence": [
+        {
+          "id": "GDELT-1336141722",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.natureworldnews.com/articles/74206/20261202/dna-tests-show-big-cat-skins-seized-maharashtra-were-fake-kuno-cheetah-official-says.htm"
+        },
+        {
+          "id": "GDELT-1336140722",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.news.cn/asiapacific/20261203/c4bf46fdead6407088bc9f8adf012589/c.html"
+        },
+        {
+          "id": "GDELT-1336138833",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://dunyanews.tv/en/Crime/986164-woman-son-shot-dead-over-family-dispute-in-multan"
+        },
+        {
+          "id": "GDELT-1336138704",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://timesofindia.indiatimes.com/india/14-years-on-sc-oks-uk-murder-case-extradition-plea/articleshow/136391814.cms"
+        }
+      ]
+    },
+    {
+      "iso3": "RUS",
+      "name": "Russia",
+      "report_count": 214,
+      "evidence": [
+        {
+          "id": "GDELT-1336145294",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://article.wn.com/view/2026/12/02/Russian_attacks_target_Ukrainian_railways_buses_and_ports_as_e/"
+        },
+        {
+          "id": "GDELT-1336142386",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://bnonews.com/index.php/2026/12/russian-strikes-kill-at-least-15-in-ukraine-damage-german-embassy-in-kyiv/"
+        },
+        {
+          "id": "GDELT-1336139154",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.brainerddispatch.com/news/national/rubio-warns-of-russia-ukraine-war-spillover-with-unimaginable-dangers"
+        },
+        {
+          "id": "GDELT-1336138637",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://japantoday.com/category/world/germany-embassy-damaged-as-russia-pounds-ukraine-killing-19"
+        }
+      ]
+    },
+    {
+      "iso3": "ISR",
+      "name": "Israel",
+      "report_count": 209,
+      "evidence": [
+        {
+          "id": "GDELT-1336144097",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.homelandsecuritynewswire.com/dr20261202-zio-what-you-need-to-know"
+        },
+        {
+          "id": "GDELT-1336142164",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.christiandaily.com/opinion/churches-are-burning-in-the-holy-land-how-much-do-you-care"
+        },
+        {
+          "id": "GDELT-1336137678",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.algemeiner.com/2026/12/02/israel-morocco-partnership-convenience-or-relationship-shared-values/"
+        },
+        {
+          "id": "GDELT-1336135653",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.pakistantoday.com.pk/2026/12/02/israel-dismantles-six-west-bank-outposts-after-attacks-on-churches-spark-rare-condemnation"
+        }
+      ]
+    },
+    {
+      "iso3": "UKR",
+      "name": "Ukraine",
+      "report_count": 156,
+      "evidence": [
+        {
+          "id": "GDELT-1336144391",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.foxnews.com/world/center-kyiv-burning-russian-jet-powered-drones-kill-least-10-damage-german-embassy"
+        },
+        {
+          "id": "GDELT-1336142408",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://kashmirlife.net/at-least-17-killed-more-than-100-injured-in-russian-strikes-across-ukraine-463732/"
+        },
+        {
+          "id": "GDELT-1336139202",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.straitstimes.com/world/europe/russian-drone-attack-kills-orchestra-member-ukrainian-opera-suspends-activity"
+        },
+        {
+          "id": "GDELT-1336139155",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.brainerddispatch.com/news/national/rubio-warns-of-russia-ukraine-war-spillover-with-unimaginable-dangers"
+        }
+      ]
+    },
+    {
+      "iso3": "CHN",
+      "name": "China",
+      "report_count": 147,
+      "evidence": [
+        {
+          "id": "GDELT-1336141867",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.mining.com/web/op-ed-dutch-zinc-smelter-halt-deepens-western-supply-strain/"
+        },
+        {
+          "id": "GDELT-1336139373",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bostonglobe.com/2026/12/02/business/nvidia-jensen-huang-widening-inquiry-lawmakers/"
+        },
+        {
+          "id": "GDELT-1336135926",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newsandsentinel.com/news/local-news/2026/12/nvidias-jensen-huang-faces-a-widening-inquiry-as-livid-lawmakers-demand-answers/"
+        },
+        {
+          "id": "GDELT-1336133201",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.americanthinker.com/blog/2026/12/the-dna-of-mao-s-revolution-will-live-on-in-the-next-congress/"
+        }
+      ]
+    },
+    {
+      "iso3": "CAN",
+      "name": "Canada",
+      "report_count": 136,
+      "evidence": [
+        {
+          "id": "GDELT-1336142255",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://variety.com/2026/film/features/azul-young-man-robot-dog-1236962832/"
+        },
+        {
+          "id": "GDELT-1336140608",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.cantechletter.com/newswires/element-named-one-of-greater-torontos-top-employers-for-2027/"
+        },
+        {
+          "id": "GDELT-1336138859",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.yorkregion.com/news/ontario-gas-price-prediction-for-dec-3-4/article_cf2453ec-d0a7-5cef-bc7d-49c369dfc6d1.html"
+        },
+        {
+          "id": "GDELT-1336138502",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://capebretonpost.com/news/the-brick-freshco-among-new-stores-coming-to-mayflower-mall/"
+        }
+      ]
+    },
+    {
+      "iso3": "AUS",
+      "name": "Australia",
+      "report_count": 124,
+      "evidence": [
+        {
+          "id": "GDELT-1336141677",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.el-balad.com/17071846"
+        },
+        {
+          "id": "GDELT-1336139478",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://capebretonpost.com/news/cape-breton-charged-with-murdering-woman-remains-in-custody/"
+        },
+        {
+          "id": "GDELT-1336139200",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.perthnow.com.au/news/politics/federal-politics/australian-politics-construction-to-start-on-sydney-ghost-train-station-chalmers-says-labor-on-notice-c-23245892"
+        },
+        {
+          "id": "GDELT-1336138556",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bordermail.com.au/story/9402433/riot-squad-to-join-boosted-police-presence-for-hanukkah/"
+        }
+      ]
+    },
+    {
+      "iso3": "NGA",
+      "name": "Nigeria",
+      "report_count": 95,
+      "evidence": [
+        {
+          "id": "GDELT-1336145250",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://punchng.com/nigeria-begins-regional-vessel-register-to-tackle-illegal-fishing/"
+        },
+        {
+          "id": "GDELT-1336145243",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://punchng.com/2027-idris-malami-battle-for-political-control-in-kebbi/"
+        },
+        {
+          "id": "GDELT-1336128533",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://leadership.ng/fct-police-arrest-2683-suspects-rescue-35-kidnap-victims-in-8-months/"
+        },
+        {
+          "id": "GDELT-1336100259",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://nationalaccordnewspaper.com/nhrc-police-strengthen-partnership-to-combat-gbv-in-sokoto/"
+        }
+      ]
+    },
+    {
+      "iso3": "IRN",
+      "name": "Iran",
+      "report_count": 80,
+      "evidence": [
+        {
+          "id": "GDELT-1336131788",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hindustantimes.com/world-news/us-news/iran-arrests-six-bahai-women-in-new-wave-of-arrests-group-101796245820377.html"
+        },
+        {
+          "id": "GDELT-1336128698",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.theepochtimes.com/us/rubio-says-trump-sees-no-need-to-resume-iran-attacks-6132038"
+        },
+        {
+          "id": "GDELT-1336128563",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://legalinsurrection.com/2026/12/beirut-burns-as-hezbollah-supporters-riot-over-seized-weapons-shipment/"
+        },
+        {
+          "id": "GDELT-1336117726",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.aol.com/articles/iran-threatens-destroy-regional-energy-114345000.html"
+        }
+      ]
+    },
+    {
+      "iso3": "PAK",
+      "name": "Pakistan",
+      "report_count": 76,
+      "evidence": [
+        {
+          "id": "GDELT-1336135696",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.pakistantoday.com.pk/2026/12/03/six-anf-personnel-martyred-in-washuk-ambush-as-16-terrorists-killed-in-balochistan-ibos"
+        },
+        {
+          "id": "GDELT-1336114067",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://tribune.com.pk/story/2643564/rawalpindi-court-sentences-5-cops-to-10-years-each-for-staged-encounter-in-2023"
+        },
+        {
+          "id": "GDELT-1336077163",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://idrw.org/pakistan-displays-harop-like-drone-replica-after-operation-sindoor/"
+        },
+        {
+          "id": "GDELT-1336067449",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://pakobserver.net/three-schoolchildren-martyred-10-injured-in-fitna-al-khawarij-ied-attack-in-bannu/"
+        }
+      ]
+    },
+    {
+      "iso3": "FRA",
+      "name": "France",
+      "report_count": 66,
+      "evidence": [
+        {
+          "id": "GDELT-1336141771",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.aljazeera.com/news/2026/12/2/lebanon-extradites-syrian-general-to-france-over-2013-chemical-attacks"
+        },
+        {
+          "id": "GDELT-1336141491",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.butlereagle.com/20261202/man-pleads-guilty-to-2021-homicide-in-muddy-creek-township/"
+        },
+        {
+          "id": "GDELT-1336130024",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://euobserver.com/253298/nato-split-over-polish-plan-to-shoot-down-russian-missiles-while-they-are-still-in-ukrainian-airspace/"
+        },
+        {
+          "id": "GDELT-1336105806",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.northcountrypublicradio.org/news/npr/nx-s1-6047360/small-moments-lead-to-larger-truths-in-new-documentary-about-richard-avedon"
+        }
+      ]
+    },
+    {
+      "iso3": "ITA",
+      "name": "Italy",
+      "report_count": 46,
+      "evidence": [
+        {
+          "id": "GDELT-1336100499",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.fool.com/investing/2026/12/02/prediction-berkshire-will-start-spending-its-usd377-4-billion-cash-hoard-in-2027-here-s-why/?source=iedfolrf0000001"
+        },
+        {
+          "id": "GDELT-1336098300",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.lrb.co.uk/the-paper/v48/n22/diarmaid-macculloch/greater-than-its-name"
+        },
+        {
+          "id": "GDELT-1336097841",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.lrb.co.uk/the-paper/v48/n22/tom-johnson/a-houppelande-and-a-cloak"
+        },
+        {
+          "id": "GDELT-1336082232",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.thegazette.com/opinion/opinion-vogue-says-our-model-governor-elect-had-a-fashion-moment/article_9b40451d-84bf-4a7f-b58a-0b063bece221.html"
+        }
+      ]
+    },
+    {
+      "iso3": "ZAF",
+      "name": "South Africa",
+      "report_count": 46,
+      "evidence": [
+        {
+          "id": "GDELT-1336137760",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.wcvb.com/article/hippo-kills-tourist-at-south-african-wildlife-reserve/74591491"
+        },
+        {
+          "id": "GDELT-1336133137",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://thestatesmanonline.com/police-find-122-bodies-in-cape-town-funeral-parlour-fraud-investigation/"
+        },
+        {
+          "id": "GDELT-1336102470",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://kormorant.co.za/hartbeespoort-dam-pollution-hennops-jukskei/"
+        },
+        {
+          "id": "GDELT-1336097705",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.ewn.co.za/2026/12/02/social-development-spent-r17-million-on-official-s-secondment-during-lumka-olifant-dispute"
+        }
+      ]
+    },
+    {
+      "iso3": "DEU",
+      "name": "Germany",
+      "report_count": 43,
+      "evidence": [
+        {
+          "id": "GDELT-1336128057",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://robbreport.com/motors/cars/bmw-alpina-first-models-b7-xb7-2007-launch-1238878319/"
+        },
+        {
+          "id": "GDELT-1336073966",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://wowo.com/mother-remembers-fort-wayne-teen-who-died-in-online-extortion-case/"
+        },
+        {
+          "id": "GDELT-1336067523",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.dw.com/en/germany-afd-politicians-past-with-russian-military-patriotic-groups/a-80115855"
+        },
+        {
+          "id": "GDELT-1336062220",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.aol.co.uk/articles/russia-war-against-ukraine-could-132256000.html"
+        }
+      ]
+    },
+    {
+      "iso3": "MEX",
+      "name": "Mexico",
+      "report_count": 43,
+      "evidence": [
+        {
+          "id": "GDELT-1336121699",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/02/quebec-woman-charged-with-first-degree-murder-in-death-of-man-in-mexico"
+        },
+        {
+          "id": "GDELT-1336111345",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://morningstaronline.co.uk/article/series-car-bombs-shake-mexico"
+        },
+        {
+          "id": "GDELT-1336088052",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.latintimes.com/mexico-rescues-about-360-central-american-migrants-puebla-two-car-bombs-explode-zacatecas-602101"
+        },
+        {
+          "id": "GDELT-1336079285",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://kesq.com/news/national-world/cnn-national/2026/12/02/powerful-storm-floods-southern-california-forcing-numerous-water-rescues/"
+        }
+      ]
+    },
+    {
+      "iso3": "PSE",
+      "name": "Palestinian Territory",
+      "report_count": 42,
+      "evidence": [
+        {
+          "id": "GDELT-1336144292",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.wafa.ps/Pages/Details/177543"
+        },
+        {
+          "id": "GDELT-1336111884",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.jns.org/opinion/column/mitchell-bard/the-democrats-one-sided-solution"
+        },
+        {
+          "id": "GDELT-1336095496",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newsweek.com/burned-nativity-scene-threatens-israel-christian-alliance-12786012"
+        },
+        {
+          "id": "GDELT-1336084061",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.journalismpakistan.com/journalist-says-israeli-forces-beat-him-in-hebron-raid"
+        }
+      ]
+    },
+    {
+      "iso3": "PHL",
+      "name": "Philippines",
+      "report_count": 41,
+      "evidence": [
+        {
+          "id": "GDELT-1336128504",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.philstar.com/nation/2026/12/03/2574223/shs-student-nabbed-firing-gun-school"
+        },
+        {
+          "id": "GDELT-1336126571",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.manilatimes.net/2026/12/03/regions/two-milf-fighters-killed-in-clash-with-govt-troops/2482297"
+        },
+        {
+          "id": "GDELT-1336125867",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.manilatimes.net/2026/12/03/opinion/columns/popularity-is-not-an-alibi/2482208"
+        },
+        {
+          "id": "GDELT-1336111578",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.theguardian.com/commentisfree/2026/dec/02/the-guardian-view-on-rodrigo-dutertes-trial-a-test-for-the-international-criminal-court-as-victims-seek-justice"
+        }
+      ]
+    },
+    {
+      "iso3": "POL",
+      "name": "Poland",
+      "report_count": 41,
+      "evidence": [
+        {
+          "id": "GDELT-1336135412",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://humanevents.com/news/mark-rutte-says-russia-has-never-invaded-a-nato-nation-in-discussion-over-missile-defense"
+        },
+        {
+          "id": "GDELT-1336132020",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://news.antiwar.com/2026/12/02/rubio-warns-russia-ukraine-war-could-spread-with-almost-unimaginable-dangers/"
+        },
+        {
+          "id": "GDELT-1336130260",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://euobserver.com/253298/nato-split-over-polish-plan-to-shoot-down-russian-missiles-while-they-are-still-in-ukrainian-airspace/"
+        },
+        {
+          "id": "GDELT-1336120391",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.nzherald.co.nz/world/rubio-warns-of-growing-threat-of-ukraine-war-spilling-over/UHUUQ24PXJAG3B4LUQKZYIMGBI/"
+        }
+      ]
+    },
+    {
+      "iso3": "JPN",
+      "name": "Japan",
+      "report_count": 40,
+      "evidence": [
+        {
+          "id": "GDELT-1336130167",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.motor1.com/features/817472/why-mitsubishi-makes-cars-satellites-and-rockets/"
+        },
+        {
+          "id": "GDELT-1336113893",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.tribune242.com/news/2026/dec/02/two-charged-in-double-shooting/"
+        },
+        {
+          "id": "GDELT-1336109707",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.spotlightnepal.com/2026/12/02/legendary-investor-warren-buffett-dies-96/"
+        },
+        {
+          "id": "GDELT-1336100032",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.futuretravelexperience.com/2026/12/the-future-of-the-airport-experience-japan-airlines-and-tokyo-international-air-terminal-corporation-on-digital-identity-seamless-travel-and-the-power-of-japanese-hospitality/"
+        }
+      ]
+    },
+    {
+      "iso3": "LBN",
+      "name": "Lebanon",
+      "report_count": 39,
+      "evidence": [
+        {
+          "id": "GDELT-1336141289",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.news.cn/20261203/cb4927d3bf3842a79d381eb91b3c983e/c.html"
+        },
+        {
+          "id": "GDELT-1336128558",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://legalinsurrection.com/2026/12/beirut-burns-as-hezbollah-supporters-riot-over-seized-weapons-shipment/"
+        },
+        {
+          "id": "GDELT-1336102916",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://arynews.tv/un-urges-action-on-israeli-war-crimes-in-lebanon"
+        },
+        {
+          "id": "GDELT-1336100574",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.arabnews.com/middle-east/lebanons-reconstruction-costs-top-11bn-finance-minister-3014946"
+        }
+      ]
+    },
+    {
+      "iso3": "IRL",
+      "name": "Ireland",
+      "report_count": 36,
+      "evidence": [
+        {
+          "id": "GDELT-1336138836",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.irishtimes.com/crime-law/2026/12/02/gardai-release-man-arrested-over-2007-murder-of-father-of-four-in-north-cork-drug-killing/"
+        },
+        {
+          "id": "GDELT-1336126202",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.irishmirror.ie/news/irish-news/crime/veteran-criminal-martin-the-viper-37938838"
+        },
+        {
+          "id": "GDELT-1336120123",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.irishexaminer.com/news/courtandcrime/arid-41945604.html"
+        },
+        {
+          "id": "GDELT-1336098355",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.echolive.ie/corknews/arid-41945229.html"
+        }
+      ]
+    },
+    {
+      "iso3": "BGD",
+      "name": "Bangladesh",
+      "report_count": 35,
+      "evidence": [
+        {
+          "id": "GDELT-1336094915",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.freepressjournal.in/india/cross-border-trafficking-probe-widens-as-nia-arrests-2-accused-in-keralas-kozhikode"
+        },
+        {
+          "id": "GDELT-1336087986",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://aninews.in/news/national/general-news/nia-arrests-two-accused-from-kerala-in-bangladeshi-nationals8217-human-trafficking-case20261202214745/"
+        },
+        {
+          "id": "GDELT-1336075369",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://bdnews24.com/people/l3y6un3va3"
+        },
+        {
+          "id": "GDELT-1336073953",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.thedailystar.net/news/news/pm-tarique-urges-people-stand-guard-against-gang-robbers-4338671"
+        }
+      ]
+    },
+    {
+      "iso3": "BEL",
+      "name": "Belgium",
+      "report_count": 33,
+      "evidence": [
+        {
+          "id": "GDELT-1336144392",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.foxnews.com/world/center-kyiv-burning-russian-jet-powered-drones-kill-least-10-damage-german-embassy"
+        },
+        {
+          "id": "GDELT-1336139372",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bostonglobe.com/2026/12/02/business/nvidia-jensen-huang-widening-inquiry-lawmakers/"
+        },
+        {
+          "id": "GDELT-1336138788",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://japantoday.com/category/world/germany-embassy-damaged-as-russia-pounds-ukraine-killing-19"
+        },
+        {
+          "id": "GDELT-1336131764",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://news.az/news/germany-vows-continued-ukraine-support-after-drone-hits-near-kyiv-embassy"
+        }
+      ]
+    },
+    {
+      "iso3": "ESP",
+      "name": "Spain",
+      "report_count": 32,
+      "evidence": [
+        {
+          "id": "GDELT-1336118015",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://theindianawaaz.com/nighttime-blaze-near-barcelona-kills-four-injures-13/"
+        },
+        {
+          "id": "GDELT-1336113707",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newyorker.com/news/the-lede/why-spains-voters-swung-to-the-right"
+        },
+        {
+          "id": "GDELT-1336078612",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.thelocal.es/20261202/house-fire-near-barcelona-kills-four-young-people-and-injures-13"
+        },
+        {
+          "id": "GDELT-1336069281",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.arabnews.com/world/house-fire-outside-barcelona-kills-four-injures-13-3014913"
+        }
+      ]
+    },
+    {
+      "iso3": "SAU",
+      "name": "Saudi Arabia",
+      "report_count": 32,
+      "evidence": [
+        {
+          "id": "GDELT-1336144398",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.bignewsnetwork.com/news/279480313/houthis-report-intensified-airstrikes-missile-attacks-across-yemen"
+        },
+        {
+          "id": "GDELT-1336141638",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.news.cn/20261203/1ac181222a374f0aa7e17f3bc4a3daa5/c.html"
+        },
+        {
+          "id": "GDELT-1336131819",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://news.antiwar.com/2026/12/02/ansar-allah-says-it-shot-down-israeli-spy-drone-over-north-yemens-saada-province/"
+        },
+        {
+          "id": "GDELT-1336118363",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.armscontrol.org/blog/2026-12-02/saudi-nuclear-deal-makes-solving-iranian-nuclear-challenge-much-harder"
+        }
+      ]
+    },
+    {
+      "iso3": "IDN",
+      "name": "Indonesia",
+      "report_count": 31,
+      "evidence": [
+        {
+          "id": "GDELT-1336145228",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.thejakartapost.com/indonesia/2026/12/03/212-movement-takes-aim-at-jokowi-amid-treason-scandal"
+        },
+        {
+          "id": "GDELT-1336100529",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.aol.com/shopping/i-take-my-coffee-seriously-and-these-are-the-gifts-i-d-give-to-any-coffee-enthusiast-170457000.html"
+        },
+        {
+          "id": "GDELT-1336095416",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.sitkasentinel.com/stories/violent-clashes-in-indonesias-papua-region-after-independence-anniversary-protests-leave-17-dead,190390"
+        },
+        {
+          "id": "GDELT-1336095415",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newindianexpress.com/world/2026/Dec/02/violent-clashes-in-indonesias-papua-region-after-independence-anniversary-protests-leave-17-dead"
+        }
+      ]
+    },
+    {
+      "iso3": "TUR",
+      "name": "Turkey",
+      "report_count": 31,
+      "evidence": [
+        {
+          "id": "GDELT-1336114298",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.breitbart.com/2nd-amendment/2026/12/02/justice-sonia-sotomayor-claims-ar-15-used-infrequently-for-hunting-self-defense/"
+        },
+        {
+          "id": "GDELT-1336105271",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://lasvegassun.com/news/2026/dec/02/pope-leo-xiv-condemns-israeli-settlers-attacks-on-/"
+        },
+        {
+          "id": "GDELT-1336098301",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.lrb.co.uk/the-paper/v48/n22/diarmaid-macculloch/greater-than-its-name"
+        },
+        {
+          "id": "GDELT-1336093037",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://mymotherlode.com/news/world/11357401/pope-leo-xiv-condemns-israeli-settlers-attacks-on-west-bank-churches-and-other-mideast-news.html"
+        }
+      ]
+    },
+    {
+      "iso3": "SYR",
+      "name": "Syria",
+      "report_count": 27,
+      "evidence": [
+        {
+          "id": "GDELT-1336090379",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://news.crossmap.com/2026/12/02/trump-ends-sanctions-against-azerbaijan-after-ethnic-cleansing-of-ancient-christian-homeland/"
+        },
+        {
+          "id": "GDELT-1336124612",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hindustantimes.com/world-news/us-news/syrian-ex-general-accused-over-chemical-weapons-use-held-in-france-101796242315179.html"
+        },
+        {
+          "id": "GDELT-1336116275",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.aawsat.com/arab-world/5348293-report-lebanon-extradites-former-assad-adviser-france-over-2013-sarin-attacks"
+        },
+        {
+          "id": "GDELT-1336114163",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://sana.sy/en/politics/2363950/"
+        }
+      ]
+    },
+    {
+      "iso3": "NLD",
+      "name": "The Netherlands",
+      "report_count": 26,
+      "evidence": [
+        {
+          "id": "GDELT-1336133881",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://nltimes.nl/2026/12/02/dutch-pollster-convicted-defamation-comments-deventer-murder-case"
+        },
+        {
+          "id": "GDELT-1336126689",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.manilatimes.net/2026/12/02/news/defense-challenges-ressa-testimony-on-duterte-drug-war/2482245"
+        },
+        {
+          "id": "GDELT-1336120269",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://tribune.net.ph/2026/12/02/ressa-duterte-gave-police-lethal-license"
+        },
+        {
+          "id": "GDELT-1336098626",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.lrb.co.uk/the-paper/v48/n22/clare-bucknell/astonishingly-good-at-hair"
+        }
+      ]
+    },
+    {
+      "iso3": "KEN",
+      "name": "Kenya",
+      "report_count": 25,
+      "evidence": [
+        {
+          "id": "GDELT-1336108260",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://economictimes.indiatimes.com/world/business/a-teenage-temple-priest-arrived-in-kenya-at-18-and-started-a-hardware-shop-narendra-raval-built-one-of-east-africas-biggest-steel-and-cement-empires/articleshow/136386247.cms"
+        },
+        {
+          "id": "GDELT-1336060297",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://kenya-today.com/report-high-court-orders-state-to-pay-sh75-million-to-family-of-woman-killed-by-police-in-2018-36857/"
+        },
+        {
+          "id": "GDELT-1336028320",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://hapakenya.com/2026/12/02/silence-from-top-leadership-as-knh-strike-enters-day-8-amid-deepening-payroll-crisis/"
+        },
+        {
+          "id": "GDELT-1336021695",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.standardmedia.co.ke/opinion/article/2001563502/kenyans-abhor-graft-and-other-evils-but-enable-them-silently"
+        }
+      ]
+    },
+    {
+      "iso3": "MYS",
+      "name": "Malaysia",
+      "report_count": 24,
+      "evidence": [
+        {
+          "id": "GDELT-1336124551",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://kxrb.com/ixp/486/p/sanford-childrens-tree-lighting-ceremony/"
+        },
+        {
+          "id": "GDELT-1336102715",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.rediff.com/news/report/customs-seize-9kg-ganja-from-passenger-at-hyderabad-airport/20261202.htm"
+        },
+        {
+          "id": "GDELT-1335985655",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.11alive.com/article/news/crime/she-just-turned-18-mother-mourns-daughter-killed-in-atlanta-shooting/85-e0b90320-14a6-43fb-a4ca-c372272c08ac"
+        },
+        {
+          "id": "GDELT-1336083996",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.asiaone.com/malaysia/spm-leak-malaysia-exam-3-teachers-arrested"
+        }
+      ]
+    },
+    {
+      "iso3": "YEM",
+      "name": "Yemen",
+      "report_count": 23,
+      "evidence": [
+        {
+          "id": "GDELT-1336141642",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.news.cn/20261203/1ac181222a374f0aa7e17f3bc4a3daa5/c.html"
+        },
+        {
+          "id": "GDELT-1336132038",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://news.antiwar.com/2026/12/02/ansar-allah-says-it-shot-down-israeli-spy-drone-over-north-yemens-saada-province/"
+        },
+        {
+          "id": "GDELT-1336116517",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.aawsat.com/arab-world/5348280-coalition-yemeni-army-strikes-pursue-houthis-sanaa-lahj"
+        },
+        {
+          "id": "GDELT-1336108254",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.arabnews.com/middle-east/yemen-in-dangerous-downward-spiral-as-war-spreads-and-attacks-on-saudi-arabia-rise-un-envoy-warns-3014965"
+        }
+      ]
+    },
+    {
+      "iso3": "AFG",
+      "name": "Afghanistan",
+      "report_count": 20,
+      "evidence": [
+        {
+          "id": "GDELT-1336092302",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://kenya-today.com/report-fire-at-bangui-migrant-housing-injures-several-highlights-us-deportation-deals-36973/"
+        },
+        {
+          "id": "GDELT-1336083286",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newarkadvertiser.co.uk/national/generals-question-whether-soldiers-killed-on-duty-should-be-viewed-as-victims-175062/"
+        },
+        {
+          "id": "GDELT-1336079290",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.pressdemocrat.com/2026/12/02/trump-hegseth-comments-fort-hood-shooter-execution/"
+        },
+        {
+          "id": "GDELT-1336074991",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.dailyexcelsior.com/16-terrorists-killed-in-security-operations-in-pakistans-balochistan/"
+        }
+      ]
+    },
+    {
+      "iso3": "EST",
+      "name": "Estonia",
+      "report_count": 19,
+      "evidence": [
+        {
+          "id": "GDELT-1336111669",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.kyivpost.com/post/91880"
+        },
+        {
+          "id": "GDELT-1336092736",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://news.az/news/estonia-reports-another-thwarted-attack-on-drone-manufacturer"
+        },
+        {
+          "id": "GDELT-1336074407",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hngn.com/articles/274021/20261202/estonia-seals-russia-border-nato-warns-moscow-over-sabotage.htm"
+        },
+        {
+          "id": "GDELT-1336066672",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.ainonline.com/aviation-news/business-aviation/2026-12-02/work-progresses-robinsons-r88"
+        }
+      ]
+    },
+    {
+      "iso3": "GHA",
+      "name": "Ghana",
+      "report_count": 18,
+      "evidence": [
+        {
+          "id": "GDELT-1336124089",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://pidgin.informationng.com/?p=36495"
+        },
+        {
+          "id": "GDELT-1336095312",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://thestatesmanonline.com/ghanaian-parliament-demands-probe-into-banking-cyberattacks/"
+        },
+        {
+          "id": "GDELT-1336048779",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://thestatesmanonline.com/mp-demands-bog-transparency-on-cyberattacks-and-banknote-redesign/"
+        },
+        {
+          "id": "GDELT-1336025262",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://ghanaiantimes.com.gh/6-improved-tomato-maize-varieties-yet-to-reach-farmers/"
+        }
+      ]
+    },
+    {
+      "iso3": "JEY",
+      "name": "Jersey",
+      "report_count": 18,
+      "evidence": [
+        {
+          "id": "GDELT-1336110136",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.wrganews.com/2026/12/02/jersey-shore-overnight-shooting-spree-leaves-police-officer-and-two-children-dead-before-gunman-killed/"
+        },
+        {
+          "id": "GDELT-1336108172",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://wpst.com/ixp/564/p/evan-sands-atlantic-county-police-academy/"
+        },
+        {
+          "id": "GDELT-1336096104",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://catcountry1073.com/ixp/564/p/evan-sands-atlantic-county-police-academy/"
+        },
+        {
+          "id": "GDELT-1336089079",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.foxnews.com/us/jersey-shore-overnight-shooting-spree-leaves-police-officer-two-children-dead-gunman-killed"
+        }
+      ]
+    },
+    {
+      "iso3": "KOR",
+      "name": "South Korea",
+      "report_count": 17,
+      "evidence": [
+        {
+          "id": "GDELT-1336107761",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.military.com/army-deactivates-apache-helicopter-squadron-in-south-korea-after-4-years"
+        },
+        {
+          "id": "GDELT-1336072393",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://consortiumnews.com/2026/12/02/peoples-tribunal-urges-redress-for-korean-victims-of-1945-us-war-crime-of-the-atomic-bombings-of-japan/"
+        },
+        {
+          "id": "GDELT-1336023626",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.koreaherald.com/article/10956799"
+        },
+        {
+          "id": "GDELT-1336130115",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.livemint.com/news/world/cheap-glp-1s-in-japan-lead-to-crackdown-after-koreans-rush-in-11796243037221.html"
+        }
+      ]
+    },
+    {
+      "iso3": "LKA",
+      "name": "Sri Lanka",
+      "report_count": 17,
+      "evidence": [
+        {
+          "id": "GDELT-1336108264",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.tamilguardian.com/content/explainer-why-sinhalese-familys-restaurant-jaffna-was-partly-demolished"
+        },
+        {
+          "id": "GDELT-1336108263",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.tamilguardian.com/content/government-must-have-backbone-sjb-mp-calls-maaveerar-naal-commemorations-be-stopped"
+        },
+        {
+          "id": "GDELT-1336072485",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.lankanewspapers.com/2026/12/02/sri-lanka-s-high-court-schedules-may-hearing-on-appeals-in-raviraj-murder-case"
+        },
+        {
+          "id": "GDELT-1336069006",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.gdnonline.com:443/Details/1414667/Murder-suspect-crashes-into-elephant-while-fleeing-police-in-Sri-Lanka"
+        }
+      ]
+    },
+    {
+      "iso3": "LBY",
+      "name": "Libya",
+      "report_count": 16,
+      "evidence": [
+        {
+          "id": "GDELT-1336135734",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.theepochtimes.com/world/ukraine-war-risks-metastasizing-to-other-countries-rubio-warns-6131881"
+        },
+        {
+          "id": "GDELT-1336105347",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://aa.com.tr/en/world/libya-s-eastern-based-gov-t-says-sea-drones-hitting-russian-ships-launched-from-albania-coast-involved-ukrainian-staff/4145857"
+        },
+        {
+          "id": "GDELT-1336092870",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://en.apa.az/cis-countries/moscow-demands-explanations-from-albania-and-libya-over-attack-on-benghazi-port-539865"
+        },
+        {
+          "id": "GDELT-1336085583",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o"
+        }
+      ]
+    },
+    {
+      "iso3": "VNM",
+      "name": "Vietnam",
+      "report_count": 16,
+      "evidence": [
+        {
+          "id": "GDELT-1336136044",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://english.hani.co.kr/arti/english_edition/e_international/726494.html"
+        },
+        {
+          "id": "GDELT-1336099135",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.wfae.org/2026-12-02/north-carolina-montagnard-community-cultural-preservation"
+        },
+        {
+          "id": "GDELT-1336097837",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.wfae.org/npr-arts-life/2026-12-02/small-moments-lead-to-larger-truths-in-new-documentary-about-richard-avedon"
+        },
+        {
+          "id": "GDELT-1336067839",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.wunc.org/race-class-communities/2026-12-02/north-carolina-montagnard-community-cultural-preservation"
+        }
+      ]
+    },
+    {
+      "iso3": "GRC",
+      "name": "Greece",
+      "report_count": 15,
+      "evidence": [
+        {
+          "id": "GDELT-1336109993",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.birminghammail.co.uk/news/midlands-news/midland-firm-fined-after-aston-35001088"
+        },
+        {
+          "id": "GDELT-1336092655",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.oyetimes.com/news/middle-east/415221-west-bank-settler-violence"
+        },
+        {
+          "id": "GDELT-1336070063",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.jns.org/news/israel-news/netanyahu-allies-urge-defections-to-block-arab-backed-coalition"
+        },
+        {
+          "id": "GDELT-1335974434",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.myspiritfm.com/News?view=post&blogid=Catholic%2DNews&articleid=308329"
+        }
+      ]
+    },
+    {
+      "iso3": "NZL",
+      "name": "New Zealand",
+      "report_count": 15,
+      "evidence": [
+        {
+          "id": "GDELT-1336116438",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://tvtonight.com.au/2026/12/chan-filming-in-nz.html"
+        },
+        {
+          "id": "GDELT-1335996937",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.nzherald.co.nz/nz/maungaturoto-fire-helicopter-sent-to-rescue-missing-person-as-northland-pine-forest-burns/4AGG4OA6GBAGFBMYMDD5YHVMDI/"
+        },
+        {
+          "id": "GDELT-1335995344",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.scoop.co.nz/stories/WO2612/S00017/pacific-churches-raise-alarm-over-violence-and-racial-hostility-against-west-papuan-students.htm"
+        },
+        {
+          "id": "GDELT-1335991518",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.nzherald.co.nz/nz/bruce-howses-murderous-brother-the-chilling-family-connection-behind-two-new-zealand-killings/premium/NSZRCA74UVBJLJMLQ7EROS3N6A/"
+        }
+      ]
+    },
+    {
+      "iso3": "PAN",
+      "name": "Panama",
+      "report_count": 15,
+      "evidence": [
+        {
+          "id": "GDELT-1336138152",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newser.com/story/400975/santa-cruz-to-shift-cliffside-road-inland-as-seas-rise.html"
+        },
+        {
+          "id": "GDELT-1336130428",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newser.com/story/400982/12-abnormally-warmest-days-have-been-the-last-12.html"
+        },
+        {
+          "id": "GDELT-1336103394",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newser.com/story/400966/funk-legend-maceo-parker-sax-man-for-james-brown-dies.html"
+        },
+        {
+          "id": "GDELT-1336086547",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://929tomfm.iheart.com/content/2026-12-02-two-american-woman-fatally-shot-execution-style-on-panama-farm/"
+        }
+      ]
+    },
+    {
+      "iso3": "SLV",
+      "name": "El Salvador",
+      "report_count": 15,
+      "evidence": [
+        {
+          "id": "GDELT-1336137930",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.breitbart.com/immigration/2026/12/02/biden-released-illegal-alien-ms-13-gang-member-indicted-in-murder-of-13-year-old-girl/"
+        },
+        {
+          "id": "GDELT-1336074266",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.wusa9.com/article/news/crime/13-year-old-prince-georges-county-murder-gang-ties-prosecutors/65-bf421932-cbe7-43b4-b58b-d662d1dba445"
+        },
+        {
+          "id": "GDELT-1336041675",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://nypost.com/2026/12/02/us-news/ms-13-gangster-marcos-melendez-umanzor-allegedly-guns-down-girl-13-on-her-moms-birthday/"
+        },
+        {
+          "id": "GDELT-1336002917",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.theepochtimes.com/world/el-salvador-opens-mass-trial-of-563-alleged-barrio-18-leaders-6131698"
+        }
+      ]
+    },
+    {
+      "iso3": "JOR",
+      "name": "Jordan",
+      "report_count": 13,
+      "evidence": [
+        {
+          "id": "GDELT-1336090378",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://news.crossmap.com/2026/12/02/hong-kong-court-to-rule-within-six-months-on-seizing-15-7-million-from-jimmy-lai/"
+        },
+        {
+          "id": "GDELT-1336090377",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://news.crossmap.com/2026/12/02/court-of-appeal-upholds-pastor-s-conviction-for-preaching-in-abortion-buffer-zone/"
+        },
+        {
+          "id": "GDELT-1336086137",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.myspiritfm.com/News?view=post&blogid=Catholic%2DNews&articleid=308355"
+        },
+        {
+          "id": "GDELT-1336083879",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.fox9.com/news/jordan-collins-sr-be-sentenced-sons-dismemberment"
+        }
+      ]
+    },
+    {
+      "iso3": "PRY",
+      "name": "Paraguay",
+      "report_count": 13,
+      "evidence": [
+        {
+          "id": "GDELT-1336093080",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.jpost.com/middle-east/article-916869"
+        },
+        {
+          "id": "GDELT-1336112104",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.timeslive.co.za/news/world/2026-12-02-paraguay-ex-first-lady-charged-with-illicit-enrichment-money-laundering/"
+        },
+        {
+          "id": "GDELT-1336103130",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.latimes.com/world-nation/story/2026-12-02/paraguay-charges-ex-first-lady-with-laundering-350-000-in-cash-used-to-furnish-summer-home"
+        },
+        {
+          "id": "GDELT-1336093109",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://timesofindia.indiatimes.com/world/rest-of-world/paraguays-ex-first-lady-leticia-ocampos-charged-with-money-laundering-in-ueno-collapse-probe/articleshow/136383233.cms"
+        }
+      ]
+    },
+    {
+      "iso3": "TWN",
+      "name": "Taiwan",
+      "report_count": 13,
+      "evidence": [
+        {
+          "id": "GDELT-1336139197",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://dailytarheel.com/494272/university/nc-students-reflect-on-incidents-of-racial-harassment-and-violence-this-year/"
+        },
+        {
+          "id": "GDELT-1336118380",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.mvariety.com/views/columnists/connecting-global-law-enforcement-capabilities-to-jointly-create-a-seamless-security-architecture/article_4238f884-1aa3-4692-b0cd-023a73176ba8.html"
+        },
+        {
+          "id": "GDELT-1336088880",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.taipeitimes.com/News/editorials/archives/2026/12/03/2003868779"
+        },
+        {
+          "id": "GDELT-1336014542",
+          "event_date": "2026-11-02",
+          "category": "Fighting",
+          "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868761"
+        }
+      ]
+    },
+    {
+      "iso3": "ZWE",
+      "name": "Zimbabwe",
+      "report_count": 13,
+      "evidence": [
+        {
+          "id": "GDELT-1336126351",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://nehandaradio.com/2026/12/02/august-1-shootings-eight-years-on-one-survivor-wins-compensation-but-no-one-has-been-prosecuted/"
+        },
+        {
+          "id": "GDELT-1336118661",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.mcall.com/2026/12/02/lehigh-county-escaped-cows-shot-animal-cruelty/"
+        },
+        {
+          "id": "GDELT-1336095075",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.jacarandafm.com/news/news/wc-police-probe-leads-to-discovery-of-over-100-bodies/"
+        },
+        {
+          "id": "GDELT-1336054860",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://newsday.co.zw/article/police-raid-illegal-drug-manufacturing-base-arrest-two-suspects"
+        }
+      ]
+    },
+    {
+      "iso3": "ARE",
+      "name": "United Arab Emirates",
+      "report_count": 12,
+      "evidence": [
+        {
+          "id": "GDELT-1336078482",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.rediff.com/news/report/kerala-hc-upholds-double-life-term-in-kevin-joseph-honour-killing/20261202.htm"
+        },
+        {
+          "id": "GDELT-1336029916",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.gulte.com/shorts/445847/star-hero-knocked-on-my-door-at-midnight-mallika"
+        },
+        {
+          "id": "GDELT-1336011196",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.businesstoday.in/latest/corporate/story/why-spicejets-dubai-traffic-rights-matter-to-indias-airlines-570696-2026-12-02"
+        },
+        {
+          "id": "GDELT-1335974903",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://thebusinessjournal.com/netflix-michelangelo-david-statue-fine/"
+        }
+      ]
+    },
+    {
+      "iso3": "UGA",
+      "name": "Uganda",
+      "report_count": 12,
+      "evidence": [
+        {
+          "id": "GDELT-1336137829",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.medicaldaily.com/congo-ebola-deaths-6000-us-travel-ban-deadline-481943"
+        },
+        {
+          "id": "GDELT-1336026295",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newvision.co.ug/category/health/people-living-with-hiv-reflect-on-35-years-of-NV_245186_122026"
+        },
+        {
+          "id": "GDELT-1336132083",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://kenya-today.com/report-busia-woman-sentenced-to-30-years-for-trafficking-infant-to-uganda-37175/"
+        },
+        {
+          "id": "GDELT-1336131910",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.ugandaonline.net/news/2026-12-02--mps-push-for-urgent-legal-reforms-to-tackle-digital-and-domestic-violence--6c4277764ded/"
+        }
+      ]
+    },
+    {
+      "iso3": "CHE",
+      "name": "Switzerland",
+      "report_count": 11,
+      "evidence": [
+        {
+          "id": "GDELT-1336138789",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-dec-3-2026"
+        },
+        {
+          "id": "GDELT-1336095660",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bnionline.net/en/news/myanmar-junta-continues-war-crimes-despite-icj-ruling"
+        },
+        {
+          "id": "GDELT-1336135114",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.theoaklandpress.com/2026/12/02/cases-advance-against-2-oxford-residents-accused-of-stealing-thousands-of-dollars-in-merch-from-target/"
+        },
+        {
+          "id": "GDELT-1336105479",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.africanews.com/2026/12/02/swiss-court-sentences-gambian-ex-minister-to-life-for-crimes-against-humanity/"
+        }
+      ]
+    },
+    {
+      "iso3": "CHL",
+      "name": "Chile",
+      "report_count": 11,
+      "evidence": [
+        {
+          "id": "GDELT-1335986299",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.kob.com/new-mexico/albuquerque-teens-charged-in-deadly-coors-boulevard-shooting/"
+        },
+        {
+          "id": "GDELT-1336118308",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.wsbradio.com/news/paraguay-prosecutors/7PI3F33SIU63XFBRIT6XNECFRU/"
+        },
+        {
+          "id": "GDELT-1336112105",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.timeslive.co.za/news/world/2026-12-02-paraguay-ex-first-lady-charged-with-illicit-enrichment-money-laundering/"
+        },
+        {
+          "id": "GDELT-1335987918",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.deccanchronicle.com/world/paraguay-orders-arrest-of-former-first-lady-leticia-ocampos-in-money-laundering-probe-2009929"
+        }
+      ]
+    },
+    {
+      "iso3": "CUB",
+      "name": "Cuba",
+      "report_count": 11,
+      "evidence": [
+        {
+          "id": "GDELT-1336142293",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.spokanepublicradio.org/2026-12-02/why-the-case-against-the-accused-mastermind-of-the-u-s-s-cole-attack-is-so-complex"
+        },
+        {
+          "id": "GDELT-1336113525",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.kalw.org/show/your-call/2026-12-02/authoritarian-playbook-the-toll-of-trumps-anti-immigrant-agenda"
+        },
+        {
+          "id": "GDELT-1336063062",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.odditycentral.com/news/he-turned-thousands-of-moving-mirrors-into-a-giant-disco-ball-that-appears-to-spin-on-miami-beach-ia82.html"
+        },
+        {
+          "id": "GDELT-1335968558",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://blogs.fangraphs.com/orioles-building-house-of-cards-add-luis-robert-jr-to-shaky-foundation/"
+        }
+      ]
+    },
+    {
+      "iso3": "VEN",
+      "name": "Venezuela",
+      "report_count": 11,
+      "evidence": [
+        {
+          "id": "GDELT-1336133521",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://townhall.com/news/amy-curtis/2026/12/02/sheridan-gormans-parents-pillow-for-killer-n2687318"
+        },
+        {
+          "id": "GDELT-1336112136",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://morningstaronline.co.uk/article/world-brief-72"
+        },
+        {
+          "id": "GDELT-1335986300",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.kob.com/new-mexico/albuquerque-teens-charged-in-deadly-coors-boulevard-shooting/"
+        },
+        {
+          "id": "GDELT-1335985406",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.fox9.com/news/minnesota-man-sentenced-over-theft-fbi-weapons-during-ice-protest"
+        }
+      ]
+    },
+    {
+      "iso3": "BRA",
+      "name": "Brazil",
+      "report_count": 10,
+      "evidence": [
+        {
+          "id": "GDELT-1336038686",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.indiablooms.com/world/wifes-affair-with-jiu-jitsu-instructor-indian-origin-husbands-tattoo-demand-and-a-murder-that-shocked-uk/details"
+        },
+        {
+          "id": "GDELT-1335975326",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.brazilsun.com/news/279477942/8-killed-2-injured-in-shooting-in-northeastern-brazil"
+        },
+        {
+          "id": "GDELT-1336124264",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.webwire.com/ViewPressRel.asp?aId=365007"
+        },
+        {
+          "id": "GDELT-1335974432",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.freemalaysiatoday.com/category/world/2026/12/02/brazilian-amazon-sees-highest-november-fire-count-in-20-years"
+        }
+      ]
+    },
+    {
+      "iso3": "COL",
+      "name": "Colombia",
+      "report_count": 10,
+      "evidence": [
+        {
+          "id": "GDELT-1336119844",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.riotimesonline.com/honduras-yoro-killings-rise-diablo-cartel-towns-2026/"
+        },
+        {
+          "id": "GDELT-1336006760",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.goskagit.com/news/nation/the-trump-administration-s-immigration-crackdown-in-2026-documented-in-ap-photos-across-the-united/article_13697b58-6c2c-58c8-9a74-9335a1b3f4cc.html"
+        },
+        {
+          "id": "GDELT-1335982025",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://thepeninsulaqatar.com/article/02/12/2026/at-least-15-injured-six-missing-after-gas-boat-blast-in-colombia"
+        },
+        {
+          "id": "GDELT-1336107151",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.aol.com/articles/government-issues-terrifying-travel-advisory-174137000.html"
+        }
+      ]
+    },
+    {
+      "iso3": "LTU",
+      "name": "Lithuania",
+      "report_count": 10,
+      "evidence": [
+        {
+          "id": "GDELT-1335973410",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://japantoday.com/category/world/germany-prepares-to-deploy-almost-5-000-troops-in-lithuania-next-year"
+        },
+        {
+          "id": "GDELT-1336039448",
+          "event_date": "2026-12-02",
+          "category": "Military posturing",
+          "url": "https://www.dailymirror.lk/international/Lithuania-to-reinforce-troops-along-Russias-Kaliningrad-border-amid-threat-of-provocations/107-356283"
+        },
+        {
+          "id": "GDELT-1336023715",
+          "event_date": "2026-12-02",
+          "category": "Military posturing",
+          "url": "https://www.kyivpost.com/post/91821"
+        },
+        {
+          "id": "GDELT-1335994270",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://www.wsws.org/en/articles/2026/12/02/ubyi-d02.html"
+        }
+      ]
+    },
+    {
+      "iso3": "AZE",
+      "name": "Azerbaijan",
+      "report_count": 9,
+      "evidence": [
+        {
+          "id": "GDELT-1336127900",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://www.christianpost.com/news/armenian-survivors-recall-baby-born-under-azerbaijan-shelling.html"
+        },
+        {
+          "id": "GDELT-1336090380",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://news.crossmap.com/2026/12/02/sally-phillips-backs-christian-charity-s-christmas-appeal-to-tackle-childhood-blindness/"
+        },
+        {
+          "id": "GDELT-1336082173",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://www.christianpost.com/news/trump-ends-sanctions-against-azerbaijan-after-ethnic-cleansing.html"
+        },
+        {
+          "id": "GDELT-1335980839",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://news.antiwar.com/2026/12/01/trump-lifts-long-standing-restrictions-on-providing-military-aid-to-azerbaijan/"
+        }
+      ]
+    },
+    {
+      "iso3": "DNK",
+      "name": "Denmark",
+      "report_count": 9,
+      "evidence": [
+        {
+          "id": "GDELT-1336121857",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://washingtoncitypaper.com/article/797533/andrew-scott-is-king-of-the-castle-in-elsinore/"
+        },
+        {
+          "id": "GDELT-1336045955",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.middleeasteye.net/opinion/political-cartoonist-news-caricatures-muslims-islamophobia"
+        },
+        {
+          "id": "GDELT-1336042110",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.thelocal.dk/20261202/multiple-danish-petrol-stations-sell-out-after-fuel-price-cut"
+        },
+        {
+          "id": "GDELT-1335986364",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.eurasiareview.com/02122026-when-hamlet-becomes-a-woman-gender-agency-and-the-politics-of-revenge-essay/"
+        }
+      ]
+    },
+    {
+      "iso3": "DOM",
+      "name": "Dominican Republic",
+      "report_count": 9,
+      "evidence": [
+        {
+          "id": "GDELT-1336052741",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://dominicantoday.com/guatemala-to-explore-dominican-military-industry-and-security-technologies/"
+        },
+        {
+          "id": "GDELT-1336044472",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://dominicanrepublicpost.com/what-happens-to-warren-buffetts-160bn-fortune-after-his-death/"
+        },
+        {
+          "id": "GDELT-1335968953",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.sitkasentinel.com/stories/us-coast-guard-ramps-up-presence-in-puerto-rico-as-drug-operations-in-the-caribbean-face-scrutiny,190184"
+        },
+        {
+          "id": "GDELT-1335968607",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://dominicanrepublicpost.com/yemeni-government-forces-attack-houthi-held-territory-as-battles-spread/"
+        }
+      ]
+    },
+    {
+      "iso3": "IRQ",
+      "name": "Iraq",
+      "report_count": 9,
+      "evidence": [
+        {
+          "id": "GDELT-1336018323",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://dominicanrepublicpost.com/baghdad-erbil-reach-agreement-on-three-of-four-longstanding-issues/"
+        },
+        {
+          "id": "GDELT-1336006266",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.theamericanconservative.com/bye-bye-bibi/"
+        },
+        {
+          "id": "GDELT-1335976771",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hellenicshippingnews.com/saudi-arabia-pushes-back-on-opec-breakup-fears-amid-iraq-exit-talk/"
+        },
+        {
+          "id": "GDELT-1336135916",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.middle-east-online.com/en/iraqi-consular-employee-arrested-texas-criminal-charges"
+        }
+      ]
+    },
+    {
+      "iso3": "SGP",
+      "name": "Singapore",
+      "report_count": 9,
+      "evidence": [
+        {
+          "id": "GDELT-1336016926",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://deadline.com/2026/12/anthony-chen-wu-kang-ren-vivian-wu-fish-head-curry-1237236784/"
+        },
+        {
+          "id": "GDELT-1335978308",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.asiaone.com:443/singapore/man-chased-by-crow-outside-mbs"
+        },
+        {
+          "id": "GDELT-1335970789",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://variety.com/2026/tv/markets-festivals/tbs-cj-enm-infinite-loop-spanish-remake-televisaunivision-1236962720/"
+        },
+        {
+          "id": "GDELT-1335988176",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.straitstimes.com/business/restricted-nvidia-chips-found-at-firms-in-china-linked-to-alice-huang"
+        }
+      ]
+    },
+    {
+      "iso3": "EGY",
+      "name": "Egypt",
+      "report_count": 8,
+      "evidence": [
+        {
+          "id": "GDELT-1336119882",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.kalb.com/2026/12/02/pedestrian-killed-lee-street-crash/"
+        },
+        {
+          "id": "GDELT-1335991033",
+          "event_date": "2026-11-02",
+          "category": "Fighting",
+          "url": "https://www.latimes.com/world-nation/story/2026-12-01/sanctioned-russian-cargo-ship-said-to-have-sunk-off-egypt-in-attack"
+        },
+        {
+          "id": "GDELT-1336124227",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://archaeology.org/news/2026/12/02/family-returns-ancient-coffin-lid-to-egypt/"
+        },
+        {
+          "id": "GDELT-1336058143",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.thedailybeast.com/top-ice-veteran-caleb-vitello-reveals-shocking-dhs-reality-under-trump"
+        }
+      ]
+    },
+    {
+      "iso3": "GMB",
+      "name": "Gambia",
+      "report_count": 8,
+      "evidence": [
+        {
+          "id": "GDELT-1336074644",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.miragenews.com/more-than-100-feared-dead-in-west-africa-sea-1787236/"
+        },
+        {
+          "id": "GDELT-1336066926",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://thepoint.gm/africa/gambia/national-news/statement-by-the-national-coordinator-of-the-npp-led-alliance-on-the-attack-at-brikama"
+        },
+        {
+          "id": "GDELT-1336066888",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://thepoint.gm/africa/gambia/headlines/court-sentences-man-to-death-over-tujereng-murder"
+        },
+        {
+          "id": "GDELT-1336072135",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://thepoint.gm/africa/gambia/headlines/gambia-government-condemns-udp-violence-and-arson-attacks-in-brikama-urges-calm-ahead-of-5-december-election"
+        }
+      ]
+    },
+    {
+      "iso3": "GTM",
+      "name": "Guatemala",
+      "report_count": 8,
+      "evidence": [
+        {
+          "id": "GDELT-1336141022",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.news.cn/northamerica/20261203/89c3d40643b64c7c9d032a4e7f5f078e/c.html"
+        },
+        {
+          "id": "GDELT-1336131865",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://news.az/news/guatemala-gang-violence-leaves-at-least-seven-dead"
+        },
+        {
+          "id": "GDELT-1336120478",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.riotimesonline.com/guatemala-city-zone-4-nightclub-attack-five-dead-2026-12/"
+        },
+        {
+          "id": "GDELT-1336107491",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.arabnews.com/world/shooting-in-guatemalan-capital-kills-seven-3014968"
+        }
+      ]
+    },
+    {
+      "iso3": "HTI",
+      "name": "Haiti",
+      "report_count": 8,
+      "evidence": [
+        {
+          "id": "GDELT-1336144910",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.hindustantimes.com/world-news/us-news/haiti-launches-new-operation-into-gang-controlled-territory-101796248870195.html"
+        },
+        {
+          "id": "GDELT-1335959481",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.justiceinfo.net/en/169522-mass-trial-of-alleged-gang-members-starts-in-el-salvador.html"
+        },
+        {
+          "id": "GDELT-1336074622",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://turnto10.com/news/local/rep-ayanna-pressley-is-hospitalized-after-debilitating-head-pain-during-house-votes"
+        },
+        {
+          "id": "GDELT-1336043958",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "http://www.reflector.com/news/national/rep-ayanna-pressley-is-hospitalized-after-debilitating-head-pain-during-house-votes/article_64508251-9def-549d-bdbf-24a195f44436.html"
+        }
+      ]
+    },
+    {
+      "iso3": "QAT",
+      "name": "Qatar",
+      "report_count": 8,
+      "evidence": [
+        {
+          "id": "GDELT-1336142365",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://nypost.com/2026/12/02/us-news/nycs-priciest-pied-a-terre-tax-bills-revealed-including-qatar-ken-griffin-and-steve-cohen/"
+        },
+        {
+          "id": "GDELT-1336114113",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bjpenn.com/mma-news/ufc/alexander-volkanovskis-next-opponent-boils-down-to-two-names-says-surging-ufc-contender-we-each-have-our-case/"
+        },
+        {
+          "id": "GDELT-1336093340",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "http://thepeninsulaqatar.com/article/02/12/2026/qatar-takes-part-in-undp-regional-meeting-on-access-to-justice"
+        },
+        {
+          "id": "GDELT-1336113820",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.rediff.com/news/report/prescription-drugs-seized-from-nigerians-at-delhi-airport/20261202.htm"
+        }
+      ]
+    },
+    {
+      "iso3": "THA",
+      "name": "Thailand",
+      "report_count": 8,
+      "evidence": [
+        {
+          "id": "GDELT-1336055518",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.digitalspy.com/soaps/eastenders/a74586180/eastenders-spoilers-ned-bombshell-about-nicola-iplayer/"
+        },
+        {
+          "id": "GDELT-1336034847",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "http://www.thailandnews.net/news/279478487/a-seminar-the-book-xi-jinping-on-respecting-and-protecting-human-rights-was-held-in-bangkok-thailand"
+        },
+        {
+          "id": "GDELT-1336014785",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.dw.com/en/thai-court-upholds-thaksin-shinawatras-acquittal-in-royal-insult-case/a-80113181"
+        },
+        {
+          "id": "GDELT-1336007821",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.bangkokpost.com/thailand/general/3365020/exteachers-council-board-member-arrested-over-gold-pin-graft-scandal"
+        }
+      ]
+    },
+    {
+      "iso3": "ARM",
+      "name": "Armenia",
+      "report_count": 7,
+      "evidence": [
+        {
+          "id": "GDELT-1336082174",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://www.christianpost.com/news/trump-ends-sanctions-against-azerbaijan-after-ethnic-cleansing.html"
+        },
+        {
+          "id": "GDELT-1335972647",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://dfwatch.net/trump-expands-us-partnership-with-azerbaijan-68018/"
+        },
+        {
+          "id": "GDELT-1336109118",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://nt.am/en/news/364282/"
+        },
+        {
+          "id": "GDELT-1336057176",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.panorama.am/en/news/2026/12/02/Samvel-Karapetyan/3174752"
+        }
+      ]
+    },
+    {
+      "iso3": "AUT",
+      "name": "Austria",
+      "report_count": 7,
+      "evidence": [
+        {
+          "id": "GDELT-1336122581",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.vindobona.org/article/from-the-bvt-crisis-to-new-strength-austria-rsquo-s-national-security-service-takes-stock"
+        },
+        {
+          "id": "GDELT-1336115685",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hellomagazine.com/us/938665/arnold-schwarzenegger-teen-bodybuilding-photo/"
+        },
+        {
+          "id": "GDELT-1336074164",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.budapesttimes.hu/economy/austrian-business-elite-in-budapest-for-high-level-talks/"
+        },
+        {
+          "id": "GDELT-1336101039",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://variety.com/2026/film/reviews/the-man-with-the-bag-review-1236963174/"
+        }
+      ]
+    },
+    {
+      "iso3": "JAM",
+      "name": "Jamaica",
+      "report_count": 7,
+      "evidence": [
+        {
+          "id": "GDELT-1336010158",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.riotimesonline.com/massy-2031-supply-chain-mcletchie-caterpillar-jamaica-sales/"
+        },
+        {
+          "id": "GDELT-1335959109",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://qns.com/2026/12/jamaica-man-sentenced-fatal-shooting-st-albans/"
+        },
+        {
+          "id": "GDELT-1336003121",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.jamaicaobserver.com/2026/12/02/landlord-accused-choking-tenant/"
+        },
+        {
+          "id": "GDELT-1336003100",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.jamaicaobserver.com/2026/12/02/taxi-bus-operators-gain-conflict-resolution-skills/"
+        }
+      ]
+    },
+    {
+      "iso3": "LVA",
+      "name": "Latvia",
+      "report_count": 7,
+      "evidence": [
+        {
+          "id": "GDELT-1336075108",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.abc.net.au/news/2026-12-03/multiple-killed-in-russian-strike-on-bus-station-in-ukraine/107454308"
+        },
+        {
+          "id": "GDELT-1336023681",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.coventrytelegraph.net/news/local-news/violent-thug-spared-jail-after-34970044"
+        },
+        {
+          "id": "GDELT-1336079170",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.euronews.com/2026/12/02/europe-tonight-will-latvia-follow-estonias-steps-and-close-its-border-with-russia"
+        },
+        {
+          "id": "GDELT-1335959258",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.basingstokegazette.co.uk/news/national/26780354.emergency-services-responding-report-suspicious-package-raf-base/"
+        }
+      ]
+    },
+    {
+      "iso3": "MLT",
+      "name": "Malta",
+      "report_count": 7,
+      "evidence": [
+        {
+          "id": "GDELT-1336055295",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://timesofmalta.com/article/action-needed-controversial-deal-chantelle-chetcuti-murder-case-lobby.1137982"
+        },
+        {
+          "id": "GDELT-1336019750",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://timesofmalta.com/article/poacher-caught-redhanded-shooting-golden-plovers-night.1137973"
+        },
+        {
+          "id": "GDELT-1336124531",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://timesofmalta.com/article/explosion-san-nikola-fireworks-factory-rocks-siggiewi-zebbug.1138018"
+        },
+        {
+          "id": "GDELT-1336092637",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://timesofmalta.com/article/maltese-man-one-19-arrested-spanish-153m-fuel-fraud-scheme.1138006"
+        }
+      ]
+    },
+    {
+      "iso3": "NER",
+      "name": "Niger",
+      "report_count": 7,
+      "evidence": [
+        {
+          "id": "GDELT-1336060318",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://dailypost.ng/2026/12/02/bandits-attack-communities-for-two-days-kill-52-in-niger/"
+        },
+        {
+          "id": "GDELT-1336049121",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://thestatesmanonline.com/gunmen-kill-over-40-people-in-motorcycle-raid-in-borgu/"
+        },
+        {
+          "id": "GDELT-1336047101",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://thesun.ng/horror-in-niger-as-women-children-beheaded/"
+        },
+        {
+          "id": "GDELT-1336021348",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://punchng.com/many-feared-dead-as-bandits-raid-communities-in-niger/"
+        }
+      ]
+    },
+    {
+      "iso3": "SOM",
+      "name": "Somalia",
+      "report_count": 7,
+      "evidence": [
+        {
+          "id": "GDELT-1336081855",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://garoweonline.com/en/news/somalia/somali-pirates-release-uae-owned-cargo-ship-in-gulf-of-aden-crew-safe"
+        },
+        {
+          "id": "GDELT-1336043381",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://promptnewsonline.com/four-die-as-fallen-trailer-crushes-military-officer-family/"
+        },
+        {
+          "id": "GDELT-1335998411",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.the-star.co.ke/news/2026-12-02-gunmen-torch-10-houses-steal-over-100-goats-in-lamu"
+        },
+        {
+          "id": "GDELT-1335981519",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://news.antiwar.com/2026/12/01/us-has-launched-at-least-104-airstrikes-in-somalia-this-year/"
+        }
+      ]
+    },
+    {
+      "iso3": "AGO",
+      "name": "Angola",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336116576",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.outdoorlife.com/hunting/jack-oconnor-and-his-wife-once-tagged-2-giant-kudu-bulls-on-the-same-day/"
+        },
+        {
+          "id": "GDELT-1335962187",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.kpcnews.com/heraldrepublican/article_2b38b716-d6ad-484b-afeb-cfb861dd1122.html"
+        },
+        {
+          "id": "GDELT-1336092408",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://allafrica.com/stories/202612020386.html"
+        },
+        {
+          "id": "GDELT-1336018097",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.kpcnews.com/thestar/article_4d0e0e0f-8805-4dd3-8b85-8ae21e237065.html"
+        }
+      ]
+    },
+    {
+      "iso3": "BHR",
+      "name": "Bahrain",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336129684",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.gdnonline.com:443/Details/1414710"
+        },
+        {
+          "id": "GDELT-1336098011",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.thedailybeast.com/hegseths-pentagon-slaps-evacuated-teachers-with-brutal-twist"
+        },
+        {
+          "id": "GDELT-1336069698",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.gdnonline.com:443/Details/1414682/Bahraini-Ardha-added-to-Unesco-Intangible-Heritage-list"
+        },
+        {
+          "id": "GDELT-1336130081",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.gdnonline.com:443/Details/1414712"
+        }
+      ]
+    },
+    {
+      "iso3": "CAF",
+      "name": "Central African Republic",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336043657",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bbc.co.uk/news/articles/cme8766k31l5o"
+        },
+        {
+          "id": "GDELT-1336032330",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://cedarnews.net/newstasks/1225504/several-injured-fire-central-african-republic-facility/"
+        },
+        {
+          "id": "GDELT-1336135201",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.gulfcoastnewsnow.com/article/migrants-deported-us-injured-central-african-republic-building-fire/74592748"
+        },
+        {
+          "id": "GDELT-1336104874",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://wondradio.com/abc-world/70aeb5236d4f51ded4e87ab0c4e74289"
+        }
+      ]
+    },
+    {
+      "iso3": "FIN",
+      "name": "Finland",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336114162",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://sana.sy/en/politics/2363950/"
+        },
+        {
+          "id": "GDELT-1336043978",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.helsinkitimes.com/finland/finland-news/domestic/29561-nato-tests-rapid-reinforcement-of-finland-in-first-arctic-deployment-exercise.html"
+        },
+        {
+          "id": "GDELT-1335958769",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.kyivpost.com/post/91786"
+        },
+        {
+          "id": "GDELT-1336011450",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://yle.fi/a/74-20260110"
+        }
+      ]
+    },
+    {
+      "iso3": "KGZ",
+      "name": "Kyrgyzstan",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336041768",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://akipress.com/news:934171:Minister_of_Health_meets_with_doctor_who_was_attacked_while_seeing_patients_in_Bishkek/"
+        },
+        {
+          "id": "GDELT-1335987647",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://akipress.com/news:934029:Police_identify_woman_who_assaulted_medical_worker_in_Bishkek/"
+        },
+        {
+          "id": "GDELT-1336055030",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://timesca.com/kyrgyzstan-energy-drink-import-ban-december/"
+        },
+        {
+          "id": "GDELT-1336041802",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://akipress.com/news:934149:Lawmakers_propose_tighter_surrogacy_rules_and_ban_on_gamete_donation_for_foreigners_in_Kyrgyzstan/"
+        }
+      ]
+    },
+    {
+      "iso3": "KWT",
+      "name": "Kuwait",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336023538",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://nypost.com/2026/12/02/us-news/iranian-drone-that-killed-6-soldiers-in-kuwait-evaded-us-defenses-army-inquiry-says/"
+        },
+        {
+          "id": "GDELT-1336016804",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.jpost.com/middle-east/iran-news/article-916823"
+        },
+        {
+          "id": "GDELT-1335964275",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.odnako.org/tragedy-in-kuwait-two-italian-technicians-died-after-the-interception-of-iranian-drones-meloni-close-to-families/"
+        },
+        {
+          "id": "GDELT-1336128361",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.arabtimesonline.com/news/199-expats-deported-from-kuwait-in-november-over-drug-related-cases/"
+        }
+      ]
+    },
+    {
+      "iso3": "NOR",
+      "name": "Norway",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336118357",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.euronews.com/2026/12/02/rubio-supports-polish-plan-to-shoot-down-russian-missiles-over-ukraine"
+        },
+        {
+          "id": "GDELT-1336075110",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.abc.net.au/news/2026-12-03/multiple-killed-in-russian-strike-on-bus-station-in-ukraine/107454308"
+        },
+        {
+          "id": "GDELT-1335968992",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.uppermichiganssource.com/2026/12/01/christmas-norway-returns-friday-with-tree-lighting-fireworks-parade/"
+        },
+        {
+          "id": "GDELT-1336135294",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.pakistantoday.com.pk/2026/12/02/britain-bans-smart-glasses-in-parliament-over-privacy-concerns"
+        }
+      ]
+    },
+    {
+      "iso3": "NPL",
+      "name": "Nepal",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336039512",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.freepressjournal.in/india/pilgrimage-turns-tragic-as-nepalese-couple-dies-11-injured-in-arunachal-pradesh-road-accident"
+        },
+        {
+          "id": "GDELT-1336011691",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://timesofindia.indiatimes.com/education/news/born-into-a-garbage-collectors-family-she-became-an-international-award-winning-youth-leader-now-she-is-giving-marginalised-children-a-voice/articleshow/136363299.cms"
+        },
+        {
+          "id": "GDELT-1336010045",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hindustantimes.com/india-news/nepal-couple-killed-9-injured-as-vehicle-carrying-pilgrims-collides-with-truck-in-arunachal-101796195616408.html"
+        },
+        {
+          "id": "GDELT-1335994140",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://peoplesreview.com.np/2026/12/02/artist-ragini-upadhyay-passes-away/"
+        }
+      ]
+    },
+    {
+      "iso3": "PER",
+      "name": "Peru",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336062842",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.dmcityview.com/food-dude/2026/12/02/tullpa-is-a-crucible-of-many-magics/"
+        },
+        {
+          "id": "GDELT-1336013491",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.dailymail.com/tvshowbiz/article-16338307/stephanie-izard-iron-chef-divorce-gary-valentine.html"
+        },
+        {
+          "id": "GDELT-1336105512",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.wgal.com/article/harrisburg-police-us-marshals-arrest-man-nov-22-shooting/74589080"
+        },
+        {
+          "id": "GDELT-1336115845",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://local21news.com/news/local/police-confirm-peruvian-immigrant-wanted-for-homicide-arrested-in-york-county-pa-pennsylvania-immigration-ice-crime-carroll-township"
+        }
+      ]
+    },
+    {
+      "iso3": "SEN",
+      "name": "Senegal",
+      "report_count": 6,
+      "evidence": [
+        {
+          "id": "GDELT-1336144234",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.riotimesonline.com/senegal-election-directorate-consultations-date/"
+        },
+        {
+          "id": "GDELT-1336114353",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.the-messenger.com/news/world/article_27a5c4db-94ca-50a3-8952-4728ee68b658.html"
+        },
+        {
+          "id": "GDELT-1336120330",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.nzherald.co.nz/world/more-than-100-feared-dead-on-migrant-boat-off-mauritania/3FHYDK2SIZBXTF24GU23U6RIEQ/"
+        },
+        {
+          "id": "GDELT-1336093415",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.channelafrica.co.za/channelafrica/news/senegal-deadlock-could-invite-military-intervention/"
+        }
+      ]
+    },
+    {
+      "iso3": "ALB",
+      "name": "Albania",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336126231",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://krmg.com/2026/12/02/pope-leo-xiv-condemns-israeli-settlers-attacks-on-west-bank-churches-and-other-mideast-news/"
+        },
+        {
+          "id": "GDELT-1336084089",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.themoscowtimes.com/2026/12/02/moscow-summons-albanian-and-libyan-ambassadors-over-ukrainian-attack-on-warship-a812431"
+        },
+        {
+          "id": "GDELT-1335972608",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.dailymail.com/news/article-16337525/Albanian-duo-waltzed-UK-raid-royal-residence-lax-border-Europe.html"
+        },
+        {
+          "id": "GDELT-1336028172",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://www.jns.org/opinion/david-adler/iran-brought-israel-and-albania-closer"
+        }
+      ]
+    },
+    {
+      "iso3": "GRD",
+      "name": "Grenada",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336109634",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.london-now.co.uk/news/26783382.andrew-frederick-death-caribbean---everything-know/"
+        },
+        {
+          "id": "GDELT-1336046963",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://grenadachronicle.com/what-happens-to-warren-buffetts-160bn-fortune-after-his-death/"
+        },
+        {
+          "id": "GDELT-1335977997",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://grenadachronicle.com/yemeni-government-forces-attack-houthi-held-territory-as-battles-spread/"
+        },
+        {
+          "id": "GDELT-1335963534",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.wcbi.com/grenada-woman-facing-serious-charges-after-shooting/"
+        }
+      ]
+    },
+    {
+      "iso3": "KHM",
+      "name": "Cambodia",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336021705",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hindustantimes.com/world-news/poland-urges-nato-to-consider-destroying-russian-missiles-drones-before-they-land-in-europe-101796201139934.html"
+        },
+        {
+          "id": "GDELT-1335979725",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://asianews.network/russian-eu-diplomats-trade-accusations-over-recruitment-of-cambodians-to-fight-in-ukraine/"
+        },
+        {
+          "id": "GDELT-1336038793",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.akp.gov.kh/post/detail/388481"
+        },
+        {
+          "id": "GDELT-1335996847",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/02/cambodia-cuts-annual-hiv-infections-by-93-from-peak-renews-commitment-to-ending-aids"
+        }
+      ]
+    },
+    {
+      "iso3": "LBR",
+      "name": "Liberia",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336077022",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.thenewdawnliberia.com/house-summons-illicit-mining-task-force-head-mines-minister/"
+        },
+        {
+          "id": "GDELT-1336077021",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.thenewdawnliberia.com/liberia-puts-west-africas-security-on-un-agenda/"
+        },
+        {
+          "id": "GDELT-1336074864",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://allafrica.com/stories/202612020376.html"
+        },
+        {
+          "id": "GDELT-1335996862",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://shipandbunker.com/news/emea/699364-liberia-flagged-tanker-targeted-while-exiting-strait-of-hormuz"
+        }
+      ]
+    },
+    {
+      "iso3": "PNG",
+      "name": "Papua New Guinea",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336081565",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.jpost.com/middle-east/article-916869"
+        },
+        {
+          "id": "GDELT-1336001746",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://www.enca.com/opinion/png-rejects-independence-bougainville-region"
+        },
+        {
+          "id": "GDELT-1336021219",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://asia.nikkei.com/politics/papua-new-guinea-rejects-bougainville-s-push-for-independence"
+        },
+        {
+          "id": "GDELT-1336001752",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://islandsbusiness.com/news-break/png-parliament-rejects-bougainville-independence-vote/"
+        }
+      ]
+    },
+    {
+      "iso3": "PRK",
+      "name": "North Korea",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336133894",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.koreatimes.co.kr/world/20261203/n-koreas-kim-apparently-heads-home-via-train-after-1st-state-visit-to-china"
+        },
+        {
+          "id": "GDELT-1336082170",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://garoweonline.com/en/news/somalia/north-koreas-kim-jong-un-in-china-for-state-visit-with-xi"
+        },
+        {
+          "id": "GDELT-1336124592",
+          "event_date": "2026-12-02",
+          "category": "Military posturing",
+          "url": "https://www.koreaherald.com/article/10957142"
+        },
+        {
+          "id": "GDELT-1336001135",
+          "event_date": "2026-12-02",
+          "category": "Military posturing",
+          "url": "https://www.rfa.org/english/korea/2026/12/02/north-korea-china-xi-kim-jong-un-state-visit/"
+        }
+      ]
+    },
+    {
+      "iso3": "PRT",
+      "name": "Portugal",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336105518",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.rustourismnews.com/2026/12/02/park-hyatt-lisbon-to-open-in-two-historic-palaces-with-121-rooms/"
+        },
+        {
+          "id": "GDELT-1336089162",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://www.theportugalnews.com/news/2026-12-02/education-strike-in-portugal-sees-high-turnout/1125149"
+        },
+        {
+          "id": "GDELT-1336087991",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://www.euronews.com/2026/12/02/public-sector-strike-in-portugal-shuts-schools-delays-surgeries-and-consultations"
+        },
+        {
+          "id": "GDELT-1336046325",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.middle-east-online.com/en/guterres-warns-iran-war-has-come-heavy-global-cost"
+        }
+      ]
+    },
+    {
+      "iso3": "ROU",
+      "name": "Romania",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336098737",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.echolive.ie/corknews/arid-41945229.html"
+        },
+        {
+          "id": "GDELT-1336078782",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.glasgowtimes.co.uk/news/scottish-news/26782737.david-sharpe-jailed-nazi-salutes-glasgows-govanhill-court/"
+        },
+        {
+          "id": "GDELT-1336046169",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.worldaffairsjournal.org/blog/hannah-thoburn/anticorruption-laws-threatened-romania/"
+        },
+        {
+          "id": "GDELT-1336041947",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.romaniapress.com/news=198433"
+        }
+      ]
+    },
+    {
+      "iso3": "SDN",
+      "name": "Sudan",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336126648",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.dabangasudan.org/en/all-news/article/sudan-war-escalates-in-blue-nile-at-least-18-civilians-killed-in-latest-drone-strikes"
+        },
+        {
+          "id": "GDELT-1336060450",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://allafrica.com/view/group/main/main/id/00099026.html"
+        },
+        {
+          "id": "GDELT-1335996982",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://allafrica.com/stories/202612020021.html"
+        },
+        {
+          "id": "GDELT-1336091247",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://eyeradio.org/five-political-parties-reject-nec-nomination-fees-warn-of-possible-election-boycott/"
+        }
+      ]
+    },
+    {
+      "iso3": "TTO",
+      "name": "Trinidad and Tobago",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336091297",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.cbc.bb/news/regional-news/tt-police-report-decline-in-murders-for-the-year-so-far/"
+        },
+        {
+          "id": "GDELT-1336059673",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://www.cnc3.co.tt/no-police-permission-scrap-iron-dealers-call-off-rally/"
+        },
+        {
+          "id": "GDELT-1336049188",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.sonomanews.com/2026/12/01/us-military-kills-6-boat-caribbean/"
+        },
+        {
+          "id": "GDELT-1335998608",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.riotimesonline.com/tobago-assembly-threatens-legal-action-health-budget/"
+        }
+      ]
+    },
+    {
+      "iso3": "TZA",
+      "name": "Tanzania",
+      "report_count": 5,
+      "evidence": [
+        {
+          "id": "GDELT-1336077179",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.faceofmalawi.com/2026/12/02/tanzania-court-sentences-father-priest-to-death-for-killing-albino-child/"
+        },
+        {
+          "id": "GDELT-1336053481",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://punchng.com/tanzania-sentences-father-ex-priest-to-death-for-albino-girls-murder/"
+        },
+        {
+          "id": "GDELT-1336016897",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bbc.com/news/articles/c68x0drxwnzgo"
+        },
+        {
+          "id": "GDELT-1336005003",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.bbc.co.uk/news/articles/c68x0drxwnzgo"
+        }
+      ]
+    },
+    {
+      "iso3": "CRI",
+      "name": "Costa Rica",
+      "report_count": 4,
+      "evidence": [
+        {
+          "id": "GDELT-1336074286",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://qcostarica.com/costa-rican-known-as-caballos-agrees-to-u-s-extradition/"
+        },
+        {
+          "id": "GDELT-1336072681",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.jamaicaobserver.com/2026/12/02/mass-trial-alleged-gang-members-starts-el-salvador/"
+        },
+        {
+          "id": "GDELT-1336074540",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://qcostarica.com/costa-ricans-protest-fernandez-government-over-public-services-and-democratic-institutions/"
+        },
+        {
+          "id": "GDELT-1335993611",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://www.wsws.org/en/articles/2026/12/02/hnlv-d02.html"
+        }
+      ]
+    },
+    {
+      "iso3": "FJI",
+      "name": "Fiji",
+      "report_count": 4,
+      "evidence": [
+        {
+          "id": "GDELT-1335981174",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.fijivillage.com/news/meth-found-under-bed-leads-to-dayal-s-conviction-3012d6/"
+        },
+        {
+          "id": "GDELT-1335972485",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://fijisun.com.fj:443/news/courts-and-law/panapasa-cleared-of-abuse-charges-convicted-on-dishonesty-count"
+        },
+        {
+          "id": "GDELT-1336028005",
+          "event_date": "2026-12-02",
+          "category": "Military posturing",
+          "url": "https://fijisun.com.fj:443/news/nation/soldiers-powers-need-cabinet-approval"
+        },
+        {
+          "id": "GDELT-1335996451",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://fijisun.com.fj:443/living/career/christian-values-key-to-teaching--corpus-christi-graduates-told"
+        }
+      ]
+    },
+    {
+      "iso3": "HKG",
+      "name": "Hong Kong",
+      "report_count": 4,
+      "evidence": [
+        {
+          "id": "GDELT-1336090381",
+          "event_date": "2026-12-02",
+          "category": "Mass violence",
+          "url": "https://news.crossmap.com/2026/12/02/church-attack-highlights-different-responses-to-violence-against-christians-by-jordan-and-syria/"
+        },
+        {
+          "id": "GDELT-1336098353",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.ncregister.com/cna/hong-kong-court-to-rule-within-six-months-on-seizing-15-7-million-from-jimmy-lai"
+        },
+        {
+          "id": "GDELT-1335994400",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://www.hindustantimes.com/lifestyle/art-culture/from-hong-kong-to-africa-humble-bag-carries-history-of-migration-101796180890879.html"
+        },
+        {
+          "id": "GDELT-1336048493",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70284606-ebc-financial-group-wins-most-trusted-trading-platform-at-professional-trader-awards-2026-399.htm"
+        }
+      ]
+    },
+    {
+      "iso3": "HND",
+      "name": "Honduras",
+      "report_count": 4,
+      "evidence": [
+        {
+          "id": "GDELT-1336120087",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.riotimesonline.com/honduras-yoro-killings-rise-diablo-cartel-towns-2026/"
+        },
+        {
+          "id": "GDELT-1336060060",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.unoosa.org/oosa/en/ourwork/psa/bssi/workshops.html"
+        },
+        {
+          "id": "GDELT-1335981228",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://katu.com/news/local/honduran-national-pleads-guilty-in-portland-park-fentanyl-case-faces-early-2027-sentence-luuwit-view-us-attorney-district-of-oregon-drugs-traffickers"
+        },
+        {
+          "id": "GDELT-1335980759",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.kgns.tv/2026/12/01/2-arrested-laredo-after-border-patrol-reports-human-smuggling-operation/"
+        }
+      ]
+    },
+    {
+      "iso3": "MOZ",
+      "name": "Mozambique",
+      "report_count": 4,
+      "evidence": [
+        {
+          "id": "GDELT-1336064961",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://sundayworld.co.za/news/mpumalanga-npa-hits-criminals-with-r149m-in-asset-seizures/"
+        },
+        {
+          "id": "GDELT-1336023030",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.desalination.biz/ai-summary/middle-east-and-north-africa-propel-desalination-scale-with-new-equity-deals-and-supply-chain-localisation/"
+        },
+        {
+          "id": "GDELT-1336065358",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.timeslive.co.za/news/south-africa/2026-12-02-mpumalanga-npa-secures-12-trafficking-convictions-nine-victims-were-children/"
+        },
+        {
+          "id": "GDELT-1335961265",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://gcaptain.com/eu-takes-russian-shadow-fleet-crackdown-to-indian-ocean-with-first-tanker-boarding/"
+        }
+      ]
+    },
+    {
+      "iso3": "ARG",
+      "name": "Argentina",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336118309",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.wsbradio.com/news/paraguay-prosecutors/7PI3F33SIU63XFBRIT6XNECFRU/"
+        },
+        {
+          "id": "GDELT-1336093316",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.ksat.com/news/2026/12/02/paraguay-prosecutors-charge-former-first-lady-with-laundering-350000/"
+        },
+        {
+          "id": "GDELT-1335984843",
+          "event_date": "2026-12-02",
+          "category": "Military posturing",
+          "url": "https://en.mercopress.com/2026/12/02/chile-denies-falklands-aircraft-violated-argentine-airspace-it-flew-via-cape-horn"
+        }
+      ]
+    },
+    {
+      "iso3": "BLR",
+      "name": "Belarus",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336069170",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.kyivpost.com/post/91872"
+        },
+        {
+          "id": "GDELT-1336066500",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.tamilguardian.com/content/swiss-court-convicts-former-belarusian-special-forces-officer-enforced-disappearance"
+        },
+        {
+          "id": "GDELT-1336023677",
+          "event_date": "2026-12-02",
+          "category": "Military posturing",
+          "url": "https://www.kyivpost.com/post/91821"
+        }
+      ]
+    },
+    {
+      "iso3": "BRB",
+      "name": "Barbados",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336118147",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://barbadostoday.bb/2026/12/02/man-remanded-on-gun-charge/"
+        },
+        {
+          "id": "GDELT-1335974486",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://www.cbc.bb/main-stories/families-urged-to-contribute-to-biographical-dictionary/"
+        },
+        {
+          "id": "GDELT-1336119650",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://nowgrenada.com/2026/12/ai-and-the-threat-of-hegemony/"
+        }
+      ]
+    },
+    {
+      "iso3": "COG",
+      "name": "Republic of the Congo",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336066595",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://aa.com.tr/en/africa/more-than-350-civilians-killed-in-dr-congo-s-eastern-provinces-in-last-3-months/4145434"
+        },
+        {
+          "id": "GDELT-1336104800",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.mining.com/web/congo-artisanal-cobalt-miners-fear-deeper-hardship-after-export-ban-takes-effect/"
+        },
+        {
+          "id": "GDELT-1335988282",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.straitstimes.com/world/migrants-at-african-facility-housing-us-deportees-injured-in-fire-say-witness-lawyer"
+        }
+      ]
+    },
+    {
+      "iso3": "DZA",
+      "name": "Algeria",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336046031",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.dailymail.com/news/article-16338641/Algerian-Rolex-Ripper-snatched-300-000-watch-amid-West-End-crime-spree-locked-five-years.html"
+        },
+        {
+          "id": "GDELT-1336015074",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.dailymail.com/news/article-16338359/Two-Algerians-teenage-British-tourist-rape-hell-posing-taxi-drivers-Benidorm-jailed.html"
+        },
+        {
+          "id": "GDELT-1336117641",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.wwno.org/education/2026-12-02/new-orleans-schools-keep-b-grade-for-a-second-year"
+        }
+      ]
+    },
+    {
+      "iso3": "ECU",
+      "name": "Ecuador",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336011431",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hindustantimes.com/world-news/ecuador-man-accused-of-drug-smuggling-by-us-wins-mayoral-election-from-panama-jail-jaime-estrada-101796194416338.html"
+        },
+        {
+          "id": "GDELT-1335997809",
+          "event_date": "2026-12-02",
+          "category": "Military posturing",
+          "url": "https://www.riotimesonline.com/ecuador-los-rios-flood-shelters-child-diarrhoea-2026-12/"
+        },
+        {
+          "id": "GDELT-1336102521",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.miragenews.com/climate-change-threatens-mahogany-cedar-1787358/"
+        }
+      ]
+    },
+    {
+      "iso3": "ETH",
+      "name": "Ethiopia",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336032146",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://geographical.co.uk/news/how-much-violence-does-it-take-to-change-a-platform"
+        },
+        {
+          "id": "GDELT-1335985062",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.eurasiareview.com/02122026-ethiopia-strives-for-aerial-dominance/"
+        },
+        {
+          "id": "GDELT-1336057202",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://capitalethiopia.com/2026/12/02/berhan-bank-profit-surges-72-7-percent-as-total-assets-reach-birr-82-5-billion/"
+        }
+      ]
+    },
+    {
+      "iso3": "HUN",
+      "name": "Hungary",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336107749",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://hungarytoday.hu/hundreds-of-world-war-ii-explosives-unearthed-in-a-familys-backyard/"
+        },
+        {
+          "id": "GDELT-1336059301",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.thenews.com.pk/latest/1426083-hungarys-peter-magyar-unveils-new-deal-fund-to-boost-growth-from-2027"
+        },
+        {
+          "id": "GDELT-1336048796",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.euronews.com/2026/12/02/hungary-nears-deal-with-brussels-to-end-1-million-daily-migration-fine"
+        }
+      ]
+    },
+    {
+      "iso3": "LSO",
+      "name": "Lesotho",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336059906",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://allafrica.com/view/group/main/main/id/00099022.html"
+        },
+        {
+          "id": "GDELT-1336053173",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.ofm.co.za/article/centralsa/344223/government-employee-businessman-jailed-for-state-vehicle-auction-fraud"
+        },
+        {
+          "id": "GDELT-1336000151",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://allafrica.com/stories/202612020045.html"
+        }
+      ]
+    },
+    {
+      "iso3": "MAR",
+      "name": "Morocco",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1335972906",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.rawstory.com/trump-europe-2678588560/"
+        },
+        {
+          "id": "GDELT-1336102624",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.dailyrecord.co.uk/news/uk-world-news/toxteth-killer-admits-manslaughter-after-37938681"
+        },
+        {
+          "id": "GDELT-1336141184",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.newsweek.com/interpol-meets-in-hong-kong-as-regimes-weaponize-its-powerful-notices-12786793"
+        }
+      ]
+    },
+    {
+      "iso3": "OMN",
+      "name": "Oman",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336030625",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://english.aawsat.com/opinion/5348105-situational-assessment-cannot-be-completed"
+        },
+        {
+          "id": "GDELT-1336100194",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.winnipegfreepress.com/business/2026/12/02/eu-naval-force-boards-vessel-in-the-indian-ocean-tightening-the-net-around-russian-shadow-fleet"
+        },
+        {
+          "id": "GDELT-1335985403",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://timesofoman.com/article/179719-three-arrested-for-stealing-omr-21000-in-oman"
+        }
+      ]
+    },
+    {
+      "iso3": "RWA",
+      "name": "Rwanda",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336057270",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.africanews.com/2026/12/02/thousands-of-congolese-flee-into-burundi-amid-renewed-fighting/"
+        },
+        {
+          "id": "GDELT-1336039821",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "http://www.southernminn.com/northfield_news/news/carleton-student-empowers-rwandan-mothers-through-sewing/article_eef618c2-c518-4e3d-8009-1215a2d300ef.html"
+        },
+        {
+          "id": "GDELT-1336066240",
+          "event_date": "2026-11-02",
+          "category": "Fighting",
+          "url": "https://aa.com.tr/en/africa/more-than-350-civilians-killed-in-dr-congo-s-eastern-provinces-in-last-3-months/4145434"
+        }
+      ]
+    },
+    {
+      "iso3": "SVK",
+      "name": "Slovakia",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336124600",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.knac.com/news/news/wolnera-newsingle-lineage/"
+        },
+        {
+          "id": "GDELT-1336070148",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.flightglobal.com/aerospace/2026/12/slovakia-to-splash-out-on-firefighting-equipped-h215-helicopters/"
+        },
+        {
+          "id": "GDELT-1336102727",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://www.straitstimes.com/world/europe/slovakia-evacuates-roma-settlement-after-deadly-fire-landslide-fears"
+        }
+      ]
+    },
+    {
+      "iso3": "SWE",
+      "name": "Sweden",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336082042",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://bnn-news.com/world/us-secretary-of-state-expansion-of-war-in-ukraine-could-bring-unimaginable-consequences-dgue4ma"
+        },
+        {
+          "id": "GDELT-1336070150",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://timesofindia.indiatimes.com/world/europe/new-arctic-force-nato-strengthens-northern-flank-to-deter-russia/articleshow/136378086.cms"
+        },
+        {
+          "id": "GDELT-1336109982",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.foxnews.com/world/conservatives-notch-another-big-win-europe-expert-eyes-where-political-winds-could-shift-next"
+        }
+      ]
+    },
+    {
+      "iso3": "ZMB",
+      "name": "Zambia",
+      "report_count": 3,
+      "evidence": [
+        {
+          "id": "GDELT-1336093681",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.channelafrica.co.za/channelafrica/news/zambia-charges-opposition-leader-with-treason/"
+        },
+        {
+          "id": "GDELT-1336077420",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.faceofmalawi.com/2026/12/02/zambian-university-student-arrested-over-boyfriend-s-fatal-stabbing/"
+        },
+        {
+          "id": "GDELT-1335999897",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://allafrica.com/stories/202612020043.html"
+        }
+      ]
+    },
+    {
+      "iso3": "BHS",
+      "name": "Bahamas",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336113884",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.tribune242.com/news/2026/dec/02/two-charged-in-double-shooting/"
+        },
+        {
+          "id": "GDELT-1336064960",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.thenassauguardian.com/news/two-charged-in-drive-by-shooting/article_9922e74b-9807-46cf-b7b9-928246d78439.html"
+        }
+      ]
+    },
+    {
+      "iso3": "BWA",
+      "name": "Botswana",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1335989359",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.newstalkzb.co.nz/news/world/south-africa-hippo-attack-russian-doctor-reportedly-approached-calf-in-st-lucia/"
+        },
+        {
+          "id": "GDELT-1336081284",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://thepatriot.co.bw/topic-botswana-under-the-crocodile-jaws-of-state-capture-the-verge-of-a-collapsing-nation/"
+        }
+      ]
+    },
+    {
+      "iso3": "CMR",
+      "name": "Cameroon",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1335973795",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://www.wsbradio.com/news/world/un-migration-agency/HOMNTU6YSM4GDDJIVIRM5EW4IA/"
+        },
+        {
+          "id": "GDELT-1336060271",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.riotimesonline.com/cameroon-media-landscape-explained-2026/"
+        }
+      ]
+    },
+    {
+      "iso3": "COD",
+      "name": "Democratic Republic of the Congo",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336137910",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.medicaldaily.com/congo-ebola-deaths-6000-us-travel-ban-deadline-481943"
+        },
+        {
+          "id": "GDELT-1335989007",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.catholicregister.org/item/4816-archbishop-says-congolese-bishops-deserve-apology-after-police-tear-gas-seminary-land-protest"
+        }
+      ]
+    },
+    {
+      "iso3": "CYP",
+      "name": "Cyprus",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336059685",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://cyprus-mail.com/2026/12/02/69-arrested-in-nicosia-for-staying-in-cyprus-illegally"
+        },
+        {
+          "id": "GDELT-1336036646",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://cyprus-mail.com/2026/12/02/uk-warns-christmas-markets-in-cyprus-could-be-terrorist-targets"
+        }
+      ]
+    },
+    {
+      "iso3": "GEO",
+      "name": "Georgia",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1335985054",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://thegrio.com/2026/12/01/tyler-perry-derek-dixon-lawsuit-dismissed/"
+        },
+        {
+          "id": "GDELT-1336138749",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://dfwatch.net/georgias-opposition-turns-the-tables-on-ruling-party-in-party-ban-lawsuit-68021/"
+        }
+      ]
+    },
+    {
+      "iso3": "GGY",
+      "name": "Guernsey",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336014597",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://guernseypress.com/news/2026/12/02/inquest-opened-into-the-death-of-alderney-mother"
+        },
+        {
+          "id": "GDELT-1336025314",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70282651-bh-macro-limited-transaction-in-own-shares-008.htm"
+        }
+      ]
+    },
+    {
+      "iso3": "GIB",
+      "name": "Gibraltar",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336080750",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.surinenglish.com/gibraltar/british-resident-manilva-sentenced-fraud-and-money-20261202125002-nt.html"
+        },
+        {
+          "id": "GDELT-1336072198",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.gbc.gi/news/declassified-docs-uk-considered-imposing-legislation-on-gib-under-two-successive-chief-ministers"
+        }
+      ]
+    },
+    {
+      "iso3": "GRL",
+      "name": "Greenland",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336117881",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.hollywoodreporter.com/movies/movie-reviews/violent-night-2-review-kristen-bell-david-harbour-1236766206/"
+        },
+        {
+          "id": "GDELT-1336133453",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.thenewsherald.com/2026/12/02/michigans-kristen-bell-plays-mrs-claus-in-violent-night-2/"
+        }
+      ]
+    },
+    {
+      "iso3": "HRV",
+      "name": "Croatia",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336078722",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.politico.eu/article/europes-ban-on-nudifier-apps-tests-limits-of-policing-ai-powered-internet/"
+        },
+        {
+          "id": "GDELT-1336009820",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.thelawyermag.com/au/news/general/wa-supreme-court-dismisses-challenge-to-legal-disciplinary-decisions/599573"
+        }
+      ]
+    },
+    {
+      "iso3": "ISL",
+      "name": "Iceland",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336141078",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://investingnews.com/syntholene-energy-corp-announces-closing-of-strategic-private-placement-led-by-3-million-investment-from-director-and-co-founder-canon-bryan/"
+        },
+        {
+          "id": "GDELT-1336098618",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://www.ynetnews.com/culture/article/sklhak6kqx"
+        }
+      ]
+    },
+    {
+      "iso3": "KAZ",
+      "name": "Kazakhstan",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336116110",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.zmescience.com/research/technology/scientists-used-less-than-1-worth-of-ai-to-outsmart-the-great-firewall-of-china/"
+        },
+        {
+          "id": "GDELT-1336036865",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.trend.az/casia/kazakhstan/4253124.html"
+        }
+      ]
+    },
+    {
+      "iso3": "LAO",
+      "name": "Laos",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1335985035",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.fox9.com/news/deported-former-south-st-paul-man-gets-us-work-notice-family-confused"
+        },
+        {
+          "id": "GDELT-1336062289",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.politico.eu/article/europe-mass-casualty-preparedness-birgit-lao/"
+        }
+      ]
+    },
+    {
+      "iso3": "NAM",
+      "name": "Namibia",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336023768",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.namibian.com.na/custodians-of-the-future/"
+        },
+        {
+          "id": "GDELT-1336092407",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://allafrica.com/stories/202612020386.html"
+        }
+      ]
+    },
+    {
+      "iso3": "PRI",
+      "name": "Puerto Rico",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336020062",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.cp24.com/news/world/2026/12/02/us-coast-guard-ramps-up-presence-in-puerto-rico-as-caribbean-drug-operations-face-scrutiny/"
+        },
+        {
+          "id": "GDELT-1336086457",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://patriotpost.us/articles/1003220-blumenthal-uses-ar-15s-to-threaten-the-justices"
+        }
+      ]
+    },
+    {
+      "iso3": "SLE",
+      "name": "Sierra Leone",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336118325",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://redstate.com/terichristoph/2026/12/02/descano-accuses-trump-of-bullying-fairfax-county-n2210031"
+        },
+        {
+          "id": "GDELT-1336074165",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://procurement-notices.undp.org/view_notice.cfm?notice_id=98976"
+        }
+      ]
+    },
+    {
+      "iso3": "TCD",
+      "name": "Chad",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336060630",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.khqa.com/news/local/northeast-missouri-man-illinois-woman-face-theft-charges-after-being-caught-with-reported-stolen-property/article_b87e4964-4bd6-5b3c-abfe-466414ae0150.html"
+        },
+        {
+          "id": "GDELT-1335981477",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.weny.com/news/schuyler-county-man-who-fled-to-arkansas-sentenced-to-at-least-2-5-years-in/article_6420877f-7dbe-418e-8bf7-c51cbadbd2e4.html"
+        }
+      ]
+    },
+    {
+      "iso3": "TUN",
+      "name": "Tunisia",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336099252",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.lrb.co.uk/the-paper/v48/n22/tom-johnson/a-houppelande-and-a-cloak"
+        },
+        {
+          "id": "GDELT-1336055519",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://mondediplo.com/2026/12/12tunisia"
+        }
+      ]
+    },
+    {
+      "iso3": "VAT",
+      "name": "Vatican",
+      "report_count": 2,
+      "evidence": [
+        {
+          "id": "GDELT-1336008041",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.israelnationalnews.com/news/437626"
+        },
+        {
+          "id": "GDELT-1335967306",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.catholicworldreport.com/2026/12/01/holy-see-warns-un-nuclear-ban-conference-of-rising-culture-of-power-and-ai-risks/"
+        }
+      ]
+    },
+    {
+      "iso3": "AIA",
+      "name": "Anguilla",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336014558",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.virginislandsdailynews.com/wma-reports-fire-at-anguilla-landfill-extinguished/article_6c08e272-8453-4e40-946c-c9ea4182b91a.html"
+        }
+      ]
+    },
+    {
+      "iso3": "BDI",
+      "name": "Burundi",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336057181",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.africanews.com/2026/12/02/thousands-of-congolese-flee-into-burundi-amid-renewed-fighting/"
+        }
+      ]
+    },
+    {
+      "iso3": "BGR",
+      "name": "Bulgaria",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336064376",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.kildare-nationalist.ie/news/bulgarians-who-went-on-shoplifting-spree-in-kildare-get-probation-act_arid-20334414.html"
+        }
+      ]
+    },
+    {
+      "iso3": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336036767",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://english.aawsat.com/world/5348124-tehran-summons-bosnia%E2%80%99s-ambassador-after-expulsion-iranian-diplomats"
+        }
+      ]
+    },
+    {
+      "iso3": "BLZ",
+      "name": "Belize",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336013743",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.7newsbelize.com/sstory.php?nid=80807"
+        }
+      ]
+    },
+    {
+      "iso3": "BMU",
+      "name": "Bermuda",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1335966771",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://bernews.com/2026/12/bps-officers-attend-regional-sanctions-training/"
+        }
+      ]
+    },
+    {
+      "iso3": "BOL",
+      "name": "Bolivia",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336138456",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://aa.com.tr/en/world/bolivian-police-fire-tear-gas-at-drivers-protest-in-la-paz-on-3rd-day-of-strike/4146004"
+        }
+      ]
+    },
+    {
+      "iso3": "BTN",
+      "name": "Bhutan",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336009785",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.moneycontrol.com/science/dooars-rani-crossed-indo-bhutan-border-this-time-where-is-this-buxa-tigress-going-actually-article-14093595.html"
+        }
+      ]
+    },
+    {
+      "iso3": "CYM",
+      "name": "Cayman Islands",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1335964069",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://intouchweekly.com/savannah-chrisley-calls-out-dad-after-he-exposed-mar-a-lago-wedding-plans-ruining-it-for-me/"
+        }
+      ]
+    },
+    {
+      "iso3": "DJI",
+      "name": "Djibouti",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336009794",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.thehindu.com/news/international/houthi-media-report-saudi-strikes-on-several-cities-in-yemen/article71768041.ece"
+        }
+      ]
+    },
+    {
+      "iso3": "ERI",
+      "name": "Eritrea",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336115942",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://shabait.com/2026/12/02/public-seminars-on-national-resilience/"
+        }
+      ]
+    },
+    {
+      "iso3": "FSM",
+      "name": "Micronesia",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336043881",
+          "event_date": "2026-12-02",
+          "category": "Reduced relations",
+          "url": "https://www.theguardian.com/environment/2026/dec/02/new-plastics-treaty-document-reads-like-a-wishlist-for-us-and-saudis-say-critics"
+        }
+      ]
+    },
+    {
+      "iso3": "GAB",
+      "name": "Gabon",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336068944",
+          "event_date": "2025-12-02",
+          "category": "Coercion",
+          "url": "https://www.arabnews.com/saudi-arabia/islamic-coalition-launches-military-training-in-gabon-3014903"
+        }
+      ]
+    },
+    {
+      "iso3": "GUF",
+      "name": "French Guiana",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336126017",
+          "event_date": "2026-12-02",
+          "category": "Protests",
+          "url": "https://www.latintimes.com/french-guiana-teachers-protests-pay-working-conditions-602108"
+        }
+      ]
+    },
+    {
+      "iso3": "GUM",
+      "name": "Guam",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336016346",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.guampdn.com/news/possible-plea-deal-in-case-of-15-year-old-yigo-boy-s-killing/article_624a15f8-9cbc-4953-a91e-77093a91801c.html"
+        }
+      ]
+    },
+    {
+      "iso3": "GUY",
+      "name": "Guyana",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336092915",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://kaieteurnewsonline.com/2026/12/02/almost-six-years-later-death-row-inmate-still-on-the-run-after-dramatic-escape-from-mazaruni-prison/"
+        }
+      ]
+    },
+    {
+      "iso3": "LUX",
+      "name": "Luxembourg",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336018529",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://jamaica-gleaner.com/article/world-news/20261202/former-first-lady-arrested-probe-bank-collapse"
+        }
+      ]
+    },
+    {
+      "iso3": "MLI",
+      "name": "Mali",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336085445",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://wardheernews.com/starlinks-expansion-across-30-african-countries-sparks-debate-over-digital-sovereignty/"
+        }
+      ]
+    },
+    {
+      "iso3": "MMR",
+      "name": "Myanmar",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336032641",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://www.bangkokpost.com/thailand/general/3365076/nine-thai-heritage-sites-recognised-by-unesco"
+        }
+      ]
+    },
+    {
+      "iso3": "MNE",
+      "name": "Montenegro",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336100390",
+          "event_date": "2026-12-02",
+          "category": "Threats",
+          "url": "https://voiceofvienna.org/europe-political-shift-3/"
+        }
+      ]
+    },
+    {
+      "iso3": "MRT",
+      "name": "Mauritania",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336074645",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.miragenews.com/more-than-100-feared-dead-in-west-africa-sea-1787236/"
+        }
+      ]
+    },
+    {
+      "iso3": "MUS",
+      "name": "Mauritius",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336009971",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://allafrica.com/stories/202612020055.html"
+        }
+      ]
+    },
+    {
+      "iso3": "MWI",
+      "name": "Malawi",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336079003",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "http://zodiakmalawi.com/national-news/dutch-national-wim-akster-jailed-for-14-years-for-sodomising-boys"
+        }
+      ]
+    },
+    {
+      "iso3": "PYF",
+      "name": "French Polynesia",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336069191",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://verticalmag.com/press-releases/tahiti-nui-helicopters-signs-for-four-airbus-h135-helicopters/"
+        }
+      ]
+    },
+    {
+      "iso3": "SRB",
+      "name": "Serbia",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336048574",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.euronews.com/2026/12/02/hungary-nears-deal-with-brussels-to-end-1-million-daily-migration-fine"
+        }
+      ]
+    },
+    {
+      "iso3": "SSD",
+      "name": "South Sudan",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336086363",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://thefrontierpost.com/south-sudan-intercommunal-violence-kills-at-least-20/"
+        }
+      ]
+    },
+    {
+      "iso3": "SUR",
+      "name": "Suriname",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1335977786",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.surinametimes.com/artikel/drug-addicts-and-prostitutesreturn-after-police-raids"
+        }
+      ]
+    },
+    {
+      "iso3": "TGO",
+      "name": "Togo",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336048527",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://www.prestigeonline.com/hk/style/fashion/kris-jenner-bag-collection-hermes-birkins-chanel/"
+        }
+      ]
+    },
+    {
+      "iso3": "TJK",
+      "name": "Tajikistan",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336038901",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://pravdareport.com/news/world/175274-germany-deports-tajik-activists-hrw/"
+        }
+      ]
+    },
+    {
+      "iso3": "TON",
+      "name": "Tonga",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336103140",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.sthelensstar.co.uk/news/26783400.court-date-ex-saints-prop-agnatius-paasi-accused-sexual-assault/"
+        }
+      ]
+    },
+    {
+      "iso3": "UZB",
+      "name": "Uzbekistan",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336001902",
+          "event_date": "2026-12-02",
+          "category": "Assaults",
+          "url": "https://www.trend.az/casia/uzbekistan/4252990.html"
+        }
+      ]
+    },
+    {
+      "iso3": "VCT",
+      "name": "Saint Vincent and the Grenadines",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336083802",
+          "event_date": "2026-12-02",
+          "category": "Fighting",
+          "url": "https://collider.com/landman-season-3-cast-baywatch-david-chokachi/"
+        }
+      ]
+    },
+    {
+      "iso3": "XKX",
+      "name": "Kosovo",
+      "report_count": 1,
+      "evidence": [
+        {
+          "id": "GDELT-1336067615",
+          "event_date": "2026-12-02",
+          "category": "Coercion",
+          "url": "https://www.tamilguardian.com/content/thaci-appeals-kosovo-war-crimes-conviction"
+        }
+      ]
+    }
+  ],
+  "briefing": {
+    "status": "disabled"
+  }
+}

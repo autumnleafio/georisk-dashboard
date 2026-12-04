@@ -4365,13 +4365,12 @@
   "briefing": {
     "status": "ready",
     "model": "gemini-3.1-flash-lite",
-    "summary": "Automated GDELT labels on the selected links: Fighting (4).",
-    "article_metadata_count": 12,
+    "summary": "Automated GDELT labels on the selected links: Fighting (2).",
+    "article_metadata_count": 3,
     "evidence_ids": [
-      "GDELT-1336135653",
       "GDELT-1336139202",
-      "GDELT-1336131788",
       "GDELT-1336135696"
-    ]
+    ],
+    "review_version": 2
   }
 }

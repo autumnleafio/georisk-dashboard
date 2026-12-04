@@ -52,9 +52,7 @@ def resolve_curated_dir(as_of: str | None) -> Path:
             pass
         snaps = curated_snapshots_dir()
         if snaps.exists():
-            candidates = [p for p in snaps.iterdir() if p.is_dir()]
-            if candidates:
-                return sorted(candidates)[-1]
+            return max((p for p in snaps.iterdir() if p.is_dir()), default=latest)
         return latest
 
     if not _ASOF_RE.match(as_of):

@@ -29,6 +29,7 @@ export type DailySnapshot = {
         model: string;
         summary: string;
         evidence_ids: string[];
+        article_metadata_count?: number;
       }
     | { status: "disabled" | "no_evidence" | "unavailable" };
 };
@@ -102,6 +103,12 @@ export default function DailyRisk({
       {briefing.status === "ready" && (
         <div className={styles.briefing}>
           <h3>Gemini source picks</h3>
+          {briefing.article_metadata_count != null && (
+            <p>
+              Gemini screened {briefing.article_metadata_count} headlines and
+              descriptions for matches with the GDELT labels and locations.
+            </p>
+          )}
           <p>
             {briefing.summary} Check the articles to verify the labels and
             locations.
@@ -113,6 +120,11 @@ export default function DailyRisk({
             })}
           </ul>
         </div>
+      )}
+      {briefing.status === "no_evidence" && (
+        <p className={styles.muted}>
+          Gemini found no source picks in the available article metadata.
+        </p>
       )}
       {briefing.status === "unavailable" && (
         <p className={styles.muted}>

@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from src import daily, gemini
+from src.article_metadata import ArticleHead, allowed_article_url
 from src.daily_sources import ExportPending, country_reports
 
 DAY = date(2026, 12, 2)
@@ -95,7 +96,7 @@ def test_gemini_only_publishes_known_citations(
                     "id": "GDELT-1",
                     "event_date": "2026-12-02",
                     "category": "Protests",
-                    "url": "https://example.com/article?tracking=omit",
+                    "url": "https://www.reuters.com/asia/article?tracking=omit",
                 }
             ],
         }
@@ -124,11 +125,20 @@ def test_gemini_only_publishes_known_citations(
         assert "test fixture" not in request.full_url
         assert data["response_format"]["schema"]["required"] == ["evidence_ids"]
         evidence = json.loads(data["input"])["evidence"]["GDELT-1"]
-        assert evidence["article_domain"] == "example.com"
-        assert evidence["article_path"] == "/article"
+        assert evidence["headline"] == "Residents protest in Tokyo"
+        assert evidence["description"] == "A march took place outside city hall."
         assert "tracking" not in data["input"]
+        assert "reuters.com" not in data["input"]
         return io.BytesIO(json.dumps(interaction).encode())
 
+    def fake_article(url: str) -> dict[str, str]:
+        assert url == "https://www.reuters.com/asia/article"
+        return {
+            "headline": "Residents protest in Tokyo",
+            "description": "A march took place outside city hall.",
+        }
+
+    monkeypatch.setattr(gemini, "read_article", fake_article)
     monkeypatch.setattr(gemini, "urlopen", fake_request)
     result = gemini.briefing(DAY.isoformat(), reports)
     assert result["status"] == expected
@@ -137,3 +147,51 @@ def test_gemini_only_publishes_known_citations(
             result["summary"]
             == "Automated GDELT labels on the selected links: Protests (1)."
         )
+
+
+def test_article_metadata_comes_from_the_publisher_head() -> None:
+    head = ArticleHead()
+    head.feed(
+        '<head><meta property="og:title" content="Actors arrive for a film launch">'
+        '<meta name="description" content=" A new film &amp; its cast. "></head>'
+        '<body><meta property="og:title" content="Wrong field"></body>'
+    )
+    assert head.fields == {
+        "og:title": "Actors arrive for a film launch",
+        "description": "A new film & its cast.",
+    }
+    assert allowed_article_url("https://www.reuters.com/news?a=1#b") == (
+        "https://www.reuters.com/news"
+    )
+    assert allowed_article_url("https://www.reuters.com:8555/news") is None
+    assert allowed_article_url("https://elsewhere.example/news") is None
+
+
+def test_existing_gdelt_snapshot_gets_gemini_selection_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(daily, "collect", lambda _: [])
+    path = daily.refresh(tmp_path, DAY)
+    original = json.loads(path.read_bytes())
+
+    def no_new_download(_: date) -> list:
+        pytest.fail("Existing GDELT records must be reused")
+
+    requested = []
+
+    def pick_sources(day: str, countries: list) -> dict:
+        requested.append(day)
+        assert countries == original["countries"]
+        return {"status": "no_evidence"}
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test fixture")
+    monkeypatch.setattr(daily, "collect", no_new_download)
+    monkeypatch.setattr(daily, "briefing", pick_sources)
+    daily.refresh(tmp_path, DAY)
+    daily.refresh(tmp_path, DAY)
+    assert requested == [DAY.isoformat()]
+    assert json.loads(path.read_bytes()) == {
+        **original,
+        "briefing": {"status": "no_evidence"},
+    }

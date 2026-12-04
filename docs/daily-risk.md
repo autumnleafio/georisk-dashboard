@@ -15,14 +15,7 @@ To fetch new snapshots while the dashboard is running, use
 `docker compose run --rm snapshot-sync` and refresh the dashboard.
 
 The API serves the latest snapshot at `/daily-risk` and a specific snapshot
-at `/daily-risk?as_of=YYYY-MM-DD`. You can also run the optional local collector
-with `docker compose --profile local-collector up -d --build pipeline`. It
-checks for missing daily exports every 30 minutes while Docker is running.
-The following command imports a specific UTC date locally.
-
-```sh
-docker compose --profile local-collector run --rm pipeline python -m src.daily --as-of YYYY-MM-DD
-```
+at `/daily-risk?as_of=YYYY-MM-DD`.
 
 ## What the map measures
 
@@ -43,16 +36,15 @@ exists.
 
 ## Optional Gemini source selection
 
-The GitHub workflow collects GDELT data. For local Gemini source selection,
-set `GEMINI_API_KEY` in the shell or the project's ignored `.env` before running
-the local collector. The collector adds selections to new local snapshots. The pipeline asks `gemini-3.1-flash-lite` to select source
-links for human review once per new snapshot. Set `GEMINI_MODEL` to override
-the model. The request includes coded event dates, country names, categories,
-article domains and paths, and evidence IDs drawn from the export. The
-dashboard lists validated IDs and summarizes their automated GDELT labels
-using the original records. Check the articles to verify each label and
-location. A missing key or failed model request does not prevent the daily
-map from updating.
+Set the Actions repository secret `GEMINI_API_KEY` to enable article screening.
+The daily job retrieves headlines and descriptions from up to 16 links from
+supported publishers, then asks `gemini-3.1-flash-lite` to select examples whose
+metadata supports the GDELT category and location. The dashboard shows the
+selected links and their original automated labels. Published snapshots
+contain the selection and labels. Publisher descriptions and headlines stay
+out of the snapshot. The screening covers a sample of links. Check the
+linked articles before drawing conclusions about individual events.
+The map continues to update if the key or source metadata is unavailable.
 
 - [Gemini structured output](https://aistudio.google.com/docs/structured-output)
 - [Gemini 3.1 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite)

@@ -32,6 +32,7 @@ jobs:
           PYTHONPATH: pipeline
           DATA_DIR: ${{ github.workspace }}/data
           AS_OF: ${{ inputs.as_of }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [[ -n "$AS_OF" ]]; then
             python -m src.daily --as-of "$AS_OF"

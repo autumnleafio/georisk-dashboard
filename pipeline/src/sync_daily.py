@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -39,8 +40,22 @@ def sync_daily(data_dir: Path) -> int:
             continue
         day = date.fromisoformat(match[1])
         target = destination / f"{day}.json"
-        if target.exists():
-            continue
+        previous = target.read_bytes() if target.exists() else None
+        local = None
+        if previous is not None:
+            try:
+                local = json.loads(previous)
+            except ValueError:
+                continue
+            if not isinstance(local, dict) or local.get("briefing") != {
+                "status": "disabled"
+            }:
+                continue
+            blob_hash = hashlib.sha1(
+                f"blob {len(previous)}\0".encode() + previous, usedforsecurity=False
+            ).hexdigest()
+            if blob_hash == item["sha"]:
+                continue
         content = download(f"{raw}/{item['path']}", 2 * 1024 * 1024)
         payload = json.loads(content)
         if (
@@ -52,13 +67,23 @@ def sync_daily(data_dir: Path) -> int:
             or not isinstance(payload.get("briefing"), dict)
         ):
             raise ValueError(f"Invalid daily snapshot for {day}")
+        if local is not None and (
+            payload["briefing"].get("status") == "disabled"
+            or {**local, "briefing": payload["briefing"]} != payload
+        ):
+            continue
         with tempfile.TemporaryDirectory(prefix=".sync-", dir=destination) as pending:
             staged = Path(pending) / target.name
             staged.write_bytes(content)
-            try:
-                os.link(staged, target)
-            except FileExistsError:
-                continue
+            if local is not None:
+                if target.read_bytes() != previous:
+                    continue
+                os.replace(staged, target)
+            else:
+                try:
+                    os.link(staged, target)
+                except FileExistsError:
+                    continue
         imported += 1
     return imported
 

@@ -8,22 +8,6 @@ services:
     volumes:
       - ./data:/workspace/data
 
-  pipeline:
-    profiles: [local-collector]
-    build:
-      context: ./pipeline
-    command: [python, -m, src.daily, --watch]
-    restart: unless-stopped
-    environment:
-      - DATA_DIR=/workspace/data
-      - TZ=Asia/Tokyo
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.1-flash-lite}
-    volumes:
-      - ./pipeline:/workspace/pipeline
-      - ./data:/workspace/data
-    working_dir: /workspace/pipeline
-
   api:
     image: python:3.11-slim
     working_dir: /workspace

@@ -35,15 +35,17 @@ exists.
 - [GDELT daily exports and codebook](https://www.gdeltproject.org/data.html)
 - [GeoNames country data](https://www.geonames.org/export/)
 
-## Optional Gemini briefing
+## Optional Gemini source selection
 
 Set `GEMINI_API_KEY` in the shell or the project's ignored `.env` before
-starting Compose. The pipeline requests one briefing per new snapshot from
-`gemini-3.1-flash-lite`. Set `GEMINI_MODEL` to override the model. The request
-contains a small sample of coded event dates, country names, categories, and
-IDs drawn from the export. The dashboard links recognized evidence IDs to
-the corresponding articles. The map counts come directly from the GDELT
-export, and a missing key or failed briefing does not prevent publication.
+starting Compose. The pipeline asks `gemini-3.1-flash-lite` to select source
+links for human review once per new snapshot. Set `GEMINI_MODEL` to override
+the model. The request includes coded event dates, country names, categories,
+article domains and paths, and evidence IDs drawn from the export. The
+dashboard lists validated IDs and summarizes their automated GDELT labels
+using the original records. Check the articles to verify each label and
+location. A missing key or failed model request does not prevent the daily
+map from updating.
 
 - [Gemini structured output](https://aistudio.google.com/docs/structured-output)
 - [Gemini 3.1 Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite)

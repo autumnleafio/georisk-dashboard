@@ -80,29 +80,38 @@ def test_refresh_preserves_published_snapshot(
 
 
 @pytest.mark.parametrize(
-    "evidence_id, expected", [("GDELT-1", "ready"), ("other", "unavailable")]
+    "ids, expected",
+    [(["GDELT-1"], "ready"), (["other"], "unavailable"), ([], "no_evidence")],
 )
 def test_gemini_only_publishes_known_citations(
-    monkeypatch: pytest.MonkeyPatch, evidence_id: str, expected: str
+    monkeypatch: pytest.MonkeyPatch, ids: list[str], expected: str
 ) -> None:
     monkeypatch.setenv("GEMINI_API_KEY", "test fixture")
     reports = [
         {
             "name": "Japan",
             "evidence": [
-                {"id": "GDELT-1", "event_date": "2026-12-02", "category": "Protests"}
+                {
+                    "id": "GDELT-1",
+                    "event_date": "2026-12-02",
+                    "category": "Protests",
+                    "url": "https://example.com/article?tracking=omit",
+                }
             ],
         }
     ]
-    summary = json.dumps(
-        {"summary": "GDELT coded reports of protests.", "evidence_ids": [evidence_id]}
+    model_output = json.dumps(
+        {
+            "summary": "This free-text claim must never reach the dashboard.",
+            "evidence_ids": ids,
+        }
     )
     interaction = {
         "status": "completed",
         "steps": [
             {
                 "type": "model_output",
-                "content": [{"type": "text", "text": summary}],
+                "content": [{"type": "text", "text": model_output}],
             }
         ],
     }
@@ -113,8 +122,18 @@ def test_gemini_only_publishes_known_citations(
         data = json.loads(request.data)
         assert data["store"] is False
         assert "test fixture" not in request.full_url
-        assert "GDELT-1" in data["input"]
+        assert data["response_format"]["schema"]["required"] == ["evidence_ids"]
+        evidence = json.loads(data["input"])["evidence"]["GDELT-1"]
+        assert evidence["article_domain"] == "example.com"
+        assert evidence["article_path"] == "/article"
+        assert "tracking" not in data["input"]
         return io.BytesIO(json.dumps(interaction).encode())
 
     monkeypatch.setattr(gemini, "urlopen", fake_request)
-    assert gemini.briefing(DAY.isoformat(), reports)["status"] == expected
+    result = gemini.briefing(DAY.isoformat(), reports)
+    assert result["status"] == expected
+    if expected == "ready":
+        assert (
+            result["summary"]
+            == "Automated GDELT labels on the selected links: Protests (1)."
+        )

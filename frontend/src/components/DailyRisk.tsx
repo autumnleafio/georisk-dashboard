@@ -101,8 +101,11 @@ export default function DailyRisk({
       )}
       {briefing.status === "ready" && (
         <div className={styles.briefing}>
-          <h3>Gemini briefing</h3>
-          <p>{briefing.summary}</p>
+          <h3>Gemini source picks</h3>
+          <p>
+            {briefing.summary} Check the articles to verify the labels and
+            locations.
+          </p>
           <ul>
             {briefing.evidence_ids.map((id) => {
               const item = evidence.get(id);
@@ -113,7 +116,7 @@ export default function DailyRisk({
       )}
       {briefing.status === "unavailable" && (
         <p className={styles.muted}>
-          Gemini briefing unavailable for this export.
+          Gemini source picks are unavailable for this export.
         </p>
       )}
 

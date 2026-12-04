@@ -102,7 +102,6 @@ def test_gemini_only_publishes_known_citations(
         "steps": [
             {
                 "type": "model_output",
-                "status": "done",
                 "content": [{"type": "text", "text": summary}],
             }
         ],
@@ -110,6 +109,7 @@ def test_gemini_only_publishes_known_citations(
 
     def fake_request(request, timeout):
         assert timeout == 40
+        assert request.get_header("Api-revision") == "2026-05-20"
         data = json.loads(request.data)
         assert data["store"] is False
         assert "test fixture" not in request.full_url

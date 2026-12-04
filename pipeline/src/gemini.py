@@ -41,6 +41,7 @@ def briefing(day: str, countries: list[dict]) -> dict:
         API,
         headers={
             "Content-Type": "application/json",
+            "Api-Revision": "2026-05-20",
         },
         data=json.dumps(
             {
@@ -72,10 +73,12 @@ def briefing(day: str, countries: list[dict]) -> dict:
     try:
         with urlopen(request, timeout=40) as response:
             result = json.loads(response.read(256 * 1024))
+        if result["status"] != "completed":
+            raise ValueError("Gemini interaction did not complete")
         output = "".join(
             part["text"]
             for step in result["steps"]
-            if step["type"] == "model_output" and step["status"] == "done"
+            if step["type"] == "model_output"
             for part in step["content"]
             if part["type"] == "text"
         )
@@ -83,8 +86,7 @@ def briefing(day: str, countries: list[dict]) -> dict:
         summary = content["summary"].strip()
         ids = content["evidence_ids"]
         if (
-            result["status"] != "completed"
-            or not 1 <= len(summary) <= 650
+            not 1 <= len(summary) <= 650
             or not isinstance(ids, list)
             or not 1 <= len(ids) <= 4
             or any(

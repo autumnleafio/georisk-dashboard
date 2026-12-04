@@ -2,7 +2,6 @@ services:
   snapshot-sync:
     build:
       context: ./pipeline
-    command: [python, -m, src.sync_daily]
     environment:
       - DATA_DIR=/workspace/data
     volumes:

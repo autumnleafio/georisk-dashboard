@@ -105,9 +105,6 @@ export default function DashboardKpi({
   const avgRisk =
     n === 0 ? 0 : countries.reduce((acc, c) => acc + c.risk_score, 0) / n;
 
-  const avgConf =
-    n === 0 ? 0 : countries.reduce((acc, c) => acc + c.confidence, 0) / n;
-
   const highRisk = countries.filter((c) => c.risk_score >= 70).length;
   const mediumRisk = countries.filter(
     (c) => c.risk_score >= 40 && c.risk_score < 70,

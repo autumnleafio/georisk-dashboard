@@ -1,5 +1,4 @@
 version: 2
-# no-op: touch config to refresh Dependabot processing
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -8,11 +7,6 @@ updates:
 
   - package-ecosystem: "pip"
     directory: "/backend"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "pip"
-    directory: "/pipeline"
     schedule:
       interval: "weekly"
 

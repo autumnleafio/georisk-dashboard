@@ -1,2 +1,0 @@
-# Keep empty for the minimal ETL (stdlib only).
-# Add dependencies here when connecting real data sources.

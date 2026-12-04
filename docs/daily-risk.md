@@ -10,8 +10,7 @@ Start the dashboard with `docker compose up -d --build` and open
 starts. The Mac keeps downloaded snapshots under `data/synced-daily-risk/`.
 The public repository stores the source copies under `data/daily-risk/`.
 Compose binds the dashboard and API ports to the host's loopback address.
-If the sync fails, the dashboard
-can use the snapshots already on disk.
+If the sync fails, the dashboard can use the snapshots already on disk.
 
 To fetch new snapshots while the dashboard is running, use
 `docker compose run --rm snapshot-sync` and refresh the dashboard.
@@ -26,11 +25,11 @@ reported events can have earlier dates. The daily map counts distinct article
 URLs in CAMEO categories 13–20 by GDELT's action location, using GeoNames to
 convert the country code. It uses GDELT's lead-event flag and excludes a
 limited set of sports domains and sections. It groups counts into 1–9,
-10–49, and 50 or more links. Gray indicates no mapped links in the selected export. The country
-panel shows up to four examples, favoring the higher-numbered categories and
-newer event dates. Media coverage, repeated coverage of the same event, and
-automated classification and geocoding affect the counts. Use the example links to inspect the underlying
-reports. The previous historical index is also shown if a curated snapshot
+10–49, and 50 or more links. Gray indicates no mapped links in the selected
+export. The country panel shows up to four examples, favoring higher-numbered
+categories and newer event dates. Media coverage, repeated coverage of the same event, and
+automated classification and geocoding affect the counts. Use the example
+links to inspect the underlying reports. The previous historical index is also shown if a curated snapshot
 exists.
 
 - [GDELT daily exports and codebook](https://www.gdeltproject.org/data.html)

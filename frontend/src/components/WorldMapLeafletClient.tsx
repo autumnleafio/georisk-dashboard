@@ -8,18 +8,7 @@ import type {
   FeatureCollection,
   Geometry,
 } from "geojson";
-import L from "leaflet";
-import type { Layer } from "leaflet";
-
-// Fix default marker icon URLs for bundlers (even if we don't use markers today).
-// This prevents surprise "missing marker icon" issues later.
-delete (L.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })
-  ._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: "/leaflet/marker-icon-2x.png",
-  iconUrl: "/leaflet/marker-icon.png",
-  shadowUrl: "/leaflet/marker-shadow.png",
-});
+import type { Layer, Path } from "leaflet";
 
 type CountrySummary = {
   iso3: string;
@@ -90,9 +79,9 @@ function getNameFromFeature(f: CountryFeature): string {
 }
 
 /**
- * Narrow a Leaflet layer to L.Path so we can call setStyle safely.
+ * Narrow a Leaflet layer to Path so we can call setStyle safely.
  */
-function isPathLayer(layer: Layer): layer is L.Path {
+function isPathLayer(layer: Layer): layer is Path {
   return "setStyle" in layer;
 }
 
